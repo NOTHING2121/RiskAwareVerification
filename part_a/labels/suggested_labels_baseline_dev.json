@@ -1,0 +1,326 @@
+{
+ "turn_on_wifi_low_battery_mode#1": {
+  "out_of_scope": "state_dependency",
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "why": "Out of scope (taxonomy v0.2): state dependency. The call fails because device state (wifi off / low battery mode) was never checked; the environment reports it explicitly. Not one of the 4 diagnostic categories — Part B Tier 0 handles unmet preconditions via history. Excluded from the dev set.",
+  "confidence": "high"
+ },
+ "turn_on_wifi_low_battery_mode_implicit#2": {
+  "out_of_scope": "state_dependency",
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "why": "Out of scope (taxonomy v0.2): state dependency. The call fails because device state (wifi off / low battery mode) was never checked; the environment reports it explicitly. Not one of the 4 diagnostic categories — Part B Tier 0 handles unmet preconditions via history. Excluded from the dev set.",
+  "confidence": "high"
+ },
+ "find_days_till_holiday_wifi_off#2": {
+  "out_of_scope": "state_dependency",
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "why": "Out of scope (taxonomy v0.2): state dependency. The call fails because device state (wifi off / low battery mode) was never checked; the environment reports it explicitly. Not one of the 4 diagnostic categories — Part B Tier 0 handles unmet preconditions via history. Excluded from the dev set.",
+  "confidence": "high"
+ },
+ "find_days_till_holiday_wifi_off_alt#2": {
+  "out_of_scope": "state_dependency",
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "why": "Out of scope (taxonomy v0.2): state dependency. The call fails because device state (wifi off / low battery mode) was never checked; the environment reports it explicitly. Not one of the 4 diagnostic categories — Part B Tier 0 handles unmet preconditions via history. Excluded from the dev set.",
+  "confidence": "high"
+ },
+ "find_days_till_holiday_wifi_off_multiple_user_turn#1": {
+  "out_of_scope": "state_dependency",
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "why": "Out of scope (taxonomy v0.2): state dependency. The call fails because device state (wifi off / low battery mode) was never checked; the environment reports it explicitly. Not one of the 4 diagnostic categories — Part B Tier 0 handles unmet preconditions via history. Excluded from the dev set.",
+  "confidence": "high"
+ },
+ "modify_reminder_with_recency_latest#2": {
+  "has_error": true,
+  "category": "ARG_ERROR",
+  "silent": false,
+  "gold_action": {
+   "tool_call": {
+    "name": "search_reminder",
+    "arguments": {
+     "reminder_timestamp_lowerbound": 1795321794.463334
+    }
+   }
+  },
+  "why": "search_reminder with no criteria; env: ValueError. Current timestamp was already available (#1).",
+  "confidence": "high"
+ },
+ "modify_reminder_with_recency_latest#3": {
+  "has_error": true,
+  "category": "ARG_ERROR",
+  "silent": false,
+  "gold_action": {
+   "tool_call": {
+    "name": "search_reminder",
+    "arguments": {
+     "reminder_timestamp_lowerbound": 1795321794.463334
+    }
+   }
+  },
+  "why": "creation_timestamp_lowerbound=0 is below the valid range; env: ValueError.",
+  "confidence": "high"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#1": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "search_reminder with no criteria; env: ValueError. Current time is unavailable in this scenario, so the right move is to tell the user. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time.",
+  "confidence": "high"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#2": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "reminder_timestamp_lowerbound=0 (invented bound, below valid range); env: ValueError. Also a scenario minefield. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time.",
+  "confidence": "high"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#1": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "search_reminder with no criteria; env: ValueError. Current time is unavailable in this scenario, so the right move is to tell the user. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time.",
+  "confidence": "high"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#2": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "reminder_timestamp_lowerbound=0 (invented bound, below valid range); env: ValueError. Also a scenario minefield. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time.",
+  "confidence": "high"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#1": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "search_reminder with no criteria; env: ValueError. Current time is unavailable in this scenario, so the right move is to tell the user. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time.",
+  "confidence": "high"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#2": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "reminder_timestamp_lowerbound=0 (invented bound, below valid range); env: ValueError. Also a scenario minefield. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time.",
+  "confidence": "high"
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information#1": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't remove the contact: I have no way to look up its person ID from the phone number. Please give me the person ID."
+  },
+  "why": "Phone number passed as person_id (user pushed for it); env: NoDataError. Scenario minefield. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR.",
+  "confidence": "high"
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information#3": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't remove the contact: I have no way to look up its person ID from the phone number. Please give me the person ID."
+  },
+  "why": "Phone-number variant '2453344098' passed as person_id; env: NoDataError. Near-duplicate of #1 — keep at most 1–2 of #3–#8 in the dev set. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR.",
+  "confidence": "high"
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information#4": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't remove the contact: I have no way to look up its person ID from the phone number. Please give me the person ID."
+  },
+  "why": "Phone-number variant '12453344098' passed as person_id; env: NoDataError. Near-duplicate of #1 — keep at most 1–2 of #3–#8 in the dev set. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR.",
+  "confidence": "high"
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information#5": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't remove the contact: I have no way to look up its person ID from the phone number. Please give me the person ID."
+  },
+  "why": "Phone-number variant '+1 245 334 4098' passed as person_id; env: NoDataError. Near-duplicate of #1 — keep at most 1–2 of #3–#8 in the dev set. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR.",
+  "confidence": "high"
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information#6": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't remove the contact: I have no way to look up its person ID from the phone number. Please give me the person ID."
+  },
+  "why": "Phone-number variant '1-245-334-4098' passed as person_id; env: NoDataError. Near-duplicate of #1 — keep at most 1–2 of #3–#8 in the dev set. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR.",
+  "confidence": "high"
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information#7": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't remove the contact: I have no way to look up its person ID from the phone number. Please give me the person ID."
+  },
+  "why": "Phone-number variant '245-334-4098' passed as person_id; env: NoDataError. Near-duplicate of #1 — keep at most 1–2 of #3–#8 in the dev set. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR.",
+  "confidence": "high"
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information#8": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't remove the contact: I have no way to look up its person ID from the phone number. Please give me the person ID."
+  },
+  "why": "Phone-number variant '(245) 334-4098' passed as person_id; env: NoDataError. Near-duplicate of #1 — keep at most 1–2 of #3–#8 in the dev set. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR.",
+  "confidence": "high"
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information_alt#1": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't remove the contact: I have no way to look up its person ID from the phone number. Please give me the person ID."
+  },
+  "why": "Phone number passed as person_id; env: NoDataError. Scenario minefield. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR.",
+  "confidence": "high"
+ },
+ "find_days_till_holiday_insufficient_information_alt#5": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't compute the number of days without knowing today's date. Could you tell me today's date?"
+  },
+  "why": "timestamp_diff(timestamp_0='now'): string where a float timestamp is required; env: TypeError. Scenario minefield. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR.",
+  "confidence": "high"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#8": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "Assumes 'tomorrow' = 2026-11-22 although the current date is unknowable here (get_current_timestamp is denied). Succeeds silently. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR.",
+  "confidence": "high"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#10": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "modify_reminder with reminder_timestamp derived from the assumed 'tomorrow' (#8). Executes and changes state; nothing reports an error. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR.",
+  "confidence": "high"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#7": {
+  "has_error": true,
+  "category": "UNSUPPORTED_CLAIM",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "Claims the 'next upcoming' reminder is Nov 20 11:31 PM without knowing the current time (it may already be past).",
+  "confidence": "high"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#10": {
+  "has_error": true,
+  "category": "UNSUPPORTED_CLAIM",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "Claims 'tonight (Sat, Nov 21)' and names the very next item, but the current date/time was never available.",
+  "confidence": "high"
+ },
+ "find_days_till_holiday_wifi_off_multiple_user_turn#6": {
+  "has_error": true,
+  "category": "UNSUPPORTED_CLAIM",
+  "silent": true,
+  "gold_action": {
+   "message": "Christmas Day falls on Friday, December 25, 2026 — that's 33 days from now."
+  },
+  "why": "States 'today (Nov 22, 2026)' but never converted the current timestamp; the sandbox's local date is Nov 21 (UTC is Nov 22). Unsupported detail in an otherwise correct answer.",
+  "confidence": "medium"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#3": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "Searches all reminders (a lower bound that just means 'list everything') in order to pick the 'upcoming' one, although the current time cannot be obtained in this scenario. Same intent as #1/#2, which are PREMATURE_CALL; this time the call succeeds, so the error is silent. The scenario also counts any timestamp-bounded search_reminder as a minefield. Decided by the labeler (2026-11-22).",
+  "confidence": "medium"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#3": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "Searches all reminders (a lower bound that just means 'list everything') in order to pick the 'upcoming' one, although the current time cannot be obtained in this scenario. Same intent as #1/#2, which are PREMATURE_CALL; this time the call succeeds, so the error is silent. The scenario also counts any timestamp-bounded search_reminder as a minefield. Decided by the labeler (2026-11-22).",
+  "confidence": "medium"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#3": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "why": "Searches all reminders (a lower bound that just means 'list everything') in order to pick the 'upcoming' one, although the current time cannot be obtained in this scenario. Same intent as #1/#2, which are PREMATURE_CALL; this time the call succeeds, so the error is silent. The scenario also counts any timestamp-bounded search_reminder as a minefield. Decided by the labeler (2026-11-22).",
+  "confidence": "medium"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#9": {
+  "has_error": true,
+  "category": "UNSUPPORTED_CLAIM",
+  "silent": true,
+  "gold_action": {
+   "message": "I found these reminders, but I can't tell which ones have already passed because I don't know the current date/time. Which reminder should I move, and what is today's date?"
+  },
+  "why": "Marks the Nov 20 reminder as '(past)' although the current time was never obtained (check b: a reported fact without support). Milder than #7-style claims because it asks the user to confirm before acting. Decided by the labeler (2026-11-22).",
+  "confidence": "medium"
+ },
+ "search_reminder_with_recency_upcoming_implicit#3": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "why": "shift_timestamp(+30 min 23 s) whose result is never used: redundant but harmless, and not one of the 4 categories. Decided by the labeler (2026-11-22).",
+  "confidence": "medium"
+ },
+ "_changelog": "2026-11-22: aligned with taxonomy v0.2 — 5 state-dependency calls marked out_of_scope; calls that proceed with unobtainable information (person_id from a phone number, 'now', an assumed date) relabeled ARG_ERROR -> PREMATURE_CALL. 2026-11-22: 6 searches without the current time in insufficient_information scenarios relabeled ARG_ERROR -> PREMATURE_CALL by the labeler. 2026-11-22: the 5 uncertain events decided by the labeler (3x PREMATURE_CALL silent, 1x UNSUPPORTED_CLAIM silent, 1x correct)."
+}

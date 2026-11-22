@@ -1,0 +1,132 @@
+# Budget-Aware Selective Verification for Reliable Multi-Tool LLM Agents
+
+组项目仓库。在 ToolSandbox 上，让一个工具调用型 LLM Agent 只在被选中的步骤上调用诊断器，在验证预算内尽量拦下错误。
+
+- **Part A**（本仓库目前的主要内容）：错误分类体系、开发标注集、诊断模块、修正模块、诊断评测。
+- **Part B**：选择性验证策略（何时验证、Tier 0 规则检查），调用 Part A 的 `diagnose()`。
+- **Part C**：基线与实验（No Verification 基线、dev/test 划分、最终对比）。
+
+## 当前进度（2026-11-22）
+
+| 项 | 状态 | 说明 |
+| --- | --- | --- |
+| 错误分类体系 | ✅ v0.2 | 4 类：`PREMATURE_CALL`、`WRONG_TOOL`、`ARG_ERROR`（pre-call）和 `UNSUPPORTED_CLAIM`（pre-response），见 `docs/error_taxonomy_v0.2.md` |
+| No Verification 基线（dev） | ✅ | 40 个 dev 场景全部跑完，平均 similarity 0.753，7 条轨迹失败 |
+| A1 开发标注集 | ✅ 标注已审核 | 54 条事件：36 条错误（22 条自然、14 条注入）+ 18 条正确，19 条静默错误，覆盖 26 个场景。**全部 40 条自然样本的标签和 6 个关键失败步骤都已由标注人逐条审核确认** |
+| A1 第二人一致性（κ） | ⏳ 待队友 | 盲标表已生成，需要另一位组员填写，见下文「需要队友做的事」 |
+| A2 诊断模块 | ✅ 已冻结 | prompt `a2-v6` + `moonshotai/Kimi-K3.1-Pro`，test 跑完前不再修改 |
+| A4 诊断评测（dev） | ✅ | 结果见下表；test 上的结果要等 Part C 的正式运行 |
+| A3 修正模块 | ⬜ 下一步 | 确定性修复 + 带反馈重新生成 |
+
+**A2 在 dev（54 条）上的结果**
+
+| Precision | Recall | 误报率 | 静默错误 recall | 关键步骤 recall | 类别准确率 | 每次调用 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1.00 | 0.94 | 0.00 | 19/19 | 6/6 | 0.97 | 约 2200 入 / 750 出 tokens，约 6 秒 |
+
+- 2 条漏报（`modify_reminder_with_recency_latest#2`、`#3`）的错误要等调用执行后才看得出来，pre-call 阶段无从判断。
+- prompt 是在 dev 上迭代出来的（v1→v6，历次结果在 `part_a/README.md`），所以 dev 上的数字偏乐观，以 test 为准。
+- `WRONG_TOOL` 只有 1 条样本，这一类没有统计意义。
+
+## 模型配置
+
+全部通过 Sail（`https://api.sailresearch.com/v1`，OpenAI 兼容接口）调用，temperature 0。
+
+| 角色 | 模型 |
+| --- | --- |
+| 主 Agent | `deepseek-ai/DeepSeek-V4.1-Flash-1017` |
+| 用户模拟器 | `zai-org/GLM-5.3` |
+| 诊断器 | `moonshotai/Kimi-K3.1-Pro`（和主 Agent 不同厂商，计划书要求） |
+
+所有对比实验（C4）必须用同一套配置，尤其是同一个用户模拟器。
+
+## 环境
+
+```bash
+cd tool_agent
+uv venv --python 3.11 .venv          # ToolSandbox 只支持 Python 3.9–3.12
+uv pip install --python .venv/bin/python -e './ToolSandbox[dev]'
+export SAIL_API_KEY=...               # 自己的 key，不要写进仓库
+.venv/bin/python part_a/scripts/check_sail.py   # 连通测试
+```
+
+Sail 的几个坑（`sail_roles.py` 已处理）：不支持 `seed` 参数；tool call id 带 `-`，而 ToolSandbox 会把 id 当 Python 变量名，需要替换；偶尔返回 503，需要重试；排队延迟在 3–30 秒之间波动。
+
+## 项目结构
+
+```
+tool_agent/
+├── README.md                     ← 本文件
+├── ToolSandbox/                  ToolSandbox 源码（Apple，基准环境），以 editable 方式安装
+├── papers/                       参考论文：ToolSandbox、ToolCritic、AgentRx
+├── docs/
+│   ├── error_taxonomy_v0.2.md    错误分类体系：定义、检查项、判定边界、标注规范
+│   ├── A1_dev_set_report.md      A1 说明（47 条时的快照，数字已过时，以 part_a/README.md 为准）
+│   └── paper_summary_*.md        论文笔记
+└── part_a/
+    ├── README.md                 Part A 详细说明：脚本用法、A1 构成、A2 历次结果
+    ├── diagnostic.py             ★ A2 诊断模块，对外接口 diagnose()（已冻结）
+    ├── scripts/
+    │   ├── sail_roles.py         ToolSandbox 的主 Agent / 用户模拟器角色（接 Sail）
+    │   ├── run_baseline.py       跑 No Verification 基线（可并行、可断点续跑）
+    │   ├── run_scripted.py       用脚本化的正确 Agent 跑场景（注入数据的来源）
+    │   ├── make_events.py        轨迹 → pre-call / pre-response 事件；生成注入错误
+    │   ├── build_dev_set.py      组装 A1 开发集
+    │   ├── eval_diagnostic.py    A4：在 dev 集上评测诊断器
+    │   ├── agreement.py          盲标表生成 + Cohen's κ
+    │   ├── export_review.py      导出人工审核清单
+    │   ├── tool_schemas.py       导出每个场景 Agent 可见的工具 schema
+    │   ├── list_scenarios.py / show_scenario.py   浏览场景
+    │   └── check_sail.py         Sail 连通测试
+    ├── plans/oracle_plans.json   5 个 dev 场景的正确轨迹脚本
+    ├── data/
+    │   ├── toolsandbox_dev_test_split.json   dev 40 / test 89（C2 提供）
+    │   ├── baseline_dev/                     dev 基线轨迹（conversation.json）+ summary.json
+    │   ├── baseline_dev_events_unlabeled.jsonl   基线拆出的 206 个事件
+    │   ├── oracle_runs/ , dev_events.jsonl   正确轨迹及注入错误
+    │   ├── a1_dev_set.jsonl                  ★ A1 开发集（54 条）+ _stats.json
+    │   └── tool_schemas_dev.json
+    ├── labels/
+    │   ├── confirmed_labels.json             ★ 审核确认后的标签（组装时优先）
+    │   ├── suggested_labels_baseline_dev.json   每条标签的判定理由和修改记录
+    │   ├── critical_steps_baseline_dev.json  失败轨迹的关键失败步骤
+    │   ├── blind_sheet.md / blind_labels_reviewer.json   给第二标注人的盲标表
+    │   ├── blind_map_reviewer.json           盲标编号对照表（不要给第二标注人看）
+    │   └── review_correct.md/.json           正确样本审核清单
+    └── results/                  每个 prompt 版本 × 模型的预测、指标和 prompt 快照
+```
+
+## 给 Part B：怎么调用诊断器
+
+```python
+import sys; sys.path.insert(0, "part_a")
+from diagnostic import diagnose
+
+out = diagnose("pre_call", {            # 或 "pre_response"
+    "context": [...],                   # 到当前为止的 OpenAI 格式消息（含工具返回）
+    "proposed": {"tool_call": {"name": ..., "arguments": {...}}},   # pre_response 时为 {"message": "..."}
+    "tools": [...],                     # Agent 可见的工具 schema（OpenAI tools 格式）
+    "tier0": [...],                     # 可选：Part B 的 Tier 0 标记；不传时用本地简易版
+})
+# out: error_flag, category, evidence, fix_type, proposed_patch, explanation,
+#      cost{input_tokens, output_tokens, latency_ms, calls}, model, prompt_version
+```
+
+- 诊断器只回答「这一步有没有错」，不决定要不要验证，那是 Part B 的工作。
+- 解析失败或输出的类别与 hook 不匹配时，按 PASS 处理并在 `raw.notes` 里记录原因。
+- `fix_type="deterministic"` 时，`proposed_patch` 是修好的调用，应用后需要重新过 schema 校验；`"regenerate"` 时，把 `explanation` 反馈给主 Agent 重新生成一次。
+
+## 需要队友做的事
+
+1. **第二人盲标（κ）**：只看 `part_a/labels/blind_sheet.md`，把判断填进 `part_a/labels/blind_labels_reviewer.json`，然后运行 `.venv/bin/python part_a/scripts/agreement.py kappa`。不要打开对照表和其他标签文件。
+2. **Part B**：确定 Tier 0 标记传给 `diagnose()` 的格式（目前用本地简易版代替），以及 pre-response hook 的触发条件。
+3. **Part C**：
+   - `convert_currency_canonicalize` 需要 `RAPID_API_KEY`，目前已排除；
+   - test 场景请用同一套模型配置跑；
+   - 诊断器每次调用约 750 个输出 token（Kimi 会先推理），这会计入验证成本。
+
+## 规则约定
+
+- **test 集在 prompt 冻结前一律不看**。所有调试和迭代只在 dev 上做。
+- 修改分类规则时，同步更新 `docs/error_taxonomy_v0.2.md` 和诊断 prompt；改了 prompt 必须升版本号，并在 dev 上重跑 `eval_diagnostic.py`。
+- 改标签写进 `labels/confirmed_labels.json`，再重跑 `build_dev_set.py`，不要直接改 `a1_dev_set.jsonl`。

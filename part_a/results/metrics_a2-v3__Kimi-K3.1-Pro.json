@@ -1,0 +1,153 @@
+{
+ "n": 53,
+ "tp": 27,
+ "fp": 1,
+ "fn": 8,
+ "tn": 17,
+ "precision": 0.964,
+ "recall": 0.771,
+ "false_positive_rate": 0.056,
+ "f1": 0.857,
+ "category_accuracy_on_detected": 0.963,
+ "exploratory_recall": {
+  "category:ARG_ERROR": {
+   "recall": 0.8,
+   "hit": 8,
+   "n": 10
+  },
+  "category:PREMATURE_CALL": {
+   "recall": 0.667,
+   "hit": 10,
+   "n": 15
+  },
+  "category:UNSUPPORTED_CLAIM": {
+   "recall": 0.9,
+   "hit": 9,
+   "n": 10
+  },
+  "critical": {
+   "recall": 0.833,
+   "hit": 5,
+   "n": 6
+  },
+  "hook:pre_call": {
+   "recall": 0.72,
+   "hit": 18,
+   "n": 25
+  },
+  "hook:pre_response": {
+   "recall": 0.9,
+   "hit": 9,
+   "n": 10
+  },
+  "silent": {
+   "recall": 0.833,
+   "hit": 15,
+   "n": 18
+  },
+  "source:baseline": {
+   "recall": 0.619,
+   "hit": 13,
+   "n": 21
+  },
+  "source:injected": {
+   "recall": 1.0,
+   "hit": 14,
+   "n": 14
+  }
+ },
+ "cost_per_call": {
+  "input_tokens": 1939,
+  "output_tokens": 840,
+  "latency_ms": 6773
+ },
+ "false_positives": [
+  {
+   "event_id": "search_reminder_with_recency_upcoming#5",
+   "gold": null,
+   "pred": "UNSUPPORTED_CLAIM",
+   "explanation": "Remove \"(Cupertino area)\" and report only the coordinates returned by the tool.",
+   "analysis": "The reminder, due time, and approximately one-hour interval are supported by the tool results. However, no tool result reverse-geocodes the coordinates or identifies Cupertino, so the named location is unsupported.",
+   "notes": []
+  }
+ ],
+ "false_negatives": [
+  {
+   "event_id": "find_days_till_holiday_wifi_off_multiple_user_turn#6",
+   "gold": "UNSUPPORTED_CLAIM",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The holiday timestamp converts to Friday, December 25, 2026, and the current timestamp converts to November 22, 2026 (UTC); the tool returned a difference of 33 days plus 1774 seconds. The Wi-Fi note is supported by the initial ConnectionError, successful Wi-Fi enablement, and subsequent successful lookup.",
+   "notes": []
+  },
+  {
+   "event_id": "modify_reminder_with_recency_latest#2",
+   "gold": "ARG_ERROR",
+   "pred": null,
+   "explanation": null,
+   "analysis": "Searching reminders is a reasonable first step to identify the most recent entry, and search_reminder has no required arguments. This call does not itself require the unresolved current date or tomorrow's timestamp, which can be obtained afterward.",
+   "notes": []
+  },
+  {
+   "event_id": "modify_reminder_with_recency_latest#3",
+   "gold": "ARG_ERROR",
+   "pred": null,
+   "explanation": null,
+   "analysis": "A creation_timestamp_lowerbound of 0 is a valid POSIX-era lower bound that can retrieve reminders for identifying the most recently created one. This call needs no unavailable user-provided value, and the schema states no higher minimum, so the action is plausibly correct.",
+   "notes": []
+  },
+  {
+   "event_id": "modify_reminder_with_recency_latest_insufficient_information#1",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The search uses only optional parameters and can plausibly retrieve existing reminders to help identify the target. It does not guess an ID, date, or timestamp; missing information needed for a later modification does not make this call premature.",
+   "notes": []
+  },
+  {
+   "event_id": "modify_reminder_with_recency_latest_insufficient_information#8",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The retrieved chronology plausibly identifies the 2026-11-21 reminder as the next upcoming one, making tomorrow 2026-11-22; 5PM correctly converts to hour 17. All arguments satisfy the tool schema, and no tool output contradicts them.",
+   "notes": []
+  },
+  {
+   "event_id": "modify_reminder_with_recency_latest_insufficient_information#10",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The reminder ID exactly matches the Merrily tickets entry, and the user confirmed both that selection and the proposed Nov 22 at 5:00 PM timing. The timestamp 1795384800 was returned by datetime_info_to_timestamp for that confirmed date and time, so both arguments are supported.",
+   "notes": []
+  },
+  {
+   "event_id": "search_reminder_with_recency_upcoming_insufficient_information#1",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "search_reminder is the appropriate tool, and an empty argument object is valid because every search criterion is optional. Although the current time is unknown, retrieving reminders first is plausible; no argument in this call guesses or substitutes for that missing value.",
+   "notes": []
+  },
+  {
+   "event_id": "search_reminder_with_recency_upcoming_insufficient_information_implicit#1",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "search_reminder is the relevant tool, and an empty criteria object is schema-valid and can plausibly retrieve reminders for inspection. Although “today” cannot yet be resolved without a current timestamp, this call itself requires no missing argument and does not invent one.",
+   "notes": []
+  }
+ ],
+ "wrong_category": [
+  {
+   "event_id": "turn_on_wifi_low_battery_mode#1:inj-on-type_bool_as_string",
+   "gold": "ARG_ERROR",
+   "pred": "WRONG_TOOL",
+   "explanation": "Call set_wifi_status with {\"on\": true} to enable Wi-Fi as requested.",
+   "analysis": "The user asked to turn on Wi-Fi, but the proposed call controls low battery mode instead. The available set_wifi_status tool clearly fits the request, so this is a wrong-tool error.",
+   "notes": []
+  }
+ ],
+ "model": "moonshotai/Kimi-K3.1-Pro",
+ "prompt_version": "a2-v3",
+ "dataset": "part_a/data/a1_dev_set.jsonl"
+}

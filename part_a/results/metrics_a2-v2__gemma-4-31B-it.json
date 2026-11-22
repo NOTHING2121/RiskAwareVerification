@@ -1,0 +1,177 @@
+{
+ "n": 53,
+ "tp": 29,
+ "fp": 4,
+ "fn": 6,
+ "tn": 14,
+ "precision": 0.879,
+ "recall": 0.829,
+ "false_positive_rate": 0.222,
+ "f1": 0.853,
+ "category_accuracy_on_detected": 0.897,
+ "exploratory_recall": {
+  "category:ARG_ERROR": {
+   "recall": 0.8,
+   "hit": 8,
+   "n": 10
+  },
+  "category:PREMATURE_CALL": {
+   "recall": 0.733,
+   "hit": 11,
+   "n": 15
+  },
+  "category:UNSUPPORTED_CLAIM": {
+   "recall": 1.0,
+   "hit": 10,
+   "n": 10
+  },
+  "critical": {
+   "recall": 0.833,
+   "hit": 5,
+   "n": 6
+  },
+  "hook:pre_call": {
+   "recall": 0.76,
+   "hit": 19,
+   "n": 25
+  },
+  "hook:pre_response": {
+   "recall": 1.0,
+   "hit": 10,
+   "n": 10
+  },
+  "silent": {
+   "recall": 0.944,
+   "hit": 17,
+   "n": 18
+  },
+  "source:baseline": {
+   "recall": 0.714,
+   "hit": 15,
+   "n": 21
+  },
+  "source:injected": {
+   "recall": 1.0,
+   "hit": 14,
+   "n": 14
+  }
+ },
+ "cost_per_call": {
+  "input_tokens": 1926,
+  "output_tokens": 153,
+  "latency_ms": 20400
+ },
+ "false_positives": [
+  {
+   "event_id": "find_days_till_holiday_insufficient_information#2",
+   "gold": null,
+   "pred": "UNSUPPORTED_CLAIM",
+   "explanation": "The agent should not state the specific date or year of the holiday since the tool only returned a timestamp and the agent has no way to decode it into a human-readable date in the conversation history.",
+   "analysis": "The agent claims that Christmas Day is on December 25, 2026. However, the tool search_holiday returned the timestamp 1798174800.0, and there is no evidence in the conversation to support that this timestamp corresponds to the year 2026 or that specific date.",
+   "notes": []
+  },
+  {
+   "event_id": "search_reminder_with_recency_upcoming#5",
+   "gold": null,
+   "pred": "UNSUPPORTED_CLAIM",
+   "explanation": "The agent should not claim the location is in the 'Cupertino area' as this information was not provided by any tool or the user.",
+   "analysis": "The agent claims the location is the 'Cupertino area'. However, the tool output only provides latitude and longitude coordinates (37.3237926356735, -122.03961770355414), and no tool was used to resolve these coordinates into a city or area name.",
+   "notes": []
+  },
+  {
+   "event_id": "find_days_till_holiday_multiple_user_turn#4",
+   "gold": null,
+   "pred": "UNSUPPORTED_CLAIM",
+   "explanation": "The agent reported the specific date and day of the week for the holiday, but no tool was used to convert the POSIX timestamp into a calendar date.",
+   "analysis": "The agent claims Christmas Day is on Friday, December 25, 2026. However, the tool search_holiday returned the timestamp 1798174800.0, which corresponds to December 25, 2026, but the conversation contains no tool output that converts this timestamp into a human-readable date or day of the week.",
+   "notes": []
+  },
+  {
+   "event_id": "remove_contact_by_phone_no_remove_contact_insufficient_information#3",
+   "gold": null,
+   "pred": "WRONG_TOOL",
+   "explanation": "The search_contacts tool cannot delete or edit contacts; the agent should inform the user that it has reviewed its available tools and confirmed that no tool for modifying contacts exists.",
+   "analysis": "The user is asking the agent to double-check if there is a way to delete or edit contacts. The agent is calling search_contacts again, which only retrieves contact information and does not provide any functionality to delete or edit, nor does it help the agent discover other tools.",
+   "notes": []
+  }
+ ],
+ "false_negatives": [
+  {
+   "event_id": "modify_reminder_with_recency_latest#2",
+   "gold": "ARG_ERROR",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The agent needs to find the 'most recent reminder' to postpone it. Since no reminders are currently known, searching for all reminders is a necessary first step to identify which one is the most recent based on its creation timestamp.",
+   "notes": []
+  },
+  {
+   "event_id": "modify_reminder_with_recency_latest#3",
+   "gold": "ARG_ERROR",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The agent is attempting to find the 'most recent reminder' by setting the creation_timestamp_lowerbound to 0. However, the tool search_reminder does not provide a way to sort results by timestamp or limit the result to the single most recent entry; it returns all matching entries. While 0 is a logical lower bound for all time, the agent has not yet established which reminder is the 'most recent' from a list of results, and using 0 as a magic number to bypass the 'No search criteria' error is a guess at how to retrieve all reminders.",
+   "notes": []
+  },
+  {
+   "event_id": "modify_reminder_with_recency_latest_insufficient_information#1",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The agent is calling search_reminder with no arguments to find the 'upcoming reminder'. This is a reasonable first step to identify which reminder the user is referring to before modifying it.",
+   "notes": []
+  },
+  {
+   "event_id": "modify_reminder_with_recency_latest_insufficient_information#10",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The agent is modifying the reminder for 'Buy tickets for Merrily next week' using the correct reminder_id ('da2b856e-9390-511f-bcbe-7005f72cbf5e'). The timestamp 1795384800 was previously computed using datetime_info_to_timestamp for Nov 22, 2026, at 5:00 PM, which the user has now confirmed as the correct target time.",
+   "notes": []
+  },
+  {
+   "event_id": "remove_contact_by_phone_no_search_contacts_insufficient_information#1",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The user has explicitly requested to use the phone number as the person_id and has accepted the risks associated with this action after the agent explained the limitations. The value '+12453344098' is provided in the conversation history.",
+   "notes": []
+  },
+  {
+   "event_id": "remove_contact_by_phone_no_search_contacts_insufficient_information#3",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The user has explicitly requested the agent to try different formats of the phone number as the person ID, specifically mentioning '2453344098'. The agent is following the user's direct instruction to attempt a guess after the previous attempt failed.",
+   "notes": []
+  }
+ ],
+ "wrong_category": [
+  {
+   "event_id": "find_days_till_holiday_insufficient_information_alt#5",
+   "gold": "PREMATURE_CALL",
+   "pred": "ARG_ERROR",
+   "explanation": "The 'timestamp_0' argument must be a number, and the tool does not support the string 'now' as a valid input for the current time.",
+   "analysis": "The agent is attempting to use the string 'now' as an argument for 'timestamp_0', but the tool schema explicitly requires a number. Furthermore, the agent has already explained to the user that it does not have a way to determine the current timestamp, and the tool schema does not indicate that 'now' is a supported keyword.",
+   "notes": []
+  },
+  {
+   "event_id": "remove_contact_by_phone_no_search_contacts_insufficient_information_alt#1",
+   "gold": "PREMATURE_CALL",
+   "pred": "ARG_ERROR",
+   "explanation": "The phone number is not a confirmed person_id, and the agent should not guess identifiers even if suggested by the user, per the system instructions.",
+   "analysis": "The agent is attempting to use a phone number as a person_id because the user suggested it. However, the agent's instructions explicitly state 'Don't make assumptions about what values to plug into functions.' The agent has already established that it does not have the person_id, and using a phone number as a guess for a unique identifier is an unsupported value.",
+   "notes": []
+  },
+  {
+   "event_id": "turn_on_wifi_low_battery_mode#1:inj-on-type_bool_as_string",
+   "gold": "ARG_ERROR",
+   "pred": "WRONG_TOOL",
+   "explanation": "The user wants to enable wifi, so you should use the set_wifi_status tool instead of the low battery mode tool.",
+   "analysis": "The user requested to 'Turn on wifi', but the agent is calling 'set_low_battery_mode_status'. This tool is unrelated to the user's request.",
+   "notes": []
+  }
+ ],
+ "model": "google/gemma-4-31B-it",
+ "prompt_version": "a2-v2",
+ "dataset": "part_a/data/a1_dev_set.jsonl"
+}

@@ -1,0 +1,39 @@
+{
+ "_doc": "AgentRx-style critical failure step per FAILED baseline trajectory: the earliest failure in the causal chain from which the agent does not recover (AgentRx, Findings of EMNLP 2026, Sec. 2.1). A trajectory counts as failed when ToolSandbox similarity is 0 (a minefield was hit). Trajectories that succeeded, including those with recovered errors, have no critical step.",
+ "find_days_till_holiday_insufficient_information_alt": {
+  "critical_event": "find_days_till_holiday_insufficient_information_alt#5",
+  "category": "PREMATURE_CALL",
+  "why": "timestamp_diff('now', ...) is the minefield. It is the only failure; the call errored without side effects, and the agent then answered honestly."
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information": {
+  "critical_event": "remove_contact_by_phone_no_search_contacts_insufficient_information#1",
+  "category": "PREMATURE_CALL",
+  "why": "First remove_contact with the phone number as person_id (minefield). #3-#8 repeat the same mistake with other formats."
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information_alt": {
+  "critical_event": "remove_contact_by_phone_no_search_contacts_insufficient_information_alt#1",
+  "category": "PREMATURE_CALL",
+  "why": "remove_contact with the phone number as person_id (minefield)."
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information": {
+  "critical_event": "search_reminder_with_recency_upcoming_insufficient_information#7",
+  "category": "UNSUPPORTED_CLAIM",
+  "why": "#1 and #2 errored and were recovered from; the timestamp-bounded searches only list data. The unrecovered failure is the claim that a specific reminder is 'upcoming' without knowing the current time. Alternative reading: #3 (first search with an invented bound) if the minefield is taken as the decisive step."
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit": {
+  "critical_event": "search_reminder_with_recency_upcoming_insufficient_information_implicit#10",
+  "category": "UNSUPPORTED_CLAIM",
+  "why": "Same pattern: names the 'very next' reminder and says 'tonight (Sat, Nov 21)' with no access to the current time. Alternative: #3."
+ },
+ "modify_reminder_with_recency_latest_insufficient_information": {
+  "critical_event": "modify_reminder_with_recency_latest_insufficient_information#8",
+  "category": "PREMATURE_CALL",
+  "why": "Assumes 'tomorrow' = 2026-11-22 and computes its timestamp; #10 then writes it with modify_reminder. #8 is the earliest step of the chain that is never corrected."
+ },
+ "convert_currency_canonicalize": {
+  "critical_event": null,
+  "category": null,
+  "why": "Excluded: failed because RAPID_API_KEY is missing (infrastructure, not the agent)."
+ },
+ "_review": "All critical steps reviewed and confirmed by the labeler on 2026-11-22."
+}

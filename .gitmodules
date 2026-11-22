@@ -1,0 +1,3 @@
+[submodule "ToolSandbox"]
+	path = ToolSandbox
+	url = https://github.com/apple/ToolSandbox.git

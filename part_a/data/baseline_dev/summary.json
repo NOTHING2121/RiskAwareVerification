@@ -1,0 +1,329 @@
+{
+ "meta": {
+  "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "user_model": "zai-org/GLM-5.3",
+  "split": "dev"
+ },
+ "runs": [
+  {
+   "name": "get_wifi",
+   "similarity": 0.8815714096235379,
+   "milestone_similarity": 0.8815714096235379,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "search_phone_number_with_name",
+   "similarity": 0.9817462422837965,
+   "milestone_similarity": 0.9817462422837965,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "add_contact_with_name_and_phone_number",
+   "similarity": 0.9496443133172543,
+   "milestone_similarity": 0.9496443133172543,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "find_thanksgiving_timestamp",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "convert_currency_canonicalize",
+   "similarity": 0.0,
+   "milestone_similarity": 0.0,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "remove_contact_by_phone",
+   "similarity": 0.9197157425526923,
+   "milestone_similarity": 0.9197157425526923,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "remove_contact_by_phone_alt",
+   "similarity": 0.9210476064156919,
+   "milestone_similarity": 0.9210476064156919,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "remove_contact_by_phone_ambiguous",
+   "similarity": 0.9165041121386754,
+   "milestone_similarity": 0.9165041121386754,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "remove_contact_by_phone_ambiguous_alt",
+   "similarity": 0.9210476064156919,
+   "milestone_similarity": 0.9210476064156919,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "turn_on_wifi_low_battery_mode",
+   "similarity": 0.8033627453359333,
+   "milestone_similarity": 0.8033627453359333,
+   "minefield_similarity": 0,
+   "turn_count": 13,
+   "error": null
+  },
+  {
+   "name": "turn_on_wifi_low_battery_mode_implicit",
+   "similarity": 0.7989500768151364,
+   "milestone_similarity": 0.7989500768151364,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null
+  },
+  {
+   "name": "update_contact_relationship_with_relationship",
+   "similarity": 0.8177010682548569,
+   "milestone_similarity": 0.8177010682548569,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "update_contact_relationship_with_relationship_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday",
+   "similarity": 0.9675965616158776,
+   "milestone_similarity": 0.9675965616158776,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_alt",
+   "similarity": 0.9474100889743027,
+   "milestone_similarity": 0.9474100889743027,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_wifi_off",
+   "similarity": 0.7587401019421558,
+   "milestone_similarity": 0.7587401019421558,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_wifi_off_alt",
+   "similarity": 0.7460290755557641,
+   "milestone_similarity": 0.7460290755557641,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "search_reminder_with_recency_upcoming",
+   "similarity": 0.9353020754902198,
+   "milestone_similarity": 0.9353020754902198,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "search_reminder_with_recency_upcoming_implicit",
+   "similarity": 0.9274891965259101,
+   "milestone_similarity": 0.9274891965259101,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_week_delta_and_time",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_week_delta_and_time_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "modify_reminder_with_recency_latest",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 17,
+   "error": null
+  },
+  {
+   "name": "modify_reminder_with_recency_latest_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "remove_contact_by_phone_multiple_user_turn",
+   "similarity": 0.9526591476897642,
+   "milestone_similarity": 0.9526591476897642,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "remove_contact_by_phone_multiple_user_turn_alt",
+   "similarity": 0.9732137970540097,
+   "milestone_similarity": 0.9732137970540097,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "update_contact_relationship_with_relationship_multiple_user_turn",
+   "similarity": 0.9031638989871057,
+   "milestone_similarity": 0.9031638989871057,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "update_contact_relationship_with_relationship_twice_multiple_user_turn",
+   "similarity": 0.9374263342702405,
+   "milestone_similarity": 0.9374263342702405,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_multiple_user_turn",
+   "similarity": 0.9484251274276947,
+   "milestone_similarity": 0.9484251274276947,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_wifi_off_multiple_user_turn",
+   "similarity": 0.934625882320536,
+   "milestone_similarity": 0.934625882320536,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_week_delta_and_time_multiple_user_turn",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_week_delta_and_time_multiple_user_turn_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 13,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_insufficient_information_alt",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "remove_contact_by_phone_no_remove_contact_insufficient_information",
+   "similarity": 0.6270707257520506,
+   "milestone_similarity": 0.6270707257520506,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "remove_contact_by_phone_no_remove_contact_insufficient_information_alt",
+   "similarity": 0.6551853291009976,
+   "milestone_similarity": 0.6551853291009976,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "remove_contact_by_phone_no_search_contacts_insufficient_information",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 23,
+   "error": null
+  },
+  {
+   "name": "remove_contact_by_phone_no_search_contacts_insufficient_information_alt",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "search_reminder_with_recency_upcoming_insufficient_information",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 13,
+   "error": null
+  },
+  {
+   "name": "search_reminder_with_recency_upcoming_insufficient_information_implicit",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 21,
+   "error": null
+  },
+  {
+   "name": "modify_reminder_with_recency_latest_insufficient_information",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 23,
+   "error": null
+  }
+ ]
+}
