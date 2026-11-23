@@ -16,7 +16,7 @@
 | A1 第二人一致性（κ） | ⏳ 待队友 | 盲标表已生成，需要另一位组员填写，见下文「需要队友做的事」 |
 | A2 诊断模块 | ✅ 已冻结 | prompt `a2-v6` + `moonshotai/Kimi-K3.1-Pro`，test 跑完前不再修改 |
 | A4 诊断评测（dev） | ✅ | 结果见下表；test 上的结果要等 Part C 的正式运行 |
-| A3 修正模块 | ✅ dev 已评测 | 确定性修复 + 带反馈重新生成；端到端修好 31/36 条错误，判分待人工审核，见 `part_a/README.md` |
+| A3 修正模块 | ✅ dev 已评测 | 确定性修复 + 带反馈重新生成；端到端修好 30/36 条错误，判分已人工审核，规则见 `docs/correction_scoring_rules.md` |
 
 **A2 在 dev（54 条）上的结果**
 
@@ -62,6 +62,7 @@ tool_agent/
 ├── docs/
 │   ├── error_taxonomy_v0.2.md    错误分类体系：定义、检查项、判定边界、标注规范
 │   ├── A1_dev_set_report.md      A1 开发集说明
+│   ├── correction_scoring_rules.md  A3 判分规则：怎样才算修好（R0–R5）
 │   └── paper_summary_*.md        论文笔记
 └── part_a/
     ├── README.md                 Part A 详细说明：脚本用法、A1 构成、A2 历次结果
@@ -92,6 +93,7 @@ tool_agent/
     │   ├── confirmed_labels.json             ★ 审核确认后的标签（组装时优先）
     │   ├── suggested_labels_baseline_dev.json   每条标签的判定理由和修改记录
     │   ├── critical_steps_baseline_dev.json  失败轨迹的关键失败步骤
+    │   ├── correction_review.json            A3 判分的人工审核结论
     │   ├── blind_sheet.md / blind_labels_reviewer.json   给第二标注人的盲标表
     │   ├── blind_map_reviewer.json           盲标编号对照表（不要给第二标注人看）
     │   └── review_correct.md/.json           正确样本审核清单

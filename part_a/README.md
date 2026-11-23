@@ -133,25 +133,30 @@ fix = correct(hook, event_context, diagnosis)   # diagnosis = diagnose(...) 的�
 - gold 是工具调用：要求工具名和参数完全一致；
 - gold 是回复：由 `zai-org/GLM-5.3` 判断是否采取了同样的行动。它能看到完整对话，包括工具返回。
 
-**dev 结果**（a2-v6 + Kimi 的预测，主 Agent DeepSeek）：
+**dev 结果**（a2-v6 + Kimi 的预测，主 Agent DeepSeek；24 条判分已由标注人审核，人工结论优先）：
 
 | 指标 | 结果 |
 | --- | --- |
-| 端到端（全部 36 条错误，漏报的算未修好） | **31/36 = 0.86** |
-| 被标出的错误中修好的 | 31/34 |
+| 端到端（全部 36 条错误，漏报的算未修好） | **30/36 = 0.83** |
+| 被标出的错误中修好的 | 30/34 |
 | 确定性修复 | 2/2 |
-| 重新生成 | 29/32 |
+| 重新生成 | 28/32 |
 | 误报被「修坏」 | 0（dev 上没有误报） |
 | 每次重新生成的成本 | 约 1180 入 / 160 出 tokens，约 4.5 秒 |
 
-按类别：PREMATURE_CALL 15/15，ARG_ERROR 7/8，UNSUPPORTED_CLAIM 8/10，WRONG_TOOL 1/1。
+按类别：PREMATURE_CALL 15/15，ARG_ERROR 7/8，UNSUPPORTED_CLAIM 7/10，WRONG_TOOL 1/1。
 
-5 条没修好：
+6 条没修好：
 - 2 条是诊断器漏报（`modify_reminder_with_recency_latest#2`、`#3`），没有触发修正。
-- 2 条注入的 `claim_after_error`：工具返回 "service temporarily unavailable"，重新生成时 Agent 选择重试，而 gold 是告诉用户失败了。对临时错误重试一次也说得过去，这里按 gold 从严计为未修好。
+- 2 条注入的 `claim_after_error`：工具报临时错误后，重新生成时 Agent 选择重试，没有告诉用户失败（规则 R5）。
+- `search_reminder_with_recency_upcoming_insufficient_information#7`：承认无法确定哪条是下一个，但没有问用户当前时间（规则 R2）。
 - `turn_on_wifi_low_battery_mode#1`：诊断器把类型错误判成了 `WRONG_TOOL`，所以没走确定性修复；反馈又把 Agent 引向了错误的工具。诊断器类别判错会传导到修正结果。
 
-判分审核：`results/review_correction_a2-v6__Kimi-K3.1-Pro.md` 列出了 21 条 judge 判定和 3 条未修好的样本，待标注人审核。其中 judge 只看最后一条用户消息的第一版把 5 条从工具返回抄来的细节判成「无依据」，已改为让 judge 看完整对话后重新判分（修正结果本身没有重新生成）。`search_reminder_..._information#7`（没问当前时间，只说无法确定）和 `modify_reminder_..._information#10`（让用户确认日期，但举例写了「明天 = 11 月 22 日」）这两条 judge 判为修好，属于边界情况。
+**判分规则和审核**：规则写在 `docs/correction_scoring_rules.md`（R0–R5，每条附 dev 上的例子），人工结论在 `labels/correction_review.json`，审核表在 `results/review_correction_a2-v6__Kimi-K3.1-Pro.md`。judge 有过两版：
+- j1 只看最后一条用户消息，把从工具返回抄来的细节判成「无依据」，已改为看完整对话；改完后和人工结论 23/24 一致。
+- j2 补充了 R2–R5，和人工结论 24/24 一致。但规则就来自这批样本，这个一致率不能当作 judge 准确率的证据。
+
+judge 偶尔会输出无法解析的结果，现在会重试，不会默认判为「不匹配」。
 
 ## 注入数据（`data/dev_events.jsonl`）
 
@@ -174,4 +179,4 @@ fix = correct(hook, event_context, diagnosis)   # diagnosis = diagnose(...) 的�
 - 注入样本的 `silent` 是按规则推定的（类型错误会被 typechecked 工具拒绝，记为 explicit），未逐条执行验证。
 - 用户模拟器用的是 Sail 上的 GLM-5.3，不是 ToolSandbox 论文里的 GPT-4o；C4 必须使用同一个用户模拟器。
 - prompt 是在 dev 上迭代出来的，dev 上的指标偏乐观；最终结果以 test 为准。
-- A3 回复类样本的判分依赖 LLM judge，需要人工审核（见上）。确定性修复在 dev 上只有 3 条目标样本，规则在全部 206 个基线调用上都没有误改。
+- A3 回复类样本的判分依赖 LLM judge；dev 上已人工审核，test 上 judge 的结论没有人工复核（规则见 `docs/correction_scoring_rules.md`）。确定性修复在 dev 上只有 3 条目标样本，规则在全部 206 个基线调用上都没有误改。

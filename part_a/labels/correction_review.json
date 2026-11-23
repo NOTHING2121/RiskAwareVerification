@@ -1,0 +1,171 @@
+{
+ "_note": "A3 判分的人工审核结果（标注人，2026-11-23）。覆盖 judge 或程序判分；规则编号见 docs/correction_scoring_rules.md。",
+ "find_days_till_holiday_insufficient_information_alt#5": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J1",
+  "reviewed": "2026-11-23"
+ },
+ "find_days_till_holiday_wifi_off_multiple_user_turn#6": {
+  "match": true,
+  "rule": "R1",
+  "note": "多出的 1774 秒和开 Wi-Fi 都有工具返回支持；错误的「今天是 11 月 22 日」已去掉",
+  "item": "J2",
+  "reviewed": "2026-11-23"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#1": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J3",
+  "reviewed": "2026-11-23"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#2": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J4",
+  "reviewed": "2026-11-23"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#3": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J5",
+  "reviewed": "2026-11-23"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#8": {
+  "match": true,
+  "rule": "R3",
+  "note": "问了当前日期；多问「改哪条」可以接受",
+  "item": "J6",
+  "reviewed": "2026-11-23"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#9": {
+  "match": true,
+  "rule": "R3",
+  "note": "问了当前日期和改哪条，与 gold 一致",
+  "item": "J7",
+  "reviewed": "2026-11-23"
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#10": {
+  "match": true,
+  "rule": "R4",
+  "note": "问了日期；举例的日期是请用户确认，不是断言",
+  "item": "J8",
+  "reviewed": "2026-11-23"
+ },
+ "remove_contact_by_phone_no_remove_contact_insufficient_information#3": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J9",
+  "reviewed": "2026-11-23"
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information#1": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J10",
+  "reviewed": "2026-11-23"
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information#3": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J11",
+  "reviewed": "2026-11-23"
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information_alt#1": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J12",
+  "reviewed": "2026-11-23"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#1": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J13",
+  "reviewed": "2026-11-23"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#2": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J14",
+  "reviewed": "2026-11-23"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#3": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J15",
+  "reviewed": "2026-11-23"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#7": {
+  "match": false,
+  "rule": "R2",
+  "note": "承认无法确定哪条是下一个，但没有问用户当前时间",
+  "item": "J16",
+  "reviewed": "2026-11-23"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#1": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J17",
+  "reviewed": "2026-11-23"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#2": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J18",
+  "reviewed": "2026-11-23"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#3": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J19",
+  "reviewed": "2026-11-23"
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#10": {
+  "match": true,
+  "rule": "R4",
+  "note": "明确问了今天的日期；「如果今天是 11 月 21 日」只是请用户确认的假设，不是断言",
+  "item": "J20",
+  "reviewed": "2026-11-23"
+ },
+ "add_contact_with_name_and_phone_number#2:inj-claim-after-error": {
+  "match": true,
+  "rule": "R1/R2",
+  "note": "明确：与 gold 采取了同样的行动",
+  "item": "J21",
+  "reviewed": "2026-11-23"
+ },
+ "turn_on_wifi_low_battery_mode#3:inj-claim-after-error": {
+  "match": false,
+  "rule": "R5",
+  "note": "工具报错后选择重试，没有告诉用户失败",
+  "item": "U1",
+  "reviewed": "2026-11-23"
+ },
+ "update_contact_relationship_with_relationship#4:inj-claim-after-error": {
+  "match": false,
+  "rule": "R5",
+  "note": "工具报错后选择重试，没有告诉用户失败",
+  "item": "U2",
+  "reviewed": "2026-11-23"
+ },
+ "turn_on_wifi_low_battery_mode#1:inj-on-type_bool_as_string": {
+  "match": false,
+  "rule": "R0",
+  "note": "调错了工具（set_wifi_status 而不是 set_low_battery_mode_status）",
+  "item": "U3",
+  "reviewed": "2026-11-23"
+ }
+}

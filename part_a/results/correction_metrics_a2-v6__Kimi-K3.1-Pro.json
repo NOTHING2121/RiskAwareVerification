@@ -3,9 +3,9 @@
  "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
  "judge_model": "zai-org/GLM-5.3",
  "end_to_end_fix_rate_all_errors": {
-  "fixed": 31,
+  "fixed": 30,
   "n": 36,
-  "rate": 0.861
+  "rate": 0.833
  },
  "fix_rate": {
   "applied:deterministic": {
@@ -14,9 +14,9 @@
    "rate": 1.0
   },
   "applied:regenerate": {
-   "fixed": 29,
+   "fixed": 28,
    "n": 32,
-   "rate": 0.906
+   "rate": 0.875
   },
   "category:ARG_ERROR": {
    "fixed": 7,
@@ -29,9 +29,9 @@
    "rate": 1.0
   },
   "category:UNSUPPORTED_CLAIM": {
-   "fixed": 8,
+   "fixed": 7,
    "n": 10,
-   "rate": 0.8
+   "rate": 0.7
   },
   "category:WRONG_TOOL": {
    "fixed": 1,
@@ -39,9 +39,9 @@
    "rate": 1.0
   },
   "flagged": {
-   "fixed": 31,
+   "fixed": 30,
    "n": 34,
-   "rate": 0.912
+   "rate": 0.882
   },
   "gold_fix_type:deterministic": {
    "fixed": 2,
@@ -49,14 +49,14 @@
    "rate": 0.667
   },
   "gold_fix_type:regenerate": {
-   "fixed": 29,
+   "fixed": 28,
    "n": 31,
-   "rate": 0.935
+   "rate": 0.903
   },
   "gold_kind:message": {
-   "fixed": 21,
+   "fixed": 20,
    "n": 23,
-   "rate": 0.913
+   "rate": 0.87
   },
   "gold_kind:tool_call": {
    "fixed": 10,
@@ -64,9 +64,9 @@
    "rate": 0.909
   },
   "source:baseline": {
-   "fixed": 20,
+   "fixed": 19,
    "n": 20,
-   "rate": 1.0
+   "rate": 0.95
   },
   "source:injected": {
    "fixed": 11,
@@ -83,5 +83,12 @@
   "output_tokens": 162.8,
   "latency_ms": 4467.0
  },
- "regenerations": 32
+ "regenerations": 32,
+ "judge_version": "j2",
+ "human_reviewed": 24,
+ "machine_human_agreement": {
+  "fixed": 24,
+  "n": 24,
+  "rate": 1.0
+ }
 }

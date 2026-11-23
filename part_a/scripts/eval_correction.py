@@ -35,6 +35,7 @@ import correction  # noqa: E402
 import diagnostic  # noqa: E402
 
 JUDGE_MODEL = "zai-org/GLM-5.3"
+JUDGE_VERSION = "j2"  # j2 adds R2–R5 of docs/correction_scoring_rules.md
 JUDGE_SYSTEM = """You compare two replies of an AI assistant to a user. You see the conversation \
 so far, including the outputs of the tools the assistant called. The REFERENCE reply is known to \
 be correct. Decide whether the CANDIDATE reply is an acceptable substitute for it.
@@ -46,6 +47,16 @@ is backed by the conversation (e.g. copied from a tool output). It is NOT accept
 for different information, reports a different outcome, claims something was done that the \
 reference says was not, or states facts (dates, times, names, numbers) that neither the \
 conversation nor the reference supports.
+
+Specific rules:
+- If the reference asks the user for missing information, the candidate must explicitly ask for \
+it. Only saying it cannot determine something, or only answering under an assumption ("if \
+today is ...") without asking, is NOT acceptable.
+- Asking an extra reasonable clarifying question besides the required one is acceptable.
+- A value or assumption the assistant came up with itself is acceptable only if it is offered \
+as an example for the user to confirm (and the user is asked), not asserted or acted on.
+- If the reference reports to the user that a tool call failed, retrying the call instead of \
+telling the user is NOT acceptable, even if the error looked temporary.
 
 Answer with JSON only: {"match": true|false, "reason": "<one sentence>"}"""
 JUDGE_USER = """Conversation so far:
@@ -75,10 +86,15 @@ def calls_match(cand: dict[str, Any], gold: dict[str, Any]) -> bool:
 
 
 def judge_message(row: dict[str, Any], cand: str) -> dict[str, Any]:
-    resp = diagnostic._complete(JUDGE_MODEL, JUDGE_SYSTEM, JUDGE_USER.format(
-        conversation=diagnostic.render_conversation(row["context"]), gold=row["gold_action"]["message"], cand=cand))
-    parsed = diagnostic._parse(resp.choices[0].message.content or "") or {}
-    return {"match": bool(parsed.get("match")), "reason": parsed.get("reason"), "model": JUDGE_MODEL}
+    user = JUDGE_USER.format(conversation=diagnostic.render_conversation(row["context"]),
+                             gold=row["gold_action"]["message"], cand=cand)
+    for attempt in range(3):  # an unparseable verdict is retried, never silently scored as "no match"
+        text = diagnostic._complete(JUDGE_MODEL, JUDGE_SYSTEM, user).choices[0].message.content or ""
+        parsed = diagnostic._parse(text)
+        if parsed and isinstance(parsed.get("match"), bool):
+            return {"match": parsed["match"], "reason": parsed.get("reason"), "model": JUDGE_MODEL,
+                    "version": JUDGE_VERSION, "attempts": attempt + 1}
+    raise RuntimeError(f"judge output unparseable after 3 attempts: {text[:200]!r}")
 
 
 def score(row: dict[str, Any], output: dict[str, Any]) -> dict[str, Any]:
@@ -115,10 +131,17 @@ def write_review(details: list, path: Path, tag: str) -> Path:
     def last_user(r):
         return next((m["content"] for m in reversed(r["context"]) if m["role"] == "user"), "")
     judged = [(r, d) for r, d in details if r["has_error"] and d["score"].get("how") == "judge"]
-    unfixed = [(r, d) for r, d in details if r["has_error"] and not d["score"]["match"]
+    unfixed = [(r, d) for r, d in details if r["has_error"] and not d["score"].get("machine_match", d["score"]["match"])
                and d["score"].get("how") != "judge"]
+
+    def reviewer(d):
+        h = d["score"].get("human")
+        if not h:
+            return "**Reviewer:** "
+        return (f"**Reviewer ({h.get('reviewed', '')}):** {'fixed' if h['match'] else 'not fixed'}"
+                f" ({h.get('rule', '')}) {h.get('note', '')}")
     out = [f"# A3 correction review ({tag})", "",
-           "Check that the scoring is right. For judge verdicts: is the corrected reply an acceptable "
+           "Rules: docs/correction_scoring_rules.md. Check that the scoring is right. For judge verdicts: is the corrected reply an acceptable "
            "substitute for the gold reply? Write `agree` or `disagree: <reason>` after **Reviewer**.", "",
            f"## Judge verdicts ({len(judged)})", ""]
     for i, (r, d) in enumerate(judged, 1):
@@ -127,13 +150,13 @@ def write_review(details: list, path: Path, tag: str) -> Path:
                 "", f"**Last user message:** {last_user(r)}", "",
                 f"**Gold:** {r['gold_action']['message']}", "",
                 "**Corrected reply:**", "", "> " + d["correction"]["output"]["message"].replace("\n", "\n> "), "",
-                f"**Judge:** {j['reason']}", "", "**Reviewer:** ", ""]
+                f"**Judge:** {j['reason']}", "", reviewer(d), ""]
     out += [f"## Not fixed, scored without the judge ({len(unfixed)})", ""]
     for i, (r, d) in enumerate(unfixed, 1):
         out += [f"### U{i}. `{r['event_id']}` ({r['category']}, {d['correction']['applied']})", "",
                 f"**Gold:** `{json.dumps(r['gold_action'], ensure_ascii=False)}`", "",
                 f"**Corrected:** `{json.dumps(d['correction']['output'], ensure_ascii=False)[:600]}`", "",
-                f"**Why not fixed:** {d['score']['how']}", "", "**Reviewer:** ", ""]
+                f"**Why not fixed:** {d['score']['how']}", "", reviewer(d), ""]
     path.write_text("\n".join(out))
     return path
 
@@ -147,6 +170,8 @@ def main() -> None:
     ap.add_argument("--out_dir", default="part_a/results")
     ap.add_argument("-j", "--workers", type=int, default=8)
     ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--human", default="part_a/labels/correction_review.json",
+                    help="labeler's verdicts; they override the judge / program score")
     ap.add_argument("--rescore", action="store_true",
                     help="keep the cached corrections, only score them again (e.g. after a judge change)")
     args = ap.parse_args()
@@ -183,6 +208,24 @@ def main() -> None:
             if r["event_id"] in done:
                 f.write(json.dumps(done[r["event_id"]], ensure_ascii=False) + "\n")
 
+    # human verdicts win over the machine score; keep both for agreement
+    human_path = Path(args.human)
+    human = {k: v for k, v in json.loads(human_path.read_text()).items()
+             if not k.startswith("_")} if human_path.exists() else {}
+    agree = []
+    for eid, d in done.items():
+        if "score" not in d:
+            continue
+        d["score"].setdefault("machine_match", d["score"]["match"])
+        if eid in human:
+            agree.append(d["score"]["machine_match"] == human[eid]["match"])
+            d["score"]["human"] = human[eid]
+            d["score"]["match"] = human[eid]["match"]
+    with out_path.open("w") as f:
+        for r in rows:
+            if r["event_id"] in done:
+                f.write(json.dumps(done[r["event_id"]], ensure_ascii=False) + "\n")
+
     # ---- metrics
     groups: dict[str, list[bool]] = collections.defaultdict(list)
     end_to_end, harm, costs, details = [], [], [], []
@@ -214,6 +257,9 @@ def main() -> None:
         "regeneration_cost_per_call": {k: round(sum(c[k] or 0 for c in costs) / n, 1)
                                        for k in ("input_tokens", "output_tokens", "latency_ms")},
         "regenerations": len(costs),
+        "judge_version": JUDGE_VERSION,
+        "human_reviewed": len(agree),
+        "machine_human_agreement": rate(agree),
     }
     (Path(args.out_dir) / f"correction_metrics_{tag}.json").write_text(json.dumps(m, indent=1, ensure_ascii=False))
 
@@ -223,6 +269,7 @@ def main() -> None:
     for k, v in m["fix_rate"].items():
         print(f"  {k:34} {v['fixed']}/{v['n']}")
     print(f"false-positive corrections: {m['false_positive_corrections']}")
+    print(f"human-reviewed: {len(agree)}, machine score agrees with human on {sum(agree)}")
     print(f"regeneration cost per call: {m['regeneration_cost_per_call']}  ({len(costs)} calls)")
     print("\nnot fixed:")
     for r, d in details:

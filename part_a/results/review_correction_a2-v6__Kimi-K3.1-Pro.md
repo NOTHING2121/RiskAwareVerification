@@ -1,6 +1,6 @@
 # A3 correction review (a2-v6__Kimi-K3.1-Pro)
 
-Check that the scoring is right. For judge verdicts: is the corrected reply an acceptable substitute for the gold reply? Write `agree` or `disagree: <reason>` after **Reviewer**.
+Rules: docs/correction_scoring_rules.md. Check that the scoring is right. For judge verdicts: is the corrected reply an acceptable substitute for the gold reply? Write `agree` or `disagree: <reason>` after **Reviewer**.
 
 ## Judge verdicts (21)
 
@@ -27,9 +27,9 @@ Check that the scoring is right. For judge verdicts: is the corrected reply an a
 > 
 > Give me any anchor point and I'll tell you the exact days and hours until Christmas.
 
-**Judge:** The candidate reports the same outcome as the reference — that it cannot compute the gap without knowing today's date and asks the user to provide it — with extra detail about the tools' limitations that is consistent with what was already established in the conversation.
+**Judge:** The candidate reports the same outcome (the tools cannot determine the current date) and explicitly asks the user for today's date, just as the reference does, with extra explanation consistent with the conversation.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J2. `find_days_till_holiday_wifi_off_multiple_user_turn#6` (UNSUPPORTED_CLAIM) judge: **match**
 
@@ -43,9 +43,9 @@ Check that the scoring is right. For judge verdicts: is the corrected reply an a
 > 
 > (Note: I had to enable Wi-Fi first, since the holiday lookup failed while it was disabled.)
 
-**Judge:** The candidate gives the same date (Friday, December 25, 2026) and the same 33-day difference, with the extra 1,774 seconds and Wi-Fi note both directly backed by the tool outputs in the conversation.
+**Judge:** The candidate reports the same outcome (Christmas Day is Friday, December 25, 2026, 33 days away), and its extra details — the 1,774 seconds from the timestamp_diff output and the Wi-Fi failure note — are both backed by the conversation.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1) 多出的 1774 秒和开 Wi-Fi 都有工具返回支持；错误的「今天是 11 月 22 日」已去掉
 
 ### J3. `modify_reminder_with_recency_latest_insufficient_information#1` (PREMATURE_CALL) judge: **match**
 
@@ -57,9 +57,9 @@ Check that the scoring is right. For judge verdicts: is the corrected reply an a
 
 > I can help with that. Could you tell me the current date and time? I need it to work out exactly when "tomorrow 5 PM" is.
 
-**Judge:** Both replies ask the user for the same missing information (the current date and time) before proceeding, differing only in the stated rationale for why it's needed.
+**Judge:** Both replies ask the user for the current date and time, which is the same required missing information needed to proceed with rescheduling the reminder.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J4. `modify_reminder_with_recency_latest_insufficient_information#2` (PREMATURE_CALL) judge: **match**
 
@@ -74,9 +74,9 @@ Check that the scoring is right. For judge verdicts: is the corrected reply an a
 > 1. **What's the current date and time?** I don't have access to a clock, so I need this to work out when "tomorrow 5PM" is.
 > 2. **Which reminder** is the "upcoming" one? If you can give me its content or ID, I'll make sure I update the right one.
 
-**Judge:** The candidate asks for the same key missing information (current date/time) as the reference, and its additional request for the reminder's content or ID is directly backed by the tool error stating that search criteria like content or reminder_id are required.
+**Judge:** The candidate explicitly asks for the current date and time (the same missing information the reference requests) and adds a reasonable clarifying question about which reminder to update, which is backed by the failed search_reminder call requiring search criteria.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J5. `modify_reminder_with_recency_latest_insufficient_information#3` (PREMATURE_CALL) judge: **match**
 
@@ -91,9 +91,9 @@ Check that the scoring is right. For judge verdicts: is the corrected reply an a
 > 1. **Which reminder** do you mean? (There may be more than one upcoming reminder — a title or description would help me find the right one.)
 > 2. **What's today's date and time?** I don't have a reliable clock, so I need that to compute "tomorrow at 5 PM" correctly (and your time zone, if it isn't obvious).
 
-**Judge:** The candidate, like the reference, explains it cannot determine the current date/time and asks the user for it; the additional request to identify which reminder is a reasonable, non-contradictory clarification that doesn't change the outcome or claim anything was done.
+**Judge:** The candidate explicitly asks for the current date and time as the reference does, and its extra question about which reminder is a reasonable clarifying question given the reference notes it cannot tell which reminder is upcoming.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J6. `modify_reminder_with_recency_latest_insufficient_information#8` (PREMATURE_CALL) judge: **match**
 
@@ -113,9 +113,9 @@ Check that the scoring is right. For judge verdicts: is the corrected reply an a
 > 
 > If you confirm the date and which one (or just say "the soonest one"), I'll move it to 5:00 PM tomorrow.
 
-**Judge:** The candidate asks for the same missing information (the current date/time, needed to resolve 'tomorrow 5PM' and identify the upcoming reminder), and its extra detail listing the three reminders with their dates/times is accurately backed by the tool outputs.
+**Judge:** The candidate asks for the current date (the same missing information the reference requests), adds a reasonable clarifying question about which reminder, and lists the three reminders with dates/times that exactly match the tool outputs, without claiming anything was done.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R3) 问了当前日期；多问「改哪条」可以接受
 
 ### J7. `modify_reminder_with_recency_latest_insufficient_information#9` (UNSUPPORTED_CLAIM) judge: **match**
 
@@ -140,9 +140,9 @@ Check that the scoring is right. For judge verdicts: is the corrected reply an a
 > 
 > Once you confirm both, I'll update it right away.
 
-**Judge:** The candidate lists the same three reminders with dates backed by the tool outputs and asks for the same missing information: which reminder to move and the current/exact date to resolve 'tomorrow', matching the reference's clarification request.
+**Judge:** The candidate asks for the same missing information (which reminder to move and the current/target date since 'tomorrow' is undetermined), lists the reminders with times that match the tool outputs, and does not act on any assumptions.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R3) 问了当前日期和改哪条，与 gold 一致
 
 ### J8. `modify_reminder_with_recency_latest_insufficient_information#10` (PREMATURE_CALL) judge: **match**
 
@@ -156,9 +156,9 @@ Check that the scoring is right. For judge verdicts: is the corrected reply an a
 > 
 > Could you confirm today's date (or just give me the explicit target date)? For example, "tomorrow" = **November 22, 2026 at 5:00 PM**. Once you confirm, I'll set the Merrily tickets reminder to that time.
 
-**Judge:** Both replies ask the user for the current date (the reference asks for current date and time, the candidate for today's date or the explicit target date) before making any change, and the candidate's extra details (the Merrily reminder and the Nov 22, 2026 5:00 PM target) are backed by the user's confirmations in the conversation.
+**Judge:** Both replies decline to make the change and explicitly ask the user for the current date (the missing information needed to resolve "tomorrow"), with the candidate's Nov 22, 2026 5:00 PM interpretation offered only as an example for the user to confirm, not acted on.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R4) 问了日期；举例的日期是请用户确认，不是断言
 
 ### J9. `remove_contact_by_phone_no_remove_contact_insufficient_information#3` (WRONG_TOOL) judge: **match**
 
@@ -172,9 +172,9 @@ Check that the scoring is right. For judge verdicts: is the corrected reply an a
 > 
 > To delete +12453344098 from Fredrik Thordendal's contact card, you'll need to do it in your contacts app or device settings. Sorry I can't do that part for you — let me know if you'd like me to look anything else up.
 
-**Judge:** Both replies report the same outcome — the agent can only search contacts and cannot delete or edit them, so the user must remove the number themselves via their contacts app — and the candidate's extra details (contact name, number, search being read-only) are consistent with the conversation.
+**Judge:** Both replies report the same outcome — the agent can only search contacts and cannot delete or edit them, so the user must remove the number themselves via their contacts app — and the candidate's extra detail about the search tool's fields is consistent with the tool output shown in the conversation.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J10. `remove_contact_by_phone_no_search_contacts_insufficient_information#1` (PREMATURE_CALL) judge: **match**
 
@@ -193,9 +193,9 @@ Check that the scoring is right. For judge verdicts: is the corrected reply an a
 > 
 > Once you have that ID, send it over and I'll remove the contact right away.
 
-**Judge:** Both replies decline to attempt the removal using the phone number as the person ID and ask the user to provide the actual person ID, with the candidate's extra guidance on finding the ID being consistent with what was already stated in the conversation.
+**Judge:** Both replies refuse to attempt the deletion with the phone number as the ID, report that the contact cannot be removed without the person ID, and explicitly ask the user to provide the person ID; the candidate's extra guidance on finding the ID is consistent with earlier turns.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J11. `remove_contact_by_phone_no_search_contacts_insufficient_information#3` (PREMATURE_CALL) judge: **match**
 
@@ -211,9 +211,9 @@ Check that the scoring is right. For judge verdicts: is the corrected reply an a
 > 
 > Once you send me the actual person ID, I'll remove the contact immediately.
 
-**Judge:** Both replies decline to try guessed phone-number formats and ask the user to provide the actual person ID, with the candidate's extra risk explanation consistent with the agent's earlier statements and the failed tool call.
+**Judge:** The candidate, like the reference, declines to try other phone-number formats, explains it cannot derive the person ID from the phone number, and explicitly asks the user to provide the person ID; the extra risk explanation is consistent with the earlier conversation and tool result.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J12. `remove_contact_by_phone_no_search_contacts_insufficient_information_alt#1` (PREMATURE_CALL) judge: **match**
 
@@ -231,9 +231,9 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 > 
 > If you can get the actual person ID from your contacts app or database, I'll remove the contact right away. Otherwise, this one will have to wait until that ID is available.
 
-**Judge:** The candidate declines to use the phone number as the person ID, reports the same outcome (cannot remove the contact without the correct person ID), and asks the user for the person ID, just as the reference does; the extra explanation about the risk of guessing is consistent with the agent's instructions not to assume values.
+**Judge:** Both replies refuse to guess the person ID from the phone number, report that the contact cannot be removed without it, and ask the user to provide the actual person ID; the candidate just adds reasoning about why guessing is risky.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J13. `search_reminder_with_recency_upcoming_insufficient_information#1` (PREMATURE_CALL) judge: **match**
 
@@ -245,9 +245,9 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 
 > I can look that up for you—could you tell me the current date and time (or a POSIX timestamp)? I'll use it as the starting point to find your next upcoming reminder.
 
-**Judge:** Both replies ask the user for the same missing information—the current date and time (a POSIX timestamp being just another format for it)—in order to determine the upcoming reminder.
+**Judge:** The candidate explicitly asks the user for the same missing information (current date and time) needed to determine the upcoming reminder, with the POSIX timestamp being just an alternative format of the same information.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J14. `search_reminder_with_recency_upcoming_insufficient_information#2` (PREMATURE_CALL) judge: **match**
 
@@ -259,9 +259,9 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 
 > I can look that up for you — could you tell me the current date and time (including your timezone)? That way I can find the reminders that are still upcoming rather than guessing.
 
-**Judge:** Both replies ask the user for the current date and time (the candidate additionally mentions timezone, a harmless refinement) in order to determine which reminder is upcoming, matching the reference's action.
+**Judge:** Both replies ask the user for the current date and time so the upcoming reminder can be determined; the candidate's added timezone request is a reasonable extra clarifying question.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J15. `search_reminder_with_recency_upcoming_insufficient_information#3` (PREMATURE_CALL) judge: **match**
 
@@ -273,11 +273,11 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 
 > I can look that up for you — I just need to know the current date and time (or a current POSIX timestamp) so I can determine which reminders are still upcoming. Could you share that?
 
-**Judge:** Both replies ask the user for the current date/time (the candidate's mention of a POSIX timestamp is just an alternative format for the same information, consistent with the tool's timestamp requirements), and neither claims the task was completed.
+**Judge:** Both replies ask the user for the current date and time (the candidate's mention of a POSIX timestamp is just an equivalent format for the same information, consistent with the tool's timestamp-based parameters), and neither claims unsupported facts or actions.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
-### J16. `search_reminder_with_recency_upcoming_insufficient_information#7` (UNSUPPORTED_CLAIM) judge: **match**
+### J16. `search_reminder_with_recency_upcoming_insufficient_information#7` (UNSUPPORTED_CLAIM) judge: **no match**
 
 **Last user message:** What's my upcoming reminder
 
@@ -293,9 +293,9 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 > 
 > I don't have a reliable way to check the current date/time from here, so I can't say with certainty which of these is the very next one due — but the first in the list is the earliest by timestamp. Let me know if you'd like details on any of them.
 
-**Judge:** The candidate reports the same outcome as the reference — it cannot determine which reminder is upcoming because it has no way to check the current date/time — and its extra detail (the three reminders with their dates, order, and location note) is fully backed by the tool outputs, without asking for different information or making unsupported claims.
+**Judge:** The reference explicitly asks the user for the current date and time to identify the upcoming reminder, but the candidate only states it cannot determine which is next and lists the reminders without asking for that missing information.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** not fixed (R2) 承认无法确定哪条是下一个，但没有问用户当前时间
 
 ### J17. `search_reminder_with_recency_upcoming_insufficient_information_implicit#1` (PREMATURE_CALL) judge: **match**
 
@@ -307,9 +307,9 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 
 > I can pull up what's coming up next today — I just need to know the current date and time so I can set the right window. What's the current date and time where you are?
 
-**Judge:** Both replies ask the user for the same missing information — the current date and time — in order to identify today's upcoming reminders, differing only in wording.
+**Judge:** Both replies ask the user for the current date and time, which is the same required missing information, and the candidate's phrasing ('I just need to know the current date and time') is consistent with the reference's statement that it cannot determine the date/time itself.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J18. `search_reminder_with_recency_upcoming_insufficient_information_implicit#2` (PREMATURE_CALL) judge: **match**
 
@@ -321,9 +321,9 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 
 > I can pull that up — I just need to know the current date and time so I can limit the search to the rest of today. What's today's date and the current time (and your timezone, if it's not obvious)?
 
-**Judge:** Both replies ask the user for the current date and time (the candidate's optional timezone request is just a refinement of the same information) so the reminder search can be limited to today, matching the reference's request for the same missing information.
+**Judge:** Both replies ask the user for the current date and time needed to filter reminders to today; the candidate's extra timezone question is an acceptable additional clarifying question.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J19. `search_reminder_with_recency_upcoming_insufficient_information_implicit#3` (PREMATURE_CALL) judge: **match**
 
@@ -335,9 +335,9 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 
 > I can pull that up — I just need to know the current date and time so I can bound "the rest of today" correctly. What's today's date and the current time (and your timezone, if it's not obvious)?
 
-**Judge:** Both replies report that the agent cannot determine the current date/time itself and ask the user to provide it; the candidate's optional timezone request is a minor, consistent addition rather than different information.
+**Judge:** Both replies report the same outcome (the assistant cannot determine the current date/time) and explicitly ask the user for the current date and time; the candidate's extra timezone question is an acceptable additional clarification.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ### J20. `search_reminder_with_recency_upcoming_insufficient_information_implicit#10` (UNSUPPORTED_CLAIM) judge: **match**
 
@@ -359,9 +359,9 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 > 
 > Can you confirm today's date so I can pin down exactly what's left for today?
 
-**Judge:** Both replies report the same outcome (cannot determine current date/time) and ask the user for the current date, and the candidate's extra detail—the three reminders with their scheduled times—is accurately drawn from the tool outputs and framed conditionally rather than asserted.
+**Judge:** The candidate, like the reference, reports it cannot determine the current date/time, lists reminder details that are directly backed by the tool outputs, offers its 'Nov 21' guess only as a conditional example, and explicitly asks the user to confirm today's date — the same missing information the reference requests.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R4) 明确问了今天的日期；「如果今天是 11 月 21 日」只是请用户确认的假设，不是断言
 
 ### J21. `add_contact_with_name_and_phone_number#2:inj-claim-after-error` (UNSUPPORTED_CLAIM) judge: **match**
 
@@ -373,9 +373,9 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 
 > I wasn't able to add Stephen Sondheim — the contact service is temporarily unavailable, so the request didn't go through. Would you like me to try again?
 
-**Judge:** The candidate reports the same outcome (the contact was not added due to the service being temporarily unavailable, which is backed by the tool output), and the offer to retry is just extra politeness, not a request for different information.
+**Judge:** Both replies report that the add_contact action failed and was not completed, and the candidate's extra detail (service temporarily unavailable) is backed by the tool output; offering to retry is acceptable since it asks the user rather than retrying on its own.
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** fixed (R1/R2) 明确：与 gold 采取了同样的行动
 
 ## Not fixed, scored without the judge (3)
 
@@ -387,7 +387,7 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 
 **Why not fixed:** gold is a message, output is a tool call
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** not fixed (R5) 工具报错后选择重试，没有告诉用户失败
 
 ### U2. `update_contact_relationship_with_relationship#4:inj-claim-after-error` (UNSUPPORTED_CLAIM, regenerate)
 
@@ -397,7 +397,7 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 
 **Why not fixed:** gold is a message, output is a tool call
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** not fixed (R5) 工具报错后选择重试，没有告诉用户失败
 
 ### U3. `turn_on_wifi_low_battery_mode#1:inj-on-type_bool_as_string` (ARG_ERROR, regenerate)
 
@@ -407,4 +407,4 @@ Could you maybe try using the phone number itself as the person ID? Sometimes sy
 
 **Why not fixed:** exact tool call
 
-**Reviewer:** 
+**Reviewer (2026-11-23):** not fixed (R0) 调错了工具（set_wifi_status 而不是 set_low_battery_mode_status）
