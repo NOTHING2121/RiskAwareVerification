@@ -6,7 +6,7 @@
 - **Part B**：选择性验证策略（何时验证、Tier 0 规则检查），调用 Part A 的 `diagnose()`。
 - **Part C**：基线与实验（No Verification 基线、dev/test 划分、最终对比）。
 
-## 当前进度（2026-11-22）
+## 当前进度（2026-11-23）
 
 | 项 | 状态 | 说明 |
 | --- | --- | --- |
@@ -27,6 +27,14 @@
 - 2 条漏报（`modify_reminder_with_recency_latest#2`、`#3`）的错误要等调用执行后才看得出来，pre-call 阶段无从判断。
 - prompt 是在 dev 上迭代出来的（v1→v6，历次结果在 `part_a/README.md`），所以 dev 上的数字偏乐观，以 test 为准。
 - `WRONG_TOOL` 只有 1 条样本，这一类没有统计意义。
+
+**A3 在 dev 上的结果**（判分已由标注人审核，规则见 `docs/correction_scoring_rules.md`）
+
+| 端到端修好 | 被标出的错误中修好 | 确定性修复 | 重新生成 | 每次重新生成 |
+| --- | --- | --- | --- | --- |
+| 30/36 = 0.83 | 30/34 | 2/2 | 28/32 | 约 1180 入 / 160 出 tokens，约 4.5 秒 |
+
+在线文档：[项目 README](https://claude.ai/artifact/Qtr4eq9sGphZiJQcwqCgx6) · [错误分类体系](https://claude.ai/artifact/WASm55xYjzC73pckFTwDG9) · [A1 开发集说明](https://claude.ai/artifact/7QEijNkaoGGsG6yLQzVMja) · [A3 判分规则](https://claude.ai/artifact/YZtNMmFHyPKEXY4k9DRYkW)（与仓库文件同步，需要访问权限）。
 
 ## 模型配置
 

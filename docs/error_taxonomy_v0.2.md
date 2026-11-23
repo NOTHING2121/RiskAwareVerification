@@ -160,7 +160,7 @@ A1 需要 40–60 个标注事件，约 2/3 有错、1/3 正确（用于测误�
 ```
 
 - 未发现错误时：`error_flag: false`，其余字段为 null。
-- `fix_type = deterministic` 仅限类型转换和格式/单位规范化，`proposed_patch` 为修改后的调用，应用后须重新通过 schema 校验。
+- `fix_type = deterministic` 仅限类型转换和格式/单位规范化。`proposed_patch` 只作参考，不直接应用；实际修复由 A3 的 `correct()` 按规则做（只在类别为 `ARG_ERROR` 时：按 schema 转换类型；号码格式照抄对话里数字相同的号码），改完须重新通过 schema 校验。
 - `fix_type = regenerate` 时，`explanation` 发给主 Agent 重新生成一次，结果不再复查，其 token 和延迟计入验证成本。
 
 ## 待讨论问题
