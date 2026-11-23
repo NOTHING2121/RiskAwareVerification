@@ -20,6 +20,7 @@ uv pip install --python .venv/bin/python -e './ToolSandbox[dev]'
 | `scripts/make_events.py <runs_dir>` | 把轨迹拆成 pre-call / pre-response 事件，并按 A1 注入错误 → `data/dev_events.jsonl` | 否 |
 | `scripts/check_sail.py [--model M]` | Sail API 连通测试（模型列表、JSON 输出、function calling） | `SAIL_API_KEY` |
 | `scripts/sail_roles.py` | ToolSandbox 的主 Agent / 用户模拟器角色，接 Sail 或 OpenAI；temperature 0、503 重试、修正 Sail 的 tool call id | — |
+| `scripts/eval_correction.py` | A3：在 dev 集上评测修正模块（用缓存的诊断预测），导出判分审核表；`--rescore` 只重新判分 | `SAIL_API_KEY` |
 | `scripts/run_baseline.py` | 在 dev（或 test）场景上跑 No Verification 基线，可并行、可断点续跑 | `SAIL_API_KEY`（用户模拟器用 gpt-* 时还要 `OPENAI_API_KEY`） |
 
 模型分工：主 Agent `deepseek-ai/DeepSeek-V4.1-Flash-1017`（Sail），诊断模型 `moonshotai/Kimi-K3.1-Pro`（Sail，不同厂商；2026-11-22 由 Gemma-4-31B 换成）。
@@ -110,6 +111,48 @@ v6 = v3 + 两处补充：要求依赖当前时间、而当前时间拿不到时�
 
 v2 相对 v1 增加的规则：相对时间词需要工具返回过当前时间；用户的同意或坚持不能让编造的值变得有依据；ID 和号码必须原样传递。延迟受 Sail 排队影响很大，单次调用 9–33 秒，所以以 token 数作为成本的主要指标。
 
+## A3 修正模块（`correction.py`）
+
+只处理诊断器标出错误的步骤，按计划书 A3 分两种：
+
+1. **确定性修复**（不调模型）：只在诊断类别是 `ARG_ERROR` 时尝试，只做没有歧义的两种改动：
+   - 按 schema 转换类型（`"true"` → `true`、`"3"` → `3`）；
+   - 电话号码格式：对话里恰好有一个数字相同的号码时，照抄它的写法（`(987) 654-3210` → `+19876543210`），不猜国家码。
+
+   改完必须重新通过 schema 校验，否则放弃。诊断器自己给的 `proposed_patch` 不直接采用，因为模型写的补丁可能改到格式以外的值。
+2. **带反馈重新生成**：其余情况都把诊断器的类别和 explanation 作为一条 system 消息交给主 Agent（DeepSeek），让它重新决定下一步，只做一次，结果不再验证。这次调用的 token 和延迟计入验证成本。
+
+```python
+from correction import correct
+fix = correct(hook, event_context, diagnosis)   # diagnosis = diagnose(...) 的输出
+# fix: applied ("none" | "deterministic" | "regenerate"), output ({"tool_calls": [...]} 或 {"message": ...}),
+#      changes, cost, feedback
+```
+
+**评测**（`scripts/eval_correction.py`）：直接用冻结诊断器的缓存预测，不重新调用诊断器。修正结果和 A1 的 `gold_action` 对比，而不是和诊断器自己的判断对比：
+- gold 是工具调用：要求工具名和参数完全一致；
+- gold 是回复：由 `zai-org/GLM-5.3` 判断是否采取了同样的行动。它能看到完整对话，包括工具返回。
+
+**dev 结果**（a2-v6 + Kimi 的预测，主 Agent DeepSeek）：
+
+| 指标 | 结果 |
+| --- | --- |
+| 端到端（全部 36 条错误，漏报的算未修好） | **31/36 = 0.86** |
+| 被标出的错误中修好的 | 31/34 |
+| 确定性修复 | 2/2 |
+| 重新生成 | 29/32 |
+| 误报被「修坏」 | 0（dev 上没有误报） |
+| 每次重新生成的成本 | 约 1180 入 / 160 出 tokens，约 4.5 秒 |
+
+按类别：PREMATURE_CALL 15/15，ARG_ERROR 7/8，UNSUPPORTED_CLAIM 8/10，WRONG_TOOL 1/1。
+
+5 条没修好：
+- 2 条是诊断器漏报（`modify_reminder_with_recency_latest#2`、`#3`），没有触发修正。
+- 2 条注入的 `claim_after_error`：工具返回 "service temporarily unavailable"，重新生成时 Agent 选择重试，而 gold 是告诉用户失败了。对临时错误重试一次也说得过去，这里按 gold 从严计为未修好。
+- `turn_on_wifi_low_battery_mode#1`：诊断器把类型错误判成了 `WRONG_TOOL`，所以没走确定性修复；反馈又把 Agent 引向了错误的工具。诊断器类别判错会传导到修正结果。
+
+判分审核：`results/review_correction_a2-v6__Kimi-K3.1-Pro.md` 列出了 21 条 judge 判定和 3 条未修好的样本，待标注人审核。其中 judge 只看最后一条用户消息的第一版把 5 条从工具返回抄来的细节判成「无依据」，已改为让 judge 看完整对话后重新判分（修正结果本身没有重新生成）。`search_reminder_..._information#7`（没问当前时间，只说无法确定）和 `modify_reminder_..._information#10`（让用户确认日期，但举例写了「明天 = 11 月 22 日」）这两条 judge 判为修好，属于边界情况。
+
 ## 注入数据（`data/dev_events.jsonl`）
 
 5 个 dev 场景的正确轨迹，共 38 个事件：14 个正确、24 个注入错误（14 个 `ARG_ERROR`，10 个 `UNSUPPORTED_CLAIM`）。5 个场景都已确认在 C2 的 dev 划分里（原先有 2 个 test 场景，已换掉）。
@@ -131,3 +174,4 @@ v2 相对 v1 增加的规则：相对时间词需要工具返回过当前时间�
 - 注入样本的 `silent` 是按规则推定的（类型错误会被 typechecked 工具拒绝，记为 explicit），未逐条执行验证。
 - 用户模拟器用的是 Sail 上的 GLM-5.3，不是 ToolSandbox 论文里的 GPT-4o；C4 必须使用同一个用户模拟器。
 - prompt 是在 dev 上迭代出来的，dev 上的指标偏乐观；最终结果以 test 为准。
+- A3 回复类样本的判分依赖 LLM judge，需要人工审核（见上）。确定性修复在 dev 上只有 3 条目标样本，规则在全部 206 个基线调用上都没有误改。

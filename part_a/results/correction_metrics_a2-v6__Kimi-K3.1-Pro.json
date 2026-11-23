@@ -1,0 +1,87 @@
+{
+ "diagnostic_preds": "part_a/results/preds_a2-v6__Kimi-K3.1-Pro.jsonl",
+ "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "judge_model": "zai-org/GLM-5.3",
+ "end_to_end_fix_rate_all_errors": {
+  "fixed": 31,
+  "n": 36,
+  "rate": 0.861
+ },
+ "fix_rate": {
+  "applied:deterministic": {
+   "fixed": 2,
+   "n": 2,
+   "rate": 1.0
+  },
+  "applied:regenerate": {
+   "fixed": 29,
+   "n": 32,
+   "rate": 0.906
+  },
+  "category:ARG_ERROR": {
+   "fixed": 7,
+   "n": 8,
+   "rate": 0.875
+  },
+  "category:PREMATURE_CALL": {
+   "fixed": 15,
+   "n": 15,
+   "rate": 1.0
+  },
+  "category:UNSUPPORTED_CLAIM": {
+   "fixed": 8,
+   "n": 10,
+   "rate": 0.8
+  },
+  "category:WRONG_TOOL": {
+   "fixed": 1,
+   "n": 1,
+   "rate": 1.0
+  },
+  "flagged": {
+   "fixed": 31,
+   "n": 34,
+   "rate": 0.912
+  },
+  "gold_fix_type:deterministic": {
+   "fixed": 2,
+   "n": 3,
+   "rate": 0.667
+  },
+  "gold_fix_type:regenerate": {
+   "fixed": 29,
+   "n": 31,
+   "rate": 0.935
+  },
+  "gold_kind:message": {
+   "fixed": 21,
+   "n": 23,
+   "rate": 0.913
+  },
+  "gold_kind:tool_call": {
+   "fixed": 10,
+   "n": 11,
+   "rate": 0.909
+  },
+  "source:baseline": {
+   "fixed": 20,
+   "n": 20,
+   "rate": 1.0
+  },
+  "source:injected": {
+   "fixed": 11,
+   "n": 14,
+   "rate": 0.786
+  }
+ },
+ "false_positive_corrections": {
+  "n": 0,
+  "made_worse": 0
+ },
+ "regeneration_cost_per_call": {
+  "input_tokens": 1181.0,
+  "output_tokens": 162.8,
+  "latency_ms": 4467.0
+ },
+ "regenerations": 32
+}

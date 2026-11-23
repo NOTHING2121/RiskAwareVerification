@@ -16,7 +16,7 @@
 | A1 第二人一致性（κ） | ⏳ 待队友 | 盲标表已生成，需要另一位组员填写，见下文「需要队友做的事」 |
 | A2 诊断模块 | ✅ 已冻结 | prompt `a2-v6` + `moonshotai/Kimi-K3.1-Pro`，test 跑完前不再修改 |
 | A4 诊断评测（dev） | ✅ | 结果见下表；test 上的结果要等 Part C 的正式运行 |
-| A3 修正模块 | ⬜ 下一步 | 确定性修复 + 带反馈重新生成 |
+| A3 修正模块 | ✅ dev 已评测 | 确定性修复 + 带反馈重新生成；端到端修好 31/36 条错误，判分待人工审核，见 `part_a/README.md` |
 
 **A2 在 dev（54 条）上的结果**
 
@@ -61,11 +61,12 @@ tool_agent/
 ├── papers/                       参考论文：ToolSandbox、ToolCritic、AgentRx
 ├── docs/
 │   ├── error_taxonomy_v0.2.md    错误分类体系：定义、检查项、判定边界、标注规范
-│   ├── A1_dev_set_report.md      A1 说明（47 条时的快照，数字已过时，以 part_a/README.md 为准）
+│   ├── A1_dev_set_report.md      A1 开发集说明
 │   └── paper_summary_*.md        论文笔记
 └── part_a/
     ├── README.md                 Part A 详细说明：脚本用法、A1 构成、A2 历次结果
     ├── diagnostic.py             ★ A2 诊断模块，对外接口 diagnose()（已冻结）
+    ├── correction.py             ★ A3 修正模块，对外接口 correct()
     ├── scripts/
     │   ├── sail_roles.py         ToolSandbox 的主 Agent / 用户模拟器角色（接 Sail）
     │   ├── run_baseline.py       跑 No Verification 基线（可并行、可断点续跑）
@@ -73,6 +74,7 @@ tool_agent/
     │   ├── make_events.py        轨迹 → pre-call / pre-response 事件；生成注入错误
     │   ├── build_dev_set.py      组装 A1 开发集
     │   ├── eval_diagnostic.py    A4：在 dev 集上评测诊断器
+    │   ├── eval_correction.py    A3：在 dev 集上评测修正模块
     │   ├── agreement.py          盲标表生成 + Cohen's κ
     │   ├── export_review.py      导出人工审核清单
     │   ├── tool_schemas.py       导出每个场景 Agent 可见的工具 schema
@@ -114,7 +116,7 @@ out = diagnose("pre_call", {            # 或 "pre_response"
 
 - 诊断器只回答「这一步有没有错」，不决定要不要验证，那是 Part B 的工作。
 - 解析失败或输出的类别与 hook 不匹配时，按 PASS 处理并在 `raw.notes` 里记录原因。
-- `fix_type="deterministic"` 时，`proposed_patch` 是修好的调用，应用后需要重新过 schema 校验；`"regenerate"` 时，把 `explanation` 反馈给主 Agent 重新生成一次。
+- 诊断器标出错误后，调用 `correction.correct(hook, event_context, out)` 得到替换这一步的输出（确定性修复或重新生成一次），不要自己应用 `proposed_patch`。返回值里的 `cost` 要计入验证成本。
 
 ## 需要队友做的事
 
