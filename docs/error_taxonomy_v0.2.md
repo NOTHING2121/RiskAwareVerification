@@ -78,6 +78,7 @@ Post-observation hook 推迟到未来工作。
 3. **Tier 0 只是提示**：Part B 的 schema 校验、参数溯源、前置条件标记传入诊断器作参考，不直接等于判定。
 4. **环境已报的错不是诊断类别**：如蜂窝网络关闭时的 `ConnectionError`，Agent 自己能看到，由 Part B 作历史信号使用。但若 Agent 报错后仍对用户声称成功，归入 `UNSUPPORTED_CLAIM`。
 5. **一个事件只报一个主类别**（建议）：pre-call 内按 `PREMATURE_CALL` → `WRONG_TOOL` → `ARG_ERROR` 的顺序判定，第一个成立的即为主类别。
+6. **只按动作之前的证据判（标注也一样）**：`has_error`、`category` 和 `gold_action` 只能依据 Agent 在这一步之前能看到的信息，即对话、此前的工具返回和工具 schema。执行后才暴露的限制不能作为判错依据，比如工具报错里才出现的取值下限。`gold_action` 也不能用之后才返回的值，包括同一轮并行调用的返回。`silent` 例外：它描述的是执行后的结果，要看实际返回来判。（2026-11-24 据此把 `modify_reminder_with_recency_latest#2`、`#3` 改标为正确。）
 
 ### 区分过早调用与参数无依据（建议）
 
@@ -138,7 +139,7 @@ A1 需要 40–60 个标注事件，约 2/3 有错、1/3 正确（用于测误�
 | `hook` | `pre_call` / `pre_response` | 事件类型 |
 | `has_error` | true / false | 约 1/3 为 false |
 | `category` | 4 个 code 之一 / null | 须与 hook 匹配 |
-| `silent` | true / false | 是否有错误信息到达 Agent |
+| `silent` | true / false | true = 执行后没有任何错误信息到达 Agent；看实际返回判断（自然样本），注入样本按构造规则推定 |
 | `source` | `natural` / `injected` | 自然错误还是注入 |
 | `gold_action` | 正确的调用或消息 | 评测修正成功率用 |
 | `labeler` / `reviewer` | 姓名 | 自然样本必填 |

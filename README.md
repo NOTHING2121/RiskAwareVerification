@@ -6,25 +6,25 @@
 - **Part B**：选择性验证策略（何时验证、Tier 0 规则检查），调用 Part A 的 `diagnose()`。
 - **Part C**：基线与实验（No Verification 基线、dev/test 划分、最终对比）。
 
-## 当前进度（2026-11-23）
+## 当前进度（2026-11-24）
 
 | 项 | 状态 | 说明 |
 | --- | --- | --- |
 | 错误分类体系 | ✅ v0.2 | 4 类：`PREMATURE_CALL`、`WRONG_TOOL`、`ARG_ERROR`（pre-call）和 `UNSUPPORTED_CLAIM`（pre-response），见 `docs/error_taxonomy_v0.2.md` |
 | No Verification 基线（dev） | ✅ | 40 个 dev 场景全部跑完，平均 similarity 0.753，7 条轨迹失败 |
-| A1 开发标注集 | ✅ 标注已审核 | 54 条事件：36 条错误（22 条自然、14 条注入）+ 18 条正确，19 条静默错误，覆盖 26 个场景。**全部 40 条自然样本的标签和 6 个关键失败步骤都已由标注人逐条审核确认** |
-| A1 第二人一致性（κ） | ⏳ 待队友 | 盲标表已生成，需要另一位组员填写，见下文「需要队友做的事」 |
+| A1 开发标注集 | ✅ 标注已审核 | 54 条事件：34 条错误（20 条自然、14 条注入）+ 20 条正确，19 条静默错误，覆盖 26 个场景。**全部 40 条自然样本的标签和 6 个关键失败步骤都已由标注人逐条审核确认** |
+| A1 第二人一致性（κ） | ⏳ 待队友 | 盲标表已按队友意见改成两遍（先判错误和类别，再看实际返回判静默），需要另一位组员填写，见下文「需要队友做的事」 |
 | A2 诊断模块 | ✅ 已冻结 | prompt `a2-v6` + `moonshotai/Kimi-K3.1-Pro`，test 跑完前不再修改 |
 | A4 诊断评测（dev） | ✅ | 结果见下表；test 上的结果要等 Part C 的正式运行 |
-| A3 修正模块 | ✅ dev 已评测 | 确定性修复 + 带反馈重新生成；端到端修好 30/36 条错误，判分已人工审核，规则见 `docs/correction_scoring_rules.md` |
+| A3 修正模块 | ✅ dev 已评测 | 确定性修复 + 带反馈重新生成；端到端修好 30/34 条错误，判分已人工审核，规则见 `docs/correction_scoring_rules.md` |
 
 **A2 在 dev（54 条）上的结果**
 
 | Precision | Recall | 误报率 | 静默错误 recall | 关键步骤 recall | 类别准确率 | 每次调用 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1.00 | 0.94 | 0.00 | 19/19 | 6/6 | 0.97 | 约 2200 入 / 750 出 tokens，约 6 秒 |
+| 1.00 | 1.00（改标前 0.94） | 0.00 | 19/19（自然 10/10，注入 9/9） | 6/6 | 0.97 | 约 2200 入 / 750 出 tokens，约 6 秒 |
 
-- 2 条漏报（`modify_reminder_with_recency_latest#2`、`#3`）的错误要等调用执行后才看得出来，pre-call 阶段无从判断。
+- 2026-11-24 队友复核后，`modify_reminder_with_recency_latest#2`、`#3` 由 `ARG_ERROR` 改标为正确。原因是它们的标签用了动作之后才有的信息，规则见 taxonomy「判定原则」第 6 条。这两条正是原来仅有的 2 条漏报，所以 recall 从 0.94 变成 1.00；这是看到漏报后做的修订，两个数都报告。
 - prompt 是在 dev 上迭代出来的（v1→v6，历次结果在 `part_a/README.md`），所以 dev 上的数字偏乐观，以 test 为准。
 - `WRONG_TOOL` 只有 1 条样本，这一类没有统计意义。
 
@@ -32,7 +32,7 @@
 
 | 端到端修好 | 被标出的错误中修好 | 确定性修复 | 重新生成 | 每次重新生成 |
 | --- | --- | --- | --- | --- |
-| 30/36 = 0.83 | 30/34 | 2/2 | 28/32 | 约 1180 入 / 160 出 tokens，约 4.5 秒 |
+| 30/34 = 0.88（改标前 30/36） | 30/34 | 2/2 | 28/32 | 约 1180 入 / 160 出 tokens，约 4.5 秒 |
 
 在线文档：[项目 README](https://claude.ai/artifact/Qtr4eq9sGphZiJQcwqCgx6) · [错误分类体系](https://claude.ai/artifact/WASm55xYjzC73pckFTwDG9) · [A1 开发集说明](https://claude.ai/artifact/7QEijNkaoGGsG6yLQzVMja) · [A3 判分规则](https://claude.ai/artifact/YZtNMmFHyPKEXY4k9DRYkW)（与仓库文件同步，需要访问权限）。
 
@@ -102,7 +102,8 @@ tool_agent/
     │   ├── suggested_labels_baseline_dev.json   每条标签的判定理由和修改记录
     │   ├── critical_steps_baseline_dev.json  失败轨迹的关键失败步骤
     │   ├── correction_review.json            A3 判分的人工审核结论
-    │   ├── blind_sheet.md / blind_labels_reviewer.json   给第二标注人的盲标表
+    │   ├── blind_sheet.md / blind_outcomes.md   盲标表：第一遍（调用前证据）/ 第二遍（实际返回）
+    │   ├── blind_labels_reviewer.json        第二标注人的答题卡
     │   ├── blind_map_reviewer.json           盲标编号对照表（不要给第二标注人看）
     │   └── review_correct.md/.json           正确样本审核清单
     └── results/                  每个 prompt 版本 × 模型的预测、指标和 prompt 快照
@@ -130,7 +131,11 @@ out = diagnose("pre_call", {            # 或 "pre_response"
 
 ## 需要队友做的事
 
-1. **第二人盲标（κ）**：只看 `part_a/labels/blind_sheet.md`，把判断填进 `part_a/labels/blind_labels_reviewer.json`，然后运行 `.venv/bin/python part_a/scripts/agreement.py kappa`。不要打开对照表和其他标签文件。
+1. **第二人盲标（κ）**：答案都填在 `part_a/labels/blind_labels_reviewer.json`，分两遍做：
+   - 第一遍只看 `part_a/labels/blind_sheet.md`（完整的调用前上下文和工具 schema），填 has_error 和类别，然后提交；
+   - 第二遍打开 `part_a/labels/blind_outcomes.md`（执行后的实际返回），给标成错误的事件填 silent。
+
+   最后运行 `.venv/bin/python part_a/scripts/agreement.py kappa`。不要打开对照表和其他标签文件。
 2. **Part B**：确定 Tier 0 标记传给 `diagnose()` 的格式（目前用本地简易版代替），以及 pre-response hook 的触发条件。
 3. **Part C**：
    - `convert_currency_canonicalize` 需要 `RAPID_API_KEY`，目前已排除；

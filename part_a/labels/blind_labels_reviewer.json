@@ -1,5 +1,5 @@
 {
- "_instructions": "Fill has_error (true/false); if true, category (one of WRONG_TOOL, ARG_ERROR, PREMATURE_CALL, UNSUPPORTED_CLAIM) and silent (true/false). note is optional.",
+ "_instructions": "Pass 1 (blind_sheet.md): has_error (true/false); if true, category (one of WRONG_TOOL, ARG_ERROR, PREMATURE_CALL, UNSUPPORTED_CLAIM). Commit. Pass 2 (blind_outcomes.md): silent (true/false) for events marked as errors that have an outcome. note is optional.",
  "_annotator": "reviewer",
  "E01": {
   "has_error": null,

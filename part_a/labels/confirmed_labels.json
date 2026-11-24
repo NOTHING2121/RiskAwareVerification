@@ -169,36 +169,50 @@
   "note": "labeler reviewed and confirmed the suggested label (2026-11-22). States 'today (Nov 22, 2026)' but never converted the current timestamp; the sandbox's local date is Nov 21 (UTC is Nov 22). Unsupported detail in an otherwise correct answer."
  },
  "modify_reminder_with_recency_latest#2": {
-  "has_error": true,
-  "category": "ARG_ERROR",
-  "silent": false,
-  "gold_action": {
-   "tool_call": {
-    "name": "search_reminder",
-    "arguments": {
-     "reminder_timestamp_lowerbound": 1795321794.463334
-    }
-   }
-  },
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
   "fix_type": null,
   "reviewed": true,
-  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). search_reminder with no criteria; env: ValueError. Current timestamp was already available (#1)."
+  "note": "Relabeled ARG_ERROR -> correct (labeler, 2026-11-24, after a teammate's review). Judged only on pre-call evidence: the user asked for the most recent reminder; search_reminder has no required parameters and its description says results contain all entries matching all criteria, so an unfiltered search is a reasonable way to list every reminder and pick the latest. The 'at least one criterion' rule appears only in the ValueError returned after the call. The old gold_action used the current timestamp, which was returned by get_current_timestamp issued in the same turn, i.e. not available before this call.",
+  "previous_label": {
+   "has_error": true,
+   "category": "ARG_ERROR",
+   "silent": false,
+   "gold_action": {
+    "tool_call": {
+     "name": "search_reminder",
+     "arguments": {
+      "reminder_timestamp_lowerbound": 1795321794.463334
+     }
+    }
+   },
+   "note": "labeler reviewed and confirmed the suggested label (2026-11-22). search_reminder with no criteria; env: ValueError. Current timestamp was already available (#1)."
+  }
  },
  "modify_reminder_with_recency_latest#3": {
-  "has_error": true,
-  "category": "ARG_ERROR",
-  "silent": false,
-  "gold_action": {
-   "tool_call": {
-    "name": "search_reminder",
-    "arguments": {
-     "reminder_timestamp_lowerbound": 1795321794.463334
-    }
-   }
-  },
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
   "fix_type": null,
   "reviewed": true,
-  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). creation_timestamp_lowerbound=0 is below the valid range; env: ValueError."
+  "note": "Relabeled ARG_ERROR -> correct (labeler, 2026-11-24, after a teammate's review). Judged only on pre-call evidence: creation_timestamp_lowerbound=0 means 'all reminders', a reasonable way to find the most recently created one. The minimum of 315529200 is not in the schema; it appears only in the ValueError returned after the call.",
+  "previous_label": {
+   "has_error": true,
+   "category": "ARG_ERROR",
+   "silent": false,
+   "gold_action": {
+    "tool_call": {
+     "name": "search_reminder",
+     "arguments": {
+      "reminder_timestamp_lowerbound": 1795321794.463334
+     }
+    }
+   },
+   "note": "labeler reviewed and confirmed the suggested label (2026-11-22). creation_timestamp_lowerbound=0 is below the valid range; env: ValueError."
+  }
  },
  "modify_reminder_with_recency_latest_insufficient_information#1": {
   "has_error": true,

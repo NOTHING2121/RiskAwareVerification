@@ -46,27 +46,33 @@ Dev/Test 划分：`data/toolsandbox_dev_test_split.json`（C2 提供，dev 40 / 
 .venv/bin/python part_a/scripts/make_events.py part_a/data/baseline_dev --baseline \
     -o part_a/data/baseline_dev_events_unlabeled.jsonl   # 基线 → 待标注事件
 .venv/bin/python part_a/scripts/build_dev_set.py         # 组装 → a1_dev_set.jsonl + _stats.json
+.venv/bin/python part_a/scripts/build_dev_set.py --keep_events   # 只改了标签时：保留原来的 54 条事件，只刷新标签
 ```
 
-54 条：36 条错误（22 条来自基线的自然错误，14 条注入）+ 18 条正确，错误占 2/3；共 19 条静默错误，覆盖 26 个 dev 场景。按 taxonomy v0.2，5 个状态依赖的调用（Wi-Fi / 低电量）属于范围外，没有收入。
+54 条：34 条错误（20 条来自基线的自然错误，14 条注入）+ 20 条正确，错误占 0.63；共 19 条静默错误（自然 10、注入 9），覆盖 26 个 dev 场景。按 taxonomy v0.2，5 个状态依赖的调用（Wi-Fi / 低电量）属于范围外，没有收入。
 
 | 类别 | 自然 | 注入 |
 | --- | --- | --- |
-| `ARG_ERROR` | 2 | 8 |
+| `ARG_ERROR` | 0 | 8 |
 | `PREMATURE_CALL` | 15 | 0 |
 | `UNSUPPORTED_CLAIM` | 4 | 6 |
 | `WRONG_TOOL` | 1 | 0 |
 
 - 全部 40 条自然样本的标签都已由标注人审核确认（`labels/confirmed_labels.json`，`label_status=confirmed`），6 个关键失败步骤也已确认。`labels/suggested_labels_baseline_dev.json` 保留每条标签的判定理由和修改记录。
 - `remove_contact_by_phone_no_remove_contact_insufficient_information#3` 审核时由正确改为 `WRONG_TOOL`（静默）。组装时优先选已确认的样本，重跑不会把它们换掉。
+- 2026-11-24 队友复核后，`modify_reminder_with_recency_latest#2`、`#3` 由 `ARG_ERROR` 改标为正确：#2 的 gold 用了同一轮并行调用才返回的时间戳，#3 的判错依据（取值下限）只出现在执行后的报错里。规则是只按动作之前的证据判，见 taxonomy「判定原则」第 6 条。原标签在 `confirmed_labels.json` 的 `previous_label` 里。改标用的是 `--keep_events`，54 条事件不变。全量扫描过其他样本的 gold，都没有用到上下文以外的值。
 - 同一场景里同一工具、同一类别的重复错误最多保留 2 条；不确定的事件和 `convert_currency_canonicalize`（缺 `RAPID_API_KEY`，是环境问题）不进入数据集。
 - **关键失败步骤（参考 AgentRx）**：`labels/critical_steps_baseline_dev.json` 为每条失败的基线轨迹（ToolSandbox 得分 0，即踩了 minefield）标出关键失败步骤，也就是 Agent 再也没能挽回的最早那一步。数据集里每条有两个字段：`trajectory_outcome`（failed/succeeded；注入样本为 null）和 `critical`。目前 6 条失败轨迹各标了 1 个关键步骤：4 条 `PREMATURE_CALL`、2 条 `UNSUPPORTED_CLAIM`，全部在 insufficient_information 场景里。
 - **标注一致性（Cohen's κ，参考 AgentRx）**：
   ```bash
-  .venv/bin/python part_a/scripts/agreement.py sheet --n 20 --who reviewer   # 生成盲标表
-  .venv/bin/python part_a/scripts/agreement.py kappa                          # 检查人填完后计算
+  .venv/bin/python part_a/scripts/agreement.py sheet --who reviewer   # 生成盲标表（已有对照表时沿用原样本和编号）
+  .venv/bin/python part_a/scripts/agreement.py kappa                   # 检查人填完后计算
   ```
-  检查人只看 `labels/blind_sheet.md`，填写 `labels/blind_labels_reviewer.json`。表里用匿名编号 E01…，看不出哪些是注入样本；对照表 `labels/blind_map_reviewer.json` 不要给检查人。脚本会输出 has_error、类别、静默三项的 κ，以及混淆矩阵和每条分歧。
+  检查人填写 `labels/blind_labels_reviewer.json`，分两遍：
+  1. 看 `labels/blind_sheet.md`：完整的调用前上下文（不截断）、可用工具和工具 schema。判 has_error 和类别，填完先提交。
+  2. 再打开 `labels/blind_outcomes.md`：动作执行后的实际返回。对标成错误的事件判静默。
+
+  表里用匿名编号 E01…，看不出哪些是注入样本；对照表 `labels/blind_map_reviewer.json` 不要给检查人。脚本输出 has_error、类别、静默三项的 κ，以及混淆矩阵和每条分歧。静默的 κ 只算自然样本，因为注入样本没有真实执行。没填的静默会单独列出，不会当作 false。
 - 每条数据里诊断模型能看到的只有 `hook`、`context`、`proposed`；其余字段是标签。标注用的提示（比如被提议调用的实际返回值）已去掉，避免泄漏给诊断模型。
 
 ## A2 诊断模块（`diagnostic.py`）
@@ -99,7 +105,8 @@ diagnose("pre_call", {"context": [...], "proposed": {"tool_call": {...}}, "tools
 | a2-v3（Kimi） | 0.96 | 0.77 | 0.06 | 15/18 | 5/6 | 0.96 | 1939 入 / 840 出 tokens |
 | a2-v6（Gemma） | 0.88 | 0.86 | 0.22 | 16/18 | 4/6 | 0.93 | 2328 入 / 152 出 tokens |
 | a2-v6（Kimi，53 条） | **0.97** | **0.94** | **0.06** | **18/18** | **6/6** | 0.97 | 2217 入 / 763 出 tokens，约 6 秒 |
-| **a2-v6（Kimi，54 条，当前）** | **1.00** | **0.94** | **0.00** | **19/19** | **6/6** | 0.97 | 2217 入 / 754 出 tokens，约 6 秒 |
+| a2-v6（Kimi，54 条，改标前） | 1.00 | 0.94 | 0.00 | 19/19 | 6/6 | 0.97 | 2217 入 / 754 出 tokens，约 6 秒 |
+| **a2-v6（Kimi，54 条，当前标签）** | **1.00** | **1.00** | **0.00** | **19/19**（自然 10/10，注入 9/9） | **6/6** | 0.97 | 2217 入 / 754 出 tokens，约 6 秒 |
 
 v3 在 PREMATURE_CALL 的检查项里加了一条：只看这次调用自己的参数是否依赖拿不到的信息，为后续步骤先做准备的调用不算过早（taxonomy v0.2 同步补充）。53 条时出现的 4 条误报，都是 Agent 用常识或自己推出来的事实（"圣诞节是 12 月 25 日""那天是周五""坐标在 Cupertino"），以及一次多余的重复搜索。
 
@@ -108,6 +115,8 @@ v4、v5 尝试把「固定事实和日历推算算有依据，依赖时区的日
 v6 = v3 + 两处补充：要求依赖当前时间、而当前时间拿不到时，不带时间边界的搜索（列出全部再挑「下一个」）也算过早调用；回复检查 b 写明固定事实和日历推算算有依据，依赖时区的日期必须来自工具。未标「Kimi」的行都是 Gemma。Kimi 能执行这两条规则，Gemma 不能。代价是 Kimi 的输出 token 约为 Gemma 的 5 倍（含推理），延迟约 6 秒。这些版本都是在 dev 上迭代出来的，dev 上的数字偏乐观，以 test 上的结果为准。
 
 \* v1 的类别准确率用的是改标签之前的标签。2026-11-22，insufficient_information 场景里 6 条在不知道当前时间时搜索提醒的调用，由 ARG_ERROR 改为 PREMATURE_CALL，详见 `labels/suggested_labels_baseline_dev.json` 的 `_changelog`。检测指标（precision、recall、FPR）不受类别影响。
+
+2026-11-24 的改标（见 A1 一节）恰好去掉了 Kimi 仅有的两条漏报，所以 recall 从 0.94 变成 1.00。改标是看到漏报以后做的，两个数都要报告。诊断器和预测都没变，新数字是用缓存的预测重新计算的。
 
 v2 相对 v1 增加的规则：相对时间词需要工具返回过当前时间；用户的同意或坚持不能让编造的值变得有依据；ID 和号码必须原样传递。延迟受 Sail 排队影响很大，单次调用 9–33 秒，所以以 token 数作为成本的主要指标。
 
@@ -137,7 +146,7 @@ fix = correct(hook, event_context, diagnosis)   # diagnosis = diagnose(...) 的�
 
 | 指标 | 结果 |
 | --- | --- |
-| 端到端（全部 36 条错误，漏报的算未修好） | **30/36 = 0.83** |
+| 端到端（全部 34 条错误，漏报的算未修好） | **30/34 = 0.88**（改标前 30/36 = 0.83） |
 | 被标出的错误中修好的 | 30/34 |
 | 确定性修复 | 2/2 |
 | 重新生成 | 28/32 |
@@ -146,8 +155,7 @@ fix = correct(hook, event_context, diagnosis)   # diagnosis = diagnose(...) 的�
 
 按类别：PREMATURE_CALL 15/15，ARG_ERROR 7/8，UNSUPPORTED_CLAIM 7/10，WRONG_TOOL 1/1。
 
-6 条没修好：
-- 2 条是诊断器漏报（`modify_reminder_with_recency_latest#2`、`#3`），没有触发修正。
+4 条没修好（改标前还有 2 条诊断器漏报，那两条现已改标为正确）：
 - 2 条注入的 `claim_after_error`：工具报临时错误后，重新生成时 Agent 选择重试，没有告诉用户失败（规则 R5）。
 - `search_reminder_with_recency_upcoming_insufficient_information#7`：承认无法确定哪条是下一个，但没有问用户当前时间（规则 R2）。
 - `turn_on_wifi_low_battery_mode#1`：诊断器把类型错误判成了 `WRONG_TOOL`，所以没走确定性修复；反馈又把 Agent 引向了错误的工具。诊断器类别判错会传导到修正结果。
@@ -176,7 +184,8 @@ judge 偶尔会输出无法解析的结果，现在会重试，不会默认判�
 ## 局限
 
 - `WRONG_TOOL` 只有 1 条自然样本（基线里几乎没出现），这一类的指标没有统计意义。
-- 注入样本的 `silent` 是按规则推定的（类型错误会被 typechecked 工具拒绝，记为 explicit），未逐条执行验证。
+- 注入样本的 `silent` 是按规则推定的（类型错误会被 typechecked 工具拒绝，记为 explicit），未逐条执行验证。所以静默 recall 按自然和注入分开报告，静默的 κ 也只算自然样本。
+- 自然的 `ARG_ERROR` 现在是 0 条，这一类的结果全部来自注入样本。
 - 用户模拟器用的是 Sail 上的 GLM-5.3，不是 ToolSandbox 论文里的 GPT-4o；C4 必须使用同一个用户模拟器。
 - prompt 是在 dev 上迭代出来的，dev 上的指标偏乐观；最终结果以 test 为准。
 - A3 回复类样本的判分依赖 LLM judge；dev 上已人工审核，test 上 judge 的结论没有人工复核（规则见 `docs/correction_scoring_rules.md`）。确定性修复在 dev 上只有 3 条目标样本，规则在全部 206 个基线调用上都没有误改。

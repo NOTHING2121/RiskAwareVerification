@@ -4,8 +4,8 @@
  "judge_model": "zai-org/GLM-5.3",
  "end_to_end_fix_rate_all_errors": {
   "fixed": 30,
-  "n": 36,
-  "rate": 0.833
+  "n": 34,
+  "rate": 0.882
  },
  "fix_rate": {
   "applied:deterministic": {

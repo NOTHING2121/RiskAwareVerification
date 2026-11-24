@@ -1,37 +1,36 @@
 {
  "total": 54,
- "errors": 36,
- "correct": 18,
- "error_share": 0.667,
+ "errors": 34,
+ "correct": 20,
+ "error_share": 0.63,
  "errors_by_category": {
   "PREMATURE_CALL": 15,
   "UNSUPPORTED_CLAIM": 10,
-  "ARG_ERROR": 10,
-  "WRONG_TOOL": 1
+  "WRONG_TOOL": 1,
+  "ARG_ERROR": 8
  },
  "errors_by_source": {
-  "baseline": 22,
+  "baseline": 20,
   "injected": 14
  },
  "errors_by_category_and_source": {
   "PREMATURE_CALL/baseline": 15,
   "UNSUPPORTED_CLAIM/baseline": 4,
-  "ARG_ERROR/baseline": 2,
   "WRONG_TOOL/baseline": 1,
   "UNSUPPORTED_CLAIM/injected": 6,
   "ARG_ERROR/injected": 8
  },
  "silent_errors": 19,
  "errors_by_hook": {
-  "pre_call": 26,
+  "pre_call": 24,
   "pre_response": 10
  },
  "correct_by_hook": {
-  "pre_response": 7,
-  "pre_call": 11
+  "pre_call": 13,
+  "pre_response": 7
  },
  "fix_type": {
-  "regenerate": 33,
+  "regenerate": 31,
   "deterministic": 3
  },
  "label_status": {

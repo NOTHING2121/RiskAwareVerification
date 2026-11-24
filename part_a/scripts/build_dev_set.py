@@ -23,6 +23,10 @@ are dropped so they cannot leak into the diagnostic's input.
 
 Usage:
   .venv/bin/python part_a/scripts/build_dev_set.py
+  .venv/bin/python part_a/scripts/build_dev_set.py --keep_events
+      relabel only: keep the events already in --out and refresh the natural events' labels
+      from the label files. Use this after a label correction, so the event set (and every
+      prediction made on it) stays the same; a full rebuild would re-draw the correct events.
 """
 
 from __future__ import annotations
@@ -123,6 +127,8 @@ def main() -> None:
     p.add_argument("--inject", type=json.loads, default=DEFAULT_INJECT,
                    help='JSON quotas per injection type, e.g. \'{"claim_without_call": 4}\'')
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--keep_events", action="store_true",
+                   help="relabel only: keep the events already in --out (see module docstring)")
     args = p.parse_args()
     rng = random.Random(args.seed)
 
@@ -137,6 +143,32 @@ def main() -> None:
     leaked = {ev["scenario"] for ev in read_jsonl(Path(args.injected))} - dev
     if leaked:
         print(f"!! ignoring injected events from non-dev scenarios: {sorted(leaked)}")
+
+    critical = {k: v for k, v in json.loads(Path(args.critical).read_text()).items()
+                if not k.startswith("_")} if Path(args.critical).exists() else {}
+    outcomes = {r["name"]: ("failed" if r["similarity"] == 0 else "succeeded")
+                for r in json.loads(Path(args.summary).read_text())["runs"]}
+    out = Path(args.out)
+    if args.keep_events:
+        by_id = {ev["event_id"]: ev for ev in natural}
+        dataset = []
+        for old in read_jsonl(out):
+            if old["source"] != "baseline":
+                dataset.append(old)  # injected: labeled by construction, unchanged
+                continue
+            label = natural_label(by_id[old["event_id"]], confirmed, suggested)
+            if label is None:
+                raise SystemExit(f"{old['event_id']} has no usable label any more; do a full rebuild")
+            dataset.append(add_trajectory_fields(row(by_id[old["event_id"]], label), outcomes, critical))
+        changed = [r["event_id"] for r, o in zip(dataset, read_jsonl(out))
+                   if any(r.get(k) != o.get(k) for k in ("has_error", "category", "silent", "gold_action"))]
+        print(f"kept {len(dataset)} events; labels changed: {changed or 'none'}")
+        stats_path = out.with_name(out.stem + "_stats.json")
+        old = json.loads(stats_path.read_text()) if stats_path.exists() else {}
+        write_dataset(out, dataset, [r for r in dataset if r["has_error"]],
+                      [r for r in dataset if not r["has_error"]],
+                      old.get("skipped_near_duplicates"), old.get("skipped_uncertain_or_excluded"))
+        return
 
     # 1. natural errors (deduplicated) and the pool of correct events
     errors, correct_pool = [], []
@@ -197,17 +229,18 @@ def main() -> None:
             used_scen[pick["scenario"]] += 1
             chosen.append(pick)
 
-    critical = {k: v for k, v in json.loads(Path(args.critical).read_text()).items()
-                if not k.startswith("_")} if Path(args.critical).exists() else {}
-    outcomes = {r["name"]: ("failed" if r["similarity"] == 0 else "succeeded")
-                for r in json.loads(Path(args.summary).read_text())["runs"]}
     dataset = [add_trajectory_fields(r, outcomes, critical) for r in errors + chosen]
     in_set = {r["event_id"] for r in dataset}
     missing_crit = [v["critical_event"] for v in critical.values()
                     if v.get("critical_event") and v["critical_event"] not in in_set]
     if missing_crit:
         print(f"!! critical steps not in the dev set: {missing_crit}")
-    out = Path(args.out)
+    write_dataset(out, dataset, errors, chosen, skipped_dup, skipped_uncertain)
+
+
+def write_dataset(out: Path, dataset: list[dict[str, Any]], errors: list[dict[str, Any]],
+                  chosen: list[dict[str, Any]], skipped_dup: Optional[int],
+                  skipped_uncertain: Optional[int]) -> None:
     with out.open("w", encoding="utf-8") as f:
         for r in dataset:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

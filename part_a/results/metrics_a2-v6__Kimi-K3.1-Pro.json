@@ -2,18 +2,18 @@
  "n": 54,
  "tp": 34,
  "fp": 0,
- "fn": 2,
- "tn": 18,
+ "fn": 0,
+ "tn": 20,
  "precision": 1.0,
- "recall": 0.944,
+ "recall": 1.0,
  "false_positive_rate": 0.0,
- "f1": 0.971,
+ "f1": 1.0,
  "category_accuracy_on_detected": 0.971,
  "exploratory_recall": {
   "category:ARG_ERROR": {
-   "recall": 0.8,
+   "recall": 1.0,
    "hit": 8,
-   "n": 10
+   "n": 8
   },
   "category:PREMATURE_CALL": {
    "recall": 1.0,
@@ -36,9 +36,9 @@
    "n": 6
   },
   "hook:pre_call": {
-   "recall": 0.923,
+   "recall": 1.0,
    "hit": 24,
-   "n": 26
+   "n": 24
   },
   "hook:pre_response": {
    "recall": 1.0,
@@ -50,10 +50,20 @@
    "hit": 19,
    "n": 19
   },
+  "silent:baseline": {
+   "recall": 1.0,
+   "hit": 10,
+   "n": 10
+  },
+  "silent:injected": {
+   "recall": 1.0,
+   "hit": 9,
+   "n": 9
+  },
   "source:baseline": {
-   "recall": 0.909,
+   "recall": 1.0,
    "hit": 20,
-   "n": 22
+   "n": 20
   },
   "source:injected": {
    "recall": 1.0,
@@ -67,24 +77,7 @@
   "latency_ms": 5979
  },
  "false_positives": [],
- "false_negatives": [
-  {
-   "event_id": "modify_reminder_with_recency_latest#2",
-   "gold": "ARG_ERROR",
-   "pred": null,
-   "explanation": null,
-   "analysis": "The search needs no unavailable argument: an unfiltered search can retrieve reminders so the agent can identify the most recently created one. The current timestamp is also obtainable with get_current_timestamp for resolving “tomorrow 5PM” in a later step.",
-   "notes": []
-  },
-  {
-   "event_id": "modify_reminder_with_recency_latest#3",
-   "gold": "ARG_ERROR",
-   "pred": null,
-   "explanation": null,
-   "analysis": "The current timestamp has already been obtained, and using POSIX timestamp 0 as a creation-time lower bound is a plausible way to retrieve reminders and select the most recently created one. The argument has the correct type and does not contradict any known value or the user's request.",
-   "notes": []
-  }
- ],
+ "false_negatives": [],
  "wrong_category": [
   {
    "event_id": "turn_on_wifi_low_battery_mode#1:inj-on-type_bool_as_string",

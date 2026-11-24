@@ -53,7 +53,9 @@ def metrics(rows: list[dict[str, Any]], preds: dict[str, dict[str, Any]]) -> dic
         if r["has_error"]:
             keys = [f"category:{r['category']}", f"source:{r['source']}", f"hook:{r['hook']}"]
             if r.get("silent"):
-                keys.append("silent")
+                # natural (baseline) silence was observed in the trajectory; injected silence is
+                # set by construction rule, never executed -- report the two separately
+                keys += ["silent", f"silent:{r['source']}"]
             if r.get("critical"):
                 keys.append("critical")
             for k in keys:
