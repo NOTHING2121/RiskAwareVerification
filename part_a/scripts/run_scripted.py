@@ -15,8 +15,8 @@ Plan file (JSON):
 }
 
 Usage:
-  .venv/bin/python part_a/scripts/run_scripted.py part_a/plans/oracle_plans.json \
-      -o part_a/data/oracle_runs
+  .venv/bin/python part_a/scripts/run_scripted.py part_a/legacy_v1/plans/oracle_plans.json \
+      -o part_a/legacy_v1/data/oracle_runs
 """
 
 from __future__ import annotations
@@ -112,7 +112,7 @@ class EndingUser(BaseRole):
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("plan")
-    parser.add_argument("-o", "--output_dir", default="part_a/data/oracle_runs")
+    parser.add_argument("-o", "--output_dir", default="part_a/legacy_v1/data/oracle_runs")
     args = parser.parse_args()
 
     plans: dict[str, list[dict[str, Any]]] = json.loads(Path(args.plan).read_text())

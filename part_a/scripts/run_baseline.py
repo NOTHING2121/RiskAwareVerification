@@ -11,9 +11,12 @@ Scenarios that already have a conversation.json are skipped (resume after crashe
 Usage:
   export SAIL_API_KEY=...   (and OPENAI_API_KEY if the user model is gpt-*)
   .venv/bin/python part_a/scripts/run_baseline.py \
-      --split part_a/data/toolsandbox_dev_test_split.json --which dev \
-      --agent_model deepseek-ai/DeepSeek-V4.1-Flash-1017 --user_model gpt-4o \
-      -o part_a/data/baseline_dev -j 4
+      --which dev -o part_a/data/baseline -j 4
+
+Scenarios come from the shared manifest (part_a/data/scenario_manifest.json, see
+manifest.py). --which: train | heldout_dev | dev (= both); test is refused unless
+--allow_test is given (Part C's final runs only).
+Default models are the project configuration: DeepSeek agent, GLM-5.3 user simulator.
 """
 
 from __future__ import annotations
@@ -27,6 +30,8 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).parent))
+
+import manifest  # noqa: E402
 
 
 def run_one(job: dict[str, Any]) -> dict[str, Any]:
@@ -68,22 +73,27 @@ def run_one(job: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--split", default="part_a/data/toolsandbox_dev_test_split.json")
-    p.add_argument("--which", default="dev", choices=["dev", "test"])
+    p.add_argument("--manifest", default=manifest.DEFAULT_MANIFEST)
+    p.add_argument("--which", default="dev", choices=manifest.CHOICES)
+    p.add_argument("--allow_test", action="store_true", help="only for Part C's final test runs")
     p.add_argument("--scenarios", nargs="*", help="run only these (must be in the chosen split)")
     p.add_argument("--agent_model", default="deepseek-ai/DeepSeek-V4.1-Flash-1017")
-    p.add_argument("--user_model", default="gpt-4o")
-    p.add_argument("-o", "--out", default="part_a/data/baseline_dev")
+    p.add_argument("--user_model", default="zai-org/GLM-5.3")
+    p.add_argument("-o", "--out", default="part_a/data/baseline")
     p.add_argument("-j", "--processes", type=int, default=4)
     args = p.parse_args()
 
-    names = json.loads(Path(args.split).read_text())[args.which]
+    names = manifest.select(args.which, args.manifest, allow_test=args.allow_test)
     if args.scenarios:
         bad = set(args.scenarios) - set(names)
         if bad:
             sys.exit(f"not in {args.which} split: {sorted(bad)}")
         names = args.scenarios
     out = Path(args.out)
+    summary_path = out / "summary.json"
+    old_meta = json.loads(summary_path.read_text())["meta"] if summary_path.exists() else {}
+    if old_meta and (old_meta.get("agent_model"), old_meta.get("user_model")) != (args.agent_model, args.user_model):
+        sys.exit(f"{summary_path} was produced with {old_meta}; use another --out for a different model config")
     todo = [n for n in names if not list((out / n).rglob("conversation.json"))]
     print(f"{len(names)} scenarios in {args.which}, {len(names) - len(todo)} already done, running {len(todo)}")
 
@@ -95,10 +105,10 @@ def main() -> None:
     else:
         rows = [run_one(j) for j in jobs]
 
-    summary_path = out / "summary.json"
     old = json.loads(summary_path.read_text())["runs"] if summary_path.exists() else []
     runs = list(({r["name"]: r for r in old} | {r["name"]: r for r in rows}).values())
-    meta = {"agent_model": args.agent_model, "user_model": args.user_model, "split": args.which}
+    meta = {"agent_model": args.agent_model, "user_model": args.user_model,
+            "manifest": args.manifest, "seed": manifest.load(args.manifest)["seed"]}
     summary_path.write_text(json.dumps({"meta": meta, "runs": runs}, indent=1))
     ok = [r for r in runs if not r.get("error")]
     print(f"done: {len(ok)}/{len(runs)} without exceptions, "

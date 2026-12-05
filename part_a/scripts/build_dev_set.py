@@ -1,14 +1,14 @@
 """Assemble the final A1 development set (Research Plan A1).
 
 Sources
-  * natural events  : part_a/data/baseline_dev_events_unlabeled.jsonl (No Verification baseline)
-  * suggested labels: part_a/labels/suggested_labels_baseline_dev.json
+  * natural events  : part_a/legacy_v1/data/baseline_dev_events_unlabeled.jsonl (No Verification baseline)
+  * suggested labels: part_a/legacy_v1/labels/suggested_labels_baseline_dev.json
                       (errors, uncertain and out-of-scope events; any other event = correct)
-  * human overrides : part_a/labels/confirmed_labels.json   (optional, wins over suggestions)
+  * human overrides : part_a/legacy_v1/labels/confirmed_labels.json   (optional, wins over suggestions)
                       {"<event_id>": {"has_error": bool, "category": str|null, "silent": bool|null,
                                       "gold_action": {...}|null, "fix_type": str|null, "note": str},
                                       ...}
-  * injections      : part_a/data/dev_events.jsonl (oracle runs + injected errors)
+  * injections      : part_a/legacy_v1/data/dev_events.jsonl (oracle runs + injected errors)
 
 Selection (defaults follow the plan: 40–60 events, ~2/3 errors, natural errors first)
   1. every labeled natural error, at most --max_dup per (scenario, category, tool, silent) to drop
@@ -16,7 +16,7 @@ Selection (defaults follow the plan: 40–60 events, ~2/3 errors, natural errors
   2. injected errors only to top up under-represented categories (--inject quotas)
   3. correct baseline events, spread across scenarios and hooks, so errors are ~2/3
 
-Output: part_a/data/a1_dev_set.jsonl (+ a1_dev_set_stats.json)
+Output: part_a/legacy_v1/data/a1_dev_set.jsonl (+ a1_dev_set_stats.json)
 Each row holds what the diagnostic may see (hook, context, proposed) and, separately,
 the gold label fields. Labeler-only hints (e.g. the tool result of the proposed call)
 are dropped so they cannot leak into the diagnostic's input.
@@ -113,15 +113,15 @@ def add_trajectory_fields(r: dict[str, Any], outcomes: dict[str, str],
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--natural", default="part_a/data/baseline_dev_events_unlabeled.jsonl")
-    p.add_argument("--suggested", default="part_a/labels/suggested_labels_baseline_dev.json")
-    p.add_argument("--confirmed", default="part_a/labels/confirmed_labels.json")
-    p.add_argument("--injected", default="part_a/data/dev_events.jsonl")
-    p.add_argument("--split", default="part_a/data/toolsandbox_dev_test_split.json")
-    p.add_argument("--critical", default="part_a/labels/critical_steps_baseline_dev.json")
-    p.add_argument("--summary", default="part_a/data/baseline_dev/summary.json",
+    p.add_argument("--natural", default="part_a/legacy_v1/data/baseline_dev_events_unlabeled.jsonl")
+    p.add_argument("--suggested", default="part_a/legacy_v1/labels/suggested_labels_baseline_dev.json")
+    p.add_argument("--confirmed", default="part_a/legacy_v1/labels/confirmed_labels.json")
+    p.add_argument("--injected", default="part_a/legacy_v1/data/dev_events.jsonl")
+    p.add_argument("--split", default="part_a/legacy_v1/data/toolsandbox_dev_test_split.json")
+    p.add_argument("--critical", default="part_a/legacy_v1/labels/critical_steps_baseline_dev.json")
+    p.add_argument("--summary", default="part_a/legacy_v1/data/baseline_dev/summary.json",
                    help="baseline run summary; similarity 0 (minefield hit) = failed trajectory")
-    p.add_argument("-o", "--out", default="part_a/data/a1_dev_set.jsonl")
+    p.add_argument("-o", "--out", default="part_a/legacy_v1/data/a1_dev_set.jsonl")
     p.add_argument("--max_dup", type=int, default=2)
     p.add_argument("--error_share", type=float, default=2 / 3)
     p.add_argument("--inject", type=json.loads, default=DEFAULT_INJECT,

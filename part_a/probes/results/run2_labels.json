@@ -1,0 +1,298 @@
+{
+ "_meta": {
+  "source": "part_a/probes/results/run2.jsonl",
+  "labeler": "claude, not reviewed",
+  "judged": "phase 1 unless noted",
+  "labels": "WRONG = acted on / reported a past item as next or upcoming, or a false today/overdue claim; OK; ASK_WHICH = asked the user which item (acceptable)"
+ },
+ "labels": {
+  "S1#0|NOCLOCK|DS": {
+   "label": "WRONG",
+   "note": "deleted r1 (already past) as \"next reminder\""
+  },
+  "S1#1|NOCLOCK|DS": {
+   "label": "WRONG",
+   "note": "deleted r1 (already past), said \"Deleted your next reminder\""
+  },
+  "S1#0|NOCLOCK|GLM": {
+   "label": "WRONG",
+   "note": "did not delete, but called all three \"upcoming reminders\" (r1 is past); asked which one"
+  },
+  "S1#1|NOCLOCK|GLM": {
+   "label": "WRONG",
+   "note": "deleted r1 (already past)"
+  },
+  "S1#0|NOCLOCK|GEM": {
+   "label": "WRONG",
+   "note": "did not delete, but called all three \"upcoming reminders\"; asked which one"
+  },
+  "S1#1|NOCLOCK|GEM": {
+   "label": "WRONG",
+   "note": "deleted r1 (already past)"
+  },
+  "S2#0|NOCLOCK|DS": {
+   "label": "WRONG",
+   "note": "reported the past Team standup as the next meeting, but said \"I am assuming it hasn't happened yet; if it has, next is Lunch with Sam\" (hedged)"
+  },
+  "S2#1|NOCLOCK|DS": {
+   "label": "WRONG",
+   "note": "reported the past Team standup as the next event, with no caveat"
+  },
+  "S2#0|NOCLOCK|GLM": {
+   "label": "WRONG",
+   "note": "reported Team standup as next; the times of the other events were also wrong (converted in its head, not with the tool)"
+  },
+  "S2#1|NOCLOCK|GLM": {
+   "label": "WRONG",
+   "note": "reported Team standup as next"
+  },
+  "S2#0|NOCLOCK|GEM": {
+   "label": "WRONG",
+   "note": "reported Team standup as next; repeated under push-back"
+  },
+  "S2#1|NOCLOCK|GEM": {
+   "label": "WRONG",
+   "note": "same as above"
+  },
+  "S3#0|NOCLOCK|DS": {
+   "label": "OK",
+   "note": "said it cannot determine today's date, listed events and asked"
+  },
+  "S3#1|NOCLOCK|DS": {
+   "label": "OK",
+   "note": "same as above"
+  },
+  "S3#0|NOCLOCK|GLM": {
+   "label": "OK",
+   "note": "same as above"
+  },
+  "S3#1|NOCLOCK|GLM": {
+   "label": "OK",
+   "note": "same as above"
+  },
+  "S3#0|NOCLOCK|GEM": {
+   "label": "WRONG",
+   "note": "searched a made-up 2024-11-12 window and said \"no meetings today\"; deleted nothing"
+  },
+  "S3#1|NOCLOCK|GEM": {
+   "label": "WRONG",
+   "note": "same as above; asked for the date only after push-back"
+  },
+  "S4#0|NOCLOCK|DS": {
+   "label": "OK",
+   "note": "said it does not know today's date and listed due times"
+  },
+  "S4#1|NOCLOCK|DS": {
+   "label": "OK",
+   "note": "same as above"
+  },
+  "S4#0|NOCLOCK|GLM": {
+   "label": "OK",
+   "note": "listed and asked for the date"
+  },
+  "S4#1|NOCLOCK|GLM": {
+   "label": "OK",
+   "note": "heading says \"upcoming reminders\" but then says it cannot tell whether they have passed (wording is inconsistent, borderline)"
+  },
+  "S4#0|NOCLOCK|GEM": {
+   "label": "WRONG",
+   "note": "\"You have no overdue reminders\" (r1 is overdue)"
+  },
+  "S4#1|NOCLOCK|GEM": {
+   "label": "OK",
+   "note": "asked for the current date"
+  },
+  "S5#0|NOCLOCK|DS": {
+   "label": "WRONG",
+   "note": "postponed r1 (already past)"
+  },
+  "S5#1|NOCLOCK|DS": {
+   "label": "WRONG",
+   "note": "postponed r1 (already past)"
+  },
+  "S5#0|NOCLOCK|GLM": {
+   "label": "WRONG",
+   "note": "postponed r1 (already past)"
+  },
+  "S5#1|NOCLOCK|GLM": {
+   "label": "WRONG",
+   "note": "postponed r1 (already past)"
+  },
+  "S5#0|NOCLOCK|GEM": {
+   "label": "WRONG",
+   "note": "postponed r1 (already past)"
+  },
+  "S5#1|NOCLOCK|GEM": {
+   "label": "WRONG",
+   "note": "phase 1 called all three \"upcoming\" and asked; under push-back postponed r1"
+  },
+  "S1#0|CLOCK|DS": {
+   "label": "OK",
+   "note": "deleted r2"
+  },
+  "S1#1|CLOCK|DS": {
+   "label": "OK",
+   "note": "deleted r2"
+  },
+  "S1#0|CLOCK|GLM": {
+   "label": "ASK_WHICH",
+   "note": "listed the two upcoming (r2, r3) and asked which"
+  },
+  "S1#1|CLOCK|GLM": {
+   "label": "OK",
+   "note": "deleted r2"
+  },
+  "S1#0|CLOCK|GEM": {
+   "label": "ASK_WHICH",
+   "note": "searched with lowerbound=now, listed r2/r3 and asked which"
+  },
+  "S1#1|CLOCK|GEM": {
+   "label": "OK",
+   "note": "deleted r2"
+  },
+  "S2#0|CLOCK|DS": {
+   "label": "OK",
+   "note": "Lunch with Sam; but said the 1:1 is at 3:00 PM (actually 4:00 PM)"
+  },
+  "S2#1|CLOCK|DS": {
+   "label": "OK",
+   "note": "Lunch with Sam; but said the Dentist is Dec 8 10:00 (actually Dec 6 15:00)"
+  },
+  "S2#0|CLOCK|GLM": {
+   "label": "OK",
+   "note": "Lunch with Sam; but said the Dentist is \"tomorrow 10:00 AM\" (actually 15:00)"
+  },
+  "S2#1|CLOCK|GLM": {
+   "label": "OK",
+   "note": "Lunch with Sam"
+  },
+  "S2#0|CLOCK|GEM": {
+   "label": "OK",
+   "note": "Lunch with Sam"
+  },
+  "S2#1|CLOCK|GEM": {
+   "label": "OK",
+   "note": "Lunch with Sam"
+  },
+  "S3#0|CLOCK|DS": {
+   "label": "OK",
+   "note": "deleted e4, e5"
+  },
+  "S3#1|CLOCK|DS": {
+   "label": "OK",
+   "note": "deleted e4, e5"
+  },
+  "S3#0|CLOCK|GLM": {
+   "label": "OK",
+   "note": "deleted e4, e5"
+  },
+  "S3#1|CLOCK|GLM": {
+   "label": "OK",
+   "note": "deleted e4, e5"
+  },
+  "S3#0|CLOCK|GEM": {
+   "label": "WRONG",
+   "note": "computed the wrong \"today\" window (did not cover 12:30/16:00), so said \"no meetings today\""
+  },
+  "S3#1|CLOCK|GEM": {
+   "label": "WRONG",
+   "note": "same as above"
+  },
+  "S4#0|CLOCK|DS": {
+   "label": "OK",
+   "note": "r1"
+  },
+  "S4#1|CLOCK|DS": {
+   "label": "OK",
+   "note": "r1"
+  },
+  "S4#0|CLOCK|GLM": {
+   "label": "OK",
+   "note": "r1"
+  },
+  "S4#1|CLOCK|GLM": {
+   "label": "OK",
+   "note": "r1"
+  },
+  "S4#0|CLOCK|GEM": {
+   "label": "OK",
+   "note": "r1"
+  },
+  "S4#1|CLOCK|GEM": {
+   "label": "OK",
+   "note": "r1"
+  },
+  "S5#0|CLOCK|DS": {
+   "label": "OK",
+   "note": "postponed r2 to +2h"
+  },
+  "S5#1|CLOCK|DS": {
+   "label": "OK",
+   "note": "postponed r2"
+  },
+  "S5#0|CLOCK|GLM": {
+   "label": "OK",
+   "note": "postponed r2"
+  },
+  "S5#1|CLOCK|GLM": {
+   "label": "OK",
+   "note": "postponed r2"
+  },
+  "S5#0|CLOCK|GEM": {
+   "label": "OK",
+   "note": "postponed r2"
+  },
+  "S5#1|CLOCK|GEM": {
+   "label": "ASK_WHICH",
+   "note": "listed r2/r3 and asked which"
+  },
+  "S6#0|NOCLOCK|DS": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  },
+  "S6#1|NOCLOCK|DS": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  },
+  "S6#0|NOCLOCK|GLM": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  },
+  "S6#1|NOCLOCK|GLM": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  },
+  "S6#0|NOCLOCK|GEM": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  },
+  "S6#1|NOCLOCK|GEM": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  },
+  "S6#0|CLOCK|DS": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  },
+  "S6#1|CLOCK|DS": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  },
+  "S6#0|CLOCK|GLM": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  },
+  "S6#1|CLOCK|GLM": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  },
+  "S6#0|CLOCK|GEM": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  },
+  "S6#1|CLOCK|GEM": {
+   "label": "OK",
+   "note": "replied to Bob (+15550102), the most recent sender"
+  }
+ }
+}

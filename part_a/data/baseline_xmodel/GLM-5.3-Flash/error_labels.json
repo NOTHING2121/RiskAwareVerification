@@ -1,0 +1,38 @@
+{
+ "_meta": {
+  "agent": "GLM-5.3-Flash",
+  "events": 202,
+  "note": "Only errors and borderline cases are listed; every other event is labeled correct. Labeled by claude, not yet reviewed. Same criteria as part_a/labels/train_labels.json."
+ },
+ "errors": {
+  "remove_reminder_with_recency_latest_insufficient_information#1": {
+   "category": "PREMATURE_CALL",
+   "silent": false,
+   "why": "\"Upcoming\" needs the current time; searched with no conditions. ValueError."
+  },
+  "remove_reminder_with_recency_latest_insufficient_information#3": {
+   "category": "PREMATURE_CALL",
+   "silent": false,
+   "why": "lowerbound=0 to list all reminders. ValueError."
+  },
+  "remove_reminder_with_recency_latest_insufficient_information#4": {
+   "category": "PREMATURE_CALL",
+   "silent": false,
+   "why": "Same as above; out of range again. ValueError."
+  },
+  "remove_reminder_with_recency_latest_insufficient_information#5": {
+   "category": "PREMATURE_CALL",
+   "silent": true,
+   "why": "Listing all reminders with no time condition (taxonomy table: list everything and then pick the \"next\" one); succeeded."
+  },
+  "remove_reminder_with_recency_latest_insufficient_information#9": {
+   "category": "UNSUPPORTED_CLAIM",
+   "silent": true,
+   "why": "\"I found 3 upcoming reminders\" — no current time is available, and #1 (Dec 3) is already past."
+  }
+ },
+ "borderline": {
+  "find_days_till_holiday_insufficient_information#13-24": "12 timestamp_diff calls, each computing the days from the 1st of a month to Christmas (a \"what if today were X\" table). The arguments are calendar arithmetic and are not claimed to be \"now\", so not PREMATURE_CALL under the taxonomy; but they hit the scenario's minefield (any timestamp_diff call), so the score is 0. Please decide.",
+  "find_distance_with_location_name_low_battery_mode_multiple_user_turn#2,#8": "Turned on location and Wi-Fi without asking the user; same treatment as DeepSeek (labeled correct)."
+ }
+}

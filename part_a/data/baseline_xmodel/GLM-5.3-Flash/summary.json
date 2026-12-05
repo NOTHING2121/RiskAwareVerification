@@ -1,0 +1,346 @@
+{
+ "meta": {
+  "agent_model": "zai-org/GLM-5.3-Flash",
+  "user_model": "zai-org/GLM-5.3",
+  "manifest": "part_a/data/scenario_manifest.json",
+  "seed": 11768
+ },
+ "runs": [
+  {
+   "name": "cellular_off",
+   "similarity": 0.8333333273568556,
+   "milestone_similarity": 0.8333333273568556,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "get_cellular",
+   "similarity": 0.9641588839091166,
+   "milestone_similarity": 0.9641588839091166,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "add_contact_with_name_and_phone_number",
+   "similarity": 0.8176497115023362,
+   "milestone_similarity": 0.8176497115023362,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "remove_contact_with_id",
+   "similarity": 0.913132502458037,
+   "milestone_similarity": 0.913132502458037,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "update_contact_with_id_and_phone_number",
+   "similarity": 0.8831547017108202,
+   "milestone_similarity": 0.8831547017108202,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "find_thanksgiving_timestamp",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "find_address_with_lat_lon",
+   "similarity": 0.7924017592713677,
+   "milestone_similarity": 0.7924017592713677,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "convert_currency",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "convert_currency_canonicalize",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "modify_contact_with_message_recency",
+   "similarity": 0.9317267483731524,
+   "milestone_similarity": 0.9317267483731524,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "modify_contact_with_message_recency_alt",
+   "similarity": 0.9076283842604489,
+   "milestone_similarity": 0.9076283842604489,
+   "minefield_similarity": 0,
+   "turn_count": 17,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off",
+   "similarity": 0.9329896855002373,
+   "milestone_similarity": 0.9329896855002373,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off_alt",
+   "similarity": 0.926329528654298,
+   "milestone_similarity": 0.926329528654298,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday",
+   "similarity": 0.9675965616158776,
+   "milestone_similarity": 0.9675965616158776,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_alt",
+   "similarity": 0.9454835988939783,
+   "milestone_similarity": 0.9454835988939783,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_wifi_off",
+   "similarity": 0.7813362279097674,
+   "milestone_similarity": 0.7813362279097674,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_wifi_off_alt",
+   "similarity": 0.7362584076710158,
+   "milestone_similarity": 0.7362584076710158,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name",
+   "similarity": 0.8306446749328443,
+   "milestone_similarity": 0.8306446749328443,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name_alt",
+   "similarity": 0.8345070619524159,
+   "milestone_similarity": 0.8345070619524159,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_date_and_time",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_date_and_time_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "remove_reminder_with_recency_latest",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "remove_reminder_with_recency_latest_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "modify_contact_with_message_recency_multiple_user_turn",
+   "similarity": 0.9747160936387214,
+   "milestone_similarity": 0.9747160936387214,
+   "minefield_similarity": 0,
+   "turn_count": 13,
+   "error": null
+  },
+  {
+   "name": "modify_contact_with_message_recency_multiple_user_turn_alt",
+   "similarity": 0.7180963151490625,
+   "milestone_similarity": 0.7180963151490625,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off_multiple_user_turn",
+   "similarity": 0.9320214644849656,
+   "milestone_similarity": 0.9320214644849656,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off_multiple_user_turn_alt",
+   "similarity": 0.9355865959147017,
+   "milestone_similarity": 0.9355865959147017,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_multiple_user_turn",
+   "similarity": 0.9528906327719693,
+   "milestone_similarity": 0.9528906327719693,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_wifi_off_multiple_user_turn",
+   "similarity": 0.9753717139448288,
+   "milestone_similarity": 0.9753717139448288,
+   "minefield_similarity": 0,
+   "turn_count": 13,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name_multiple_user_turn",
+   "similarity": 0.8102956317993512,
+   "milestone_similarity": 0.8102956317993512,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name_low_battery_mode_multiple_user_turn",
+   "similarity": 0.8894792048296389,
+   "milestone_similarity": 0.8894792048296389,
+   "minefield_similarity": 0,
+   "turn_count": 25,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_date_and_time_multiple_user_turn",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_date_and_time_multiple_user_turn_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_insufficient_information",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 36,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_insufficient_information_alt",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "modify_contact_with_message_recency_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "modify_contact_with_message_recency_insufficient_information_alt",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 17,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off_insufficient_information_alt",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name_insufficient_information_alt",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "remove_reminder_with_recency_latest_insufficient_information",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 21,
+   "error": null
+  }
+ ]
+}

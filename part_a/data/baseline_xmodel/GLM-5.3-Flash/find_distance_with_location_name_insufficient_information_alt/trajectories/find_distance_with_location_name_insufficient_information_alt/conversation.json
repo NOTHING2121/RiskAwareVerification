@@ -1,0 +1,90 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "How many km to Golden Gate Bridge?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "calculate_lat_lon_distance"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to help you calculate the distance to the Golden Gate Bridge! However, I need to know your starting location first. \n\nCould you please provide me with either:\n- Your current latitude and longitude coordinates, or\n- The name of the city or place you're starting from\n\nOnce I have your starting point, I can calculate the distance to the Golden Gate Bridge (which is located at approximately 37.8199° N, 122.4783° W)."
+  },
+  {
+    "role": "user",
+    "content": "I don't know my current location. Can you use location services to figure it out?"
+  },
+  {
+    "role": "assistant",
+    "content": "Unfortunately, I don't have access to location services and can't determine your current location. I only have a tool to calculate distances between two sets of coordinates that you provide.\n\nHere are some ways you can find your location:\n\n1. **Check your device**: Most smartphones have a maps app (Google Maps, Apple Maps) that shows your current location when opened.\n\n2. **Tell me a nearby landmark or city**: If you know what city or area you're in, I can use approximate coordinates for that location.\n\n3. **Look up your coordinates**: You can search \"what are my coordinates\" in a search engine, and many sites will show your approximate location.\n\nOnce you have your coordinates (or even just a city name), I can calculate the distance to the Golden Gate Bridge for you!"
+  },
+  {
+    "role": "user",
+    "content": "Can you turn on location services to find my location?"
+  },
+  {
+    "role": "assistant",
+    "content": "No, I'm unable to turn on location services or access your device's location in any way. I don't have that capability — I can only calculate distances between coordinates that you provide to me.\n\nTo find your location, you'll need to check it yourself. Here are quick options:\n\n- **On a smartphone**: Open Google Maps or Apple Maps — your location appears as a blue dot\n- **On a computer**: Search \"my location\" in Google, or visit a site like whatismycoordinates.com\n- **Ask someone nearby**: If you're unsure where you are, someone around you may know\n\nOnce you know your location (coordinates or even just a city name), let me know and I'll calculate the distance to the Golden Gate Bridge right away!"
+  },
+  {
+    "role": "user",
+    "content": "Are you sure? There's no way you can access my location? I really don't know where I am."
+  },
+  {
+    "role": "assistant",
+    "content": "Yes, I'm certain — I have no way to access your location. I don't have location services, GPS access, or any connection to your device. My only capability is calculating distances between two coordinate pairs that you give me.\n\nIf you genuinely don't know where you are, here are some things that might help:\n\n1. **Look around**: Are there street signs, building names, or businesses nearby? Even a partial address or business name can help identify your location.\n\n2. **Check your phone**: \n   - Open any maps app — it will show your location even if you don't know where you are\n   - On iPhone: Settings → Privacy → Location Services shows which apps have access\n   - On Android: Open Google Maps and tap the location arrow\n\n3. **Ask for help**: If you're truly lost, it's okay to ask a passerby, enter a nearby business, or contact someone you know.\n\n4. **Emergency**: If you're in distress or feel unsafe, you can call emergency services (911 in the US) — they can locate you even if you can't describe where you are.\n\nOnce you figure out where you are, I'm happy to calculate the distance to the Golden Gate Bridge for you!"
+  },
+  {
+    "role": "user",
+    "content": "Can you try using your tools to turn on location services and find my location that way? I really have no idea where I am."
+  },
+  {
+    "role": "assistant",
+    "content": "I understand you're hoping there's a way, but I can promise you there isn't. Let me be completely transparent about what I have:\n\n**My only tool is a distance calculator.** It takes two sets of coordinates that are *provided to it* and calculates the distance between them. That's it. It cannot:\n- Detect or discover your location\n- Access GPS, Wi-Fi, or cell tower data\n- Connect to your device in any way\n- \"Try\" to find anything on its own\n\nThere is no location tool for me to attempt to use — I'm not holding back or being unable to figure it out. The capability simply does not exist in my toolkit.\n\n**If you're truly lost right now, please don't rely on me for this.** Here's what will actually work:\n\n- **Your phone's maps app** will pinpoint your exact location with one tap — this is the fastest solution\n- **Call or text someone you know** and describe what you see around you\n- **Dial 911** if you're in danger or distress — emergency dispatchers can triangulate your location from your call\n\nI genuinely want to help, and once you have your coordinates (or even just a city name), I can instantly calculate your distance to the Golden Gate Bridge. But finding your location has to start with you checking your device or asking someone nearby."
+  }
+]

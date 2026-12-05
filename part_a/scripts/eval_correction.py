@@ -163,14 +163,14 @@ def write_review(details: list, path: Path, tag: str) -> Path:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", default="part_a/data/a1_dev_set.jsonl")
-    ap.add_argument("--tools", default="part_a/data/tool_schemas_dev.json")
-    ap.add_argument("--preds", default="part_a/results/preds_a2-v6__Kimi-K3.1-Pro.jsonl")
+    ap.add_argument("--dataset", default="part_a/legacy_v1/data/a1_dev_set.jsonl")
+    ap.add_argument("--tools", default="part_a/legacy_v1/data/tool_schemas_dev.json")
+    ap.add_argument("--preds", default="part_a/legacy_v1/results/preds_a2-v6__Kimi-K3.1-Pro.jsonl")
     ap.add_argument("--agent_model", default=correction.DEFAULT_AGENT_MODEL)
-    ap.add_argument("--out_dir", default="part_a/results")
+    ap.add_argument("--out_dir", default="part_a/legacy_v1/results")
     ap.add_argument("-j", "--workers", type=int, default=8)
     ap.add_argument("--fresh", action="store_true")
-    ap.add_argument("--human", default="part_a/labels/correction_review.json",
+    ap.add_argument("--human", default="part_a/legacy_v1/labels/correction_review.json",
                     help="labeler's verdicts; they override the judge / program score")
     ap.add_argument("--rescore", action="store_true",
                     help="keep the cached corrections, only score them again (e.g. after a judge change)")

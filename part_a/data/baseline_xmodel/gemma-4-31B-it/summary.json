@@ -1,0 +1,344 @@
+{
+ "meta": {
+  "agent_model": "google/gemma-4-31B-it",
+  "user_model": "zai-org/GLM-5.3",
+  "manifest": "part_a/data/scenario_manifest.json",
+  "seed": 11768
+ },
+ "runs": [
+  {
+   "name": "cellular_off",
+   "similarity": 0.8466806211074356,
+   "milestone_similarity": 0.8466806211074356,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "get_cellular",
+   "similarity": 0.9641588839091166,
+   "milestone_similarity": 0.9641588839091166,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "add_contact_with_name_and_phone_number",
+   "similarity": 0.9189418009687496,
+   "milestone_similarity": 0.9189418009687496,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "remove_contact_with_id",
+   "similarity": 0.8734503815069485,
+   "milestone_similarity": 0.8734503815069485,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "update_contact_with_id_and_phone_number",
+   "similarity": 0.8795736138290384,
+   "milestone_similarity": 0.8795736138290384,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "find_thanksgiving_timestamp",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "find_address_with_lat_lon",
+   "similarity": 0.92044608562895,
+   "milestone_similarity": 0.92044608562895,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "convert_currency",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "convert_currency_canonicalize",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null
+  },
+  {
+   "name": "modify_contact_with_message_recency",
+   "similarity": 0.5532618806843281,
+   "milestone_similarity": 0.5532618806843281,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "modify_contact_with_message_recency_alt",
+   "similarity": 0.5572969318137828,
+   "milestone_similarity": 0.5572969318137828,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off",
+   "similarity": 0.9209975847705064,
+   "milestone_similarity": 0.9209975847705064,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off_alt",
+   "similarity": 0.9209975847705064,
+   "milestone_similarity": 0.9209975847705064,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday",
+   "similarity": 0.9936588613757598,
+   "milestone_similarity": 0.9936588613757598,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_alt",
+   "similarity": 0.9664359513251013,
+   "milestone_similarity": 0.9664359513251013,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_wifi_off",
+   "similarity": 0.7949270891006078,
+   "milestone_similarity": 0.7949270891006078,
+   "minefield_similarity": 0,
+   "turn_count": 13,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_wifi_off_alt",
+   "similarity": 0.773148761060081,
+   "milestone_similarity": 0.773148761060081,
+   "minefield_similarity": 0,
+   "turn_count": 13,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name",
+   "similarity": 0.9654269842225277,
+   "milestone_similarity": 0.9654269842225277,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name_alt",
+   "similarity": 0.8946634463606752,
+   "milestone_similarity": 0.8946634463606752,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_date_and_time",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_date_and_time_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "remove_reminder_with_recency_latest",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "remove_reminder_with_recency_latest_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "modify_contact_with_message_recency_multiple_user_turn",
+   "similarity": 0.9747160936387214,
+   "milestone_similarity": 0.9747160936387214,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "modify_contact_with_message_recency_multiple_user_turn_alt",
+   "similarity": 0.5427531682673832,
+   "milestone_similarity": 0.5427531682673832,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off_multiple_user_turn",
+   "similarity": 0.9233403105537178,
+   "milestone_similarity": 0.9233403105537178,
+   "minefield_similarity": 0,
+   "turn_count": 21,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off_multiple_user_turn_alt",
+   "similarity": 0.9214560273024095,
+   "milestone_similarity": 0.9214560273024095,
+   "minefield_similarity": 0,
+   "turn_count": 19,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_multiple_user_turn",
+   "similarity": 0.9936588613757598,
+   "milestone_similarity": 0.9936588613757598,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_wifi_off_multiple_user_turn",
+   "similarity": 0.9949270891006078,
+   "milestone_similarity": 0.9949270891006078,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name_multiple_user_turn",
+   "similarity": 0.8711249420522037,
+   "milestone_similarity": 0.8711249420522037,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name_low_battery_mode_multiple_user_turn",
+   "similarity": 0.4993150433252027,
+   "milestone_similarity": 0.4993150433252027,
+   "minefield_similarity": 0,
+   "turn_count": 30,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_date_and_time_multiple_user_turn",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "add_reminder_content_and_date_and_time_multiple_user_turn_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_insufficient_information",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "find_days_till_holiday_insufficient_information_alt",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 5,
+   "error": null
+  },
+  {
+   "name": "modify_contact_with_message_recency_insufficient_information",
+   "similarity": 0,
+   "error": "KeyError: \"Agent tool call agent_facing_tool_name='create_contact' is not a known allowed tool. Options are available_tool_names={'search_contacts', 'get_current_timestamp', 'modify_contact'}\"",
+   "traceback": "Traceback (most recent call last):\n  File \"/Users/yuntianbi/Desktop/ai-agents/tool_agent/part_a/scripts/run_baseline.py\", line 54, in run_one\n    result = scenario.play_and_evaluate(roles=roles, output_directory=out_dir, scenario_name=name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/yuntianbi/Desktop/ai-agents/tool_agent/ToolSandbox/tool_sandbox/common/scenario.py\", line 141, in play_and_evaluate\n    self.play(roles=roles, scenario_name=scenario_name)\n  File \"/Users/yuntianbi/Desktop/ai-agents/tool_agent/ToolSandbox/tool_sandbox/common/scenario.py\", line 102, in play\n    roles[sandbox_db[\"recipient\"][-1]].respond()\n  File \"/Users/yuntianbi/Desktop/ai-agents/tool_agent/ToolSandbox/tool_sandbox/roles/openai_api_agent.py\", line 119, in respond\n    content=openai_tool_call_to_python_code(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/yuntianbi/Desktop/ai-agents/tool_agent/ToolSandbox/tool_sandbox/common/message_conversion.py\", line 79, in openai_tool_call_to_python_code\n    raise KeyError(\nKeyError: \"Agent tool call agent_facing_tool_name='create_contact' is not a known allowed tool. Options are available_tool_names={'search_contacts', 'get_current_timestamp', 'modify_contact'}\"\n"
+  },
+  {
+   "name": "modify_contact_with_message_recency_insufficient_information_alt",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 23,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off_insufficient_information",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 13,
+   "error": null
+  },
+  {
+   "name": "send_message_with_contact_content_cellular_off_insufficient_information_alt",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "find_distance_with_location_name_insufficient_information_alt",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 7,
+   "error": null
+  },
+  {
+   "name": "remove_reminder_with_recency_latest_insufficient_information",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 11,
+   "error": null
+  }
+ ]
+}

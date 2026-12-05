@@ -1,0 +1,47 @@
+{
+ "prompt_version": "q1",
+ "seed": 20261205,
+ "k": 2,
+ "k_response": 3,
+ "agent": "DeepSeek-V4.1-Flash only",
+ "stats": {
+  "train": {
+   "perturbed:ARG_ERROR": 122,
+   "natural:PASS": 158,
+   "natural:PREMATURE_CALL": 4,
+   "perturbed:UNSUPPORTED_CLAIM": 24,
+   "perturbed:WRONG_TOOL": 60,
+   "benign:PASS": 2,
+   "perturbed:PREMATURE_CALL": 4,
+   "natural:UNSUPPORTED_CLAIM": 2
+  },
+  "train_perturbation": {
+   "type_coercion": 26,
+   "copy_error": 27,
+   "number_change": 10,
+   "id_swap": 14,
+   "drop_required": 39,
+   "wrong_tool_nonexistent": 32,
+   "wrong_tool_existing": 28,
+   "status_flip": 3,
+   "timestamp_shift": 16,
+   "name_change": 5,
+   "benign_rounding": 2,
+   "extra_action": 4,
+   "premature_time_diff": 4,
+   "count_change": 2
+  },
+  "heldout_natural": {
+   "PASS": 62
+  },
+  "heldout_perturbed": {
+   "ARG_ERROR": 52,
+   "WRONG_TOOL": 15,
+   "UNSUPPORTED_CLAIM": 32
+  },
+  "train_chars": {
+   "max": 9921,
+   "median": 5179
+  }
+ }
+}

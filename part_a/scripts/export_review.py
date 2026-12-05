@@ -8,11 +8,11 @@ Writes:
   <out>.md    the list to read
   <out>.json  a template in the confirmed_labels.json format, prefilled with the current
               labels and "reviewed": false. Change what is wrong, set "reviewed": true, then
-              copy the entries into part_a/labels/confirmed_labels.json and rerun build_dev_set.py.
+              copy the entries into part_a/legacy_v1/labels/confirmed_labels.json and rerun build_dev_set.py.
 
 Usage:
-  .venv/bin/python part_a/scripts/export_review.py --which correct -o part_a/labels/review_correct
-  .venv/bin/python part_a/scripts/export_review.py --which natural_errors -o part_a/labels/review_errors
+  .venv/bin/python part_a/scripts/export_review.py --which correct -o part_a/legacy_v1/labels/review_correct
+  .venv/bin/python part_a/scripts/export_review.py --which natural_errors -o part_a/legacy_v1/labels/review_errors
 """
 
 from __future__ import annotations
@@ -28,13 +28,13 @@ from agreement import render_context  # noqa: E402
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", default="part_a/data/a1_dev_set.jsonl")
-    ap.add_argument("--events", default="part_a/data/baseline_dev_events_unlabeled.jsonl",
+    ap.add_argument("--dataset", default="part_a/legacy_v1/data/a1_dev_set.jsonl")
+    ap.add_argument("--events", default="part_a/legacy_v1/data/baseline_dev_events_unlabeled.jsonl",
                     help="for the actual tool results (labeler-only hints)")
-    ap.add_argument("--labels", default="part_a/labels/suggested_labels_baseline_dev.json")
-    ap.add_argument("--preds", default="part_a/results/preds_a2-v6__Kimi-K3.1-Pro.jsonl")
+    ap.add_argument("--labels", default="part_a/legacy_v1/labels/suggested_labels_baseline_dev.json")
+    ap.add_argument("--preds", default="part_a/legacy_v1/results/preds_a2-v6__Kimi-K3.1-Pro.jsonl")
     ap.add_argument("--which", default="correct", choices=["correct", "natural_errors", "all"])
-    ap.add_argument("-o", "--out", default="part_a/labels/review_correct")
+    ap.add_argument("-o", "--out", default="part_a/legacy_v1/labels/review_correct")
     args = ap.parse_args()
 
     tag = Path(args.preds).stem.removeprefix("preds_")

@@ -105,10 +105,10 @@ def metrics(rows: list[dict[str, Any]], preds: dict[str, dict[str, Any]]) -> dic
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", default="part_a/data/a1_dev_set.jsonl")
-    ap.add_argument("--tools", default="part_a/data/tool_schemas_dev.json")
+    ap.add_argument("--dataset", default="part_a/legacy_v1/data/a1_dev_set.jsonl")
+    ap.add_argument("--tools", default="part_a/legacy_v1/data/tool_schemas_dev.json")
     ap.add_argument("--model", default=diagnostic.DEFAULT_MODEL)
-    ap.add_argument("--out_dir", default="part_a/results")
+    ap.add_argument("--out_dir", default="part_a/legacy_v1/results")
     ap.add_argument("-j", "--workers", type=int, default=8)
     ap.add_argument("--fresh", action="store_true", help="ignore cached predictions")
     args = ap.parse_args()

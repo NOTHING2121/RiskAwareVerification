@@ -6,7 +6,15 @@
 - **Part B**：选择性验证策略（何时验证、Tier 0 规则检查），调用 Part A 的 `diagnose()`。
 - **Part C**：基线与实验（No Verification 基线、dev/test 划分、最终对比）。
 
-## 当前进度（2026-11-24）
+## 2026-12-04 计划更新：Part A 重做中
+
+- 场景划分改用共享 manifest `part_a/data/scenario_manifest.json`：seed 11768，dev 42 / test 87；Part A 内部 train 28 / held-out dev 14。选场景统一通过 `part_a/scripts/manifest.py`，test 默认拒绝。
+- 诊断器改为 LoRA 微调的 Qwen3.5-4B，Kimi 只用来起草训练标注。
+- 旧划分下的数据和结果都移到了 `part_a/legacy_v1/`。旧 dev 里有 29 个场景现在属于 test，所以这些数据已经隔离，原因见 `part_a/legacy_v1/README.md`。**下面「当前进度」一节描述的是旧版本。**
+- 新 dev 的 No Verification 基线在 `part_a/data/baseline/`，42 个场景全部跑完（10 个复用旧轨迹，32 个是 2026-12-04 新跑的；train 平均 similarity 0.853，held-out 0.917）。拆出的事件在 `part_a/data/baseline_events_unlabeled.jsonl`：train 164 个，held-out 62 个。
+- RapidAPI 场景需要在 `.env` 里设置 `RAPID_API_KEY`，并订阅 TrueWay Geocoding、Maps Data、`currency-converter18` 三个 API。实时接口的返回和 2024 年不一样了：`find_address_with_lat_lon` 现在返回 plus code，不再是 Apple Park 的街道地址，所以这个场景的得分有上限，跟 Agent 做得对不对无关。
+
+## 当前进度（2026-11-24，旧版本，见上）
 
 | 项 | 状态 | 说明 |
 | --- | --- | --- |

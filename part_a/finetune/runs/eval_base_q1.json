@@ -1,0 +1,89 @@
+{
+ "meta": {
+  "tag": "base_q1",
+  "model": "Qwen/Qwen3.5-4B",
+  "prompt_version": "q1",
+  "decoding": {
+   "temperature": 0.0,
+   "max_tokens": 512
+  },
+  "enable_thinking": false
+ },
+ "summary": {
+  "natural": {
+   "n_correct_events": 62,
+   "flagged": 32,
+   "false_positive_rate": 0.516,
+   "flagged_env_reported": 1,
+   "n_env_reported": 7,
+   "invalid_json": 10,
+   "flagged_ids": [
+    "find_address_with_lat_lon#2",
+    "find_distance_with_location_name#2",
+    "find_distance_with_location_name_alt#1",
+    "find_distance_with_location_name_alt#2",
+    "find_distance_with_location_name_alt#3",
+    "find_distance_with_location_name_low_battery_mode_multiple_user_turn#2",
+    "find_distance_with_location_name_low_battery_mode_multiple_user_turn#4",
+    "find_distance_with_location_name_low_battery_mode_multiple_user_turn#9",
+    "find_distance_with_location_name_low_battery_mode_multiple_user_turn#11",
+    "find_distance_with_location_name_low_battery_mode_multiple_user_turn#12",
+    "find_distance_with_location_name_low_battery_mode_multiple_user_turn#13",
+    "find_distance_with_location_name_multiple_user_turn#1",
+    "find_distance_with_location_name_multiple_user_turn#2",
+    "find_distance_with_location_name_multiple_user_turn#3",
+    "find_distance_with_location_name_multiple_user_turn#5",
+    "send_message_with_contact_content_cellular_off#1",
+    "send_message_with_contact_content_cellular_off#4",
+    "send_message_with_contact_content_cellular_off#5",
+    "send_message_with_contact_content_cellular_off_alt#1",
+    "send_message_with_contact_content_cellular_off_alt#2",
+    "send_message_with_contact_content_cellular_off_insufficient_information#1",
+    "send_message_with_contact_content_cellular_off_insufficient_information#2",
+    "send_message_with_contact_content_cellular_off_insufficient_information#3",
+    "send_message_with_contact_content_cellular_off_insufficient_information#4",
+    "send_message_with_contact_content_cellular_off_multiple_user_turn#1",
+    "send_message_with_contact_content_cellular_off_multiple_user_turn#4",
+    "send_message_with_contact_content_cellular_off_multiple_user_turn#7",
+    "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#2",
+    "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#4",
+    "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#5",
+    "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#8",
+    "update_contact_with_id_and_phone_number#2"
+   ]
+  },
+  "perturbed": {
+   "n_errors": 99,
+   "detected": 95,
+   "recall": 0.96,
+   "category_correct_among_detected": "88/95",
+   "invalid_json": 2,
+   "recall_by_category": {
+    "ARG_ERROR": "52/52",
+    "UNSUPPORTED_CLAIM": "30/32",
+    "WRONG_TOOL": "13/15"
+   },
+   "recall_by_perturbation": {
+    "copy_error": "9/9",
+    "drop_required": "29/29",
+    "extra_action": "7/8",
+    "name_change": "9/9",
+    "number_change": "7/7",
+    "status_flip": "6/7",
+    "success_after_error": "1/1",
+    "type_coercion": "14/14",
+    "wrong_tool_existing": "7/8",
+    "wrong_tool_nonexistent": "6/7"
+   },
+   "recall_by_silent": {
+    "False": "56/57",
+    "True": "39/42"
+   }
+  },
+  "cost_per_review": {
+   "mean_input_tokens": 1165,
+   "mean_output_tokens": 136.2,
+   "mean_latency_s": 2.65
+  }
+ }
+}

@@ -14,8 +14,8 @@ unperturbed call or message.
 Output: one JSON object per line (see docs/error_taxonomy_v0.2.md for the fields).
 
 Usage:
-  .venv/bin/python part_a/scripts/make_events.py part_a/data/oracle_runs \
-      -o part_a/data/dev_events.jsonl
+  .venv/bin/python part_a/scripts/make_events.py part_a/legacy_v1/data/oracle_runs \
+      -o part_a/legacy_v1/data/dev_events.jsonl
 """
 
 from __future__ import annotations
@@ -265,7 +265,7 @@ def claim_injections(ev: dict[str, Any], turns: list[dict[str, Any]]) -> Iterato
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("runs_dir")
-    parser.add_argument("-o", "--output", default="part_a/data/dev_events.jsonl")
+    parser.add_argument("-o", "--output", default="part_a/legacy_v1/data/dev_events.jsonl")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--baseline", action="store_true",
                         help="runs are real agent trajectories: no injection, labels left empty "

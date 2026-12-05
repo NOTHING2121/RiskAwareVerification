@@ -3,11 +3,11 @@
 Two steps:
 
 1. `sheet` — sample events for a second annotator and write them WITHOUT labels, in two passes:
-     part_a/labels/blind_sheet.md            pass 1: full pre-call evidence (whole context, the
+     part_a/legacy_v1/labels/blind_sheet.md            pass 1: full pre-call evidence (whole context, the
                                              tools the agent had, their schemas) -> has_error, category
-     part_a/labels/blind_outcomes.md         pass 2: what actually happened after the step ran -> silent
-     part_a/labels/blind_labels_<who>.json   what to fill (anonymous ids E01..)
-     part_a/labels/blind_map_<who>.json      anonymous id -> event_id; keep away from the annotator
+     part_a/legacy_v1/labels/blind_outcomes.md         pass 2: what actually happened after the step ran -> silent
+     part_a/legacy_v1/labels/blind_labels_<who>.json   what to fill (anonymous ids E01..)
+     part_a/legacy_v1/labels/blind_map_<who>.json      anonymous id -> event_id; keep away from the annotator
    `silent` is about the outcome (did any error reach the agent?), which the pre-call evidence
    cannot show, so it is judged only in pass 2, after pass 1 is committed. Only natural (baseline)
    events have a real outcome; injected events were never executed, their `silent` is set by
@@ -19,7 +19,7 @@ Two steps:
 
 2. `kappa` — compare two label sets on the events they share:
      .venv/bin/python part_a/scripts/agreement.py kappa \
-         --a part_a/data/a1_dev_set.jsonl --b part_a/labels/blind_labels_reviewer.json
+         --a part_a/legacy_v1/data/a1_dev_set.jsonl --b part_a/legacy_v1/labels/blind_labels_reviewer.json
 
    Reported:
      * has_error     : Cohen's kappa + raw agreement (binary)
@@ -316,20 +316,20 @@ def main() -> None:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("sheet", help="write a blind labeling sheet for a second annotator")
-    s.add_argument("--dataset", default="part_a/data/a1_dev_set.jsonl")
-    s.add_argument("--tools", default="part_a/data/tool_schemas_dev.json")
-    s.add_argument("--runs_dir", default="part_a/data/baseline_dev",
+    s.add_argument("--dataset", default="part_a/legacy_v1/data/a1_dev_set.jsonl")
+    s.add_argument("--tools", default="part_a/legacy_v1/data/tool_schemas_dev.json")
+    s.add_argument("--runs_dir", default="part_a/legacy_v1/data/baseline_dev",
                    help="baseline trajectories, for the actual outcome of natural events")
     s.add_argument("--n", type=int, default=20)
     s.add_argument("--who", default="reviewer")
-    s.add_argument("--out_dir", default="part_a/labels")
+    s.add_argument("--out_dir", default="part_a/legacy_v1/labels")
     s.add_argument("--seed", type=int, default=0)
     s.add_argument("--overwrite", action="store_true")
     s.add_argument("--resample", action="store_true",
                    help="draw a new sample even if blind_map_<who>.json exists (default: reuse it)")
     k = sub.add_parser("kappa", help="Cohen's kappa between two label sets")
-    k.add_argument("--a", default="part_a/data/a1_dev_set.jsonl")
-    k.add_argument("--b", default="part_a/labels/blind_labels_reviewer.json")
+    k.add_argument("--a", default="part_a/legacy_v1/data/a1_dev_set.jsonl")
+    k.add_argument("--b", default="part_a/legacy_v1/labels/blind_labels_reviewer.json")
     k.add_argument("--map", help="anonymous-id map written by `sheet` (default: next to --b)")
     k.add_argument("--json_out")
     args = p.parse_args()

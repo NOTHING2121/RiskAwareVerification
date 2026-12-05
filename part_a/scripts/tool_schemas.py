@@ -7,6 +7,8 @@ Output: {scenario_name: [OpenAI function-tool schema, ...]}
 
 Usage:
   .venv/bin/python part_a/scripts/tool_schemas.py --which dev -o part_a/data/tool_schemas_dev.json
+
+Scenarios come from the shared manifest (see manifest.py); test needs --allow_test.
 """
 
 from __future__ import annotations
@@ -15,6 +17,10 @@ import argparse
 import json
 from pathlib import Path
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).parent))
+import manifest  # noqa: E402
 from tool_sandbox.common.execution_context import RoleType, set_current_context
 from tool_sandbox.common.tool_conversion import convert_to_openai_tools
 from tool_sandbox.common.tool_discovery import ToolBackend
@@ -34,13 +40,13 @@ def scenario_tools(scenario) -> list[dict]:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--split", default="part_a/data/toolsandbox_dev_test_split.json")
-    p.add_argument("--which", default="dev", choices=["dev", "test", "all"])
+    p.add_argument("--manifest", default=manifest.DEFAULT_MANIFEST)
+    p.add_argument("--which", default="dev", choices=manifest.CHOICES)
+    p.add_argument("--allow_test", action="store_true")
     p.add_argument("-o", "--out", default="part_a/data/tool_schemas_dev.json")
     args = p.parse_args()
 
-    split = json.loads(Path(args.split).read_text())
-    names = split["dev"] + split["test"] if args.which == "all" else split[args.which]
+    names = manifest.select(args.which, args.manifest, allow_test=args.allow_test)
     scenarios = named_scenarios(preferred_tool_backend=ToolBackend.DEFAULT)
     out = {n: scenario_tools(scenarios[n]) for n in names}
     Path(args.out).write_text(json.dumps(out, indent=1, ensure_ascii=False))
