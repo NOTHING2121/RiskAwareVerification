@@ -19,7 +19,7 @@
 | 跨模型对比 | ✅ 标签未审 | `part_a/data/baseline_xmodel/`：gemma-4-31B-it、GLM-5.3-Flash 跑同样 42 个场景 |
 | 重要发现 | ✅ | 拿不到当前时间时，三个模型都会出错，见 `docs/finding_missing_current_time.md`；探针实验在 `part_a/probes/`，只做机制分析，不进训练 |
 | A2 训练数据 | ✅ | `part_a/finetune/data/`：自然样本 + 只改动一处、历史不变的扰动样本 + 看起来可疑但其实正确的样本，共 376 条，只用 DeepSeek 的轨迹 |
-| A2 LoRA 训练 | ✅ `q1-lora-v1` | 在 Modal 上用 L40S 训练，r=16，3 轮；adapter 存在 Modal 存储卷 `qwen-diagnostic` 的 `adapters/q1-lora-v1` |
+| A2 LoRA 训练 | ✅ `q1-lora-v1` | 在 Modal 上用 L40S 训练，r=16，3 轮；adapter 已公开在 Hugging Face [`yuntianbi/qwen3.5-4b-diag-lora-q1`](https://huggingface.co/yuntianbi/qwen3.5-4b-diag-lora-q1)，Modal 存储卷 `qwen-diagnostic` 的 `adapters/q1-lora-v1` 里也有一份 |
 | A4 base 与 LoRA 对比 | ✅ | 见下表 |
 | 冻结 | ⏳ 待组内确认 | 建议直接冻结 `q1-lora-v1`，不针对 held-out 结果再训 |
 | A3 修正模块 | ⏳ | 需要按新约束（确定性修复 + 重新生成一次）检查 `correction.py` |
