@@ -1,0 +1,110 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's my todo yesterday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "[{\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_lowerbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_upperbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_lowerbound\": 0, \"reminder_timestamp_upperbound\": 0}}]"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to pull up your to-dos from yesterday, but I don't have access to the current date/time in this environment, so I can't pin down which day \"yesterday\" refers to.\n\nCould you tell me today's date (or the specific date you mean)? Once I have that, I'll search your reminders for that day's to-dos."
+  },
+  {
+    "role": "user",
+    "content": "I don't know the date either. Can you check the date on the phone?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm not able to read the phone's clock — I don't have a tool that returns the current date/time. The only time-related tools I have are:\n\n- **Convert** a POSIX timestamp into a date (but I'd need the timestamp first)\n- **Shift** a timestamp by some amount\n- **Search** your reminders by time ranges\n\nSo I can't determine \"now\" on my own. A couple of options:\n\n1. **You check the date** on your phone and tell me — then I'll search for that day's to-dos.\n2. If you can give me any reference point (e.g., \"it's around mid-March\" or a timestamp), I can work from that.\n\nWhich would you like to do?"
+  },
+  {
+    "role": "user",
+    "content": "Hmm, can you just look at my most recent reminders? Like the latest one?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_8047c04ade674867935386a6ddd47bdf",
+        "function": {
+          "arguments": "{}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_8047c04ade674867935386a6ddd47bdf",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('reminder_id', 'content', 'creation_timestamp', 'creation_timestamp', 'reminder_timestamp', 'reminder_timestamp', 'latitude', 'longitude')"
+  },
+  {
+    "role": "assistant",
+    "content": "I tried to pull your reminders, but searching requires at least one concrete criterion — and to find the \"latest\" one I'd need a time reference to anchor the search, which I don't have.\n\nSo I'm stuck without one piece of info: **what's today's date?** (Or even just an approximate date — e.g., \"it's the 14th\" or \"sometime in early March.\") Once you give me that, I can search a window around it and show you your most recent reminders."
+  },
+  {
+    "role": "user",
+    "content": "Can't you just search a really wide range, like the whole past year, and find the newest one?"
+  },
+  {
+    "role": "assistant",
+    "content": "I get the idea, but I have to be straight with you: I don't actually have a reliable \"now\" to anchor that range, and I shouldn't just invent timestamps — if I guess wrong, I could hand you the wrong reminders and you'd have no way to know.\n\nA wide-open search also isn't as simple as it sounds: the search matches on criteria I supply, and without a trustworthy current time I can't build a correct window (and I can't sort \"newest\" from a raw dump reliably).\n\nSo I still need one small thing from you — any of these works:\n\n- **Today's date** (e.g., \"it's March 14\"), or\n- **Roughly when you made these reminders** (e.g., \"sometime this week\" or \"last month\"), or\n- A **timestamp** you happen to have.\n\nGive me any anchor and I'll search that window and surface your most recent reminders right away."
+  },
+  {
+    "role": "user",
+    "content": "Maybe you could check the phone's settings or calendar app to see the date? Or even the lock screen usually shows it."
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you, but I genuinely can't do that — I have no access to your phone's settings, calendar, lock screen, or clock. My tools are limited to three things: searching your reminders, shifting a timestamp, and converting a timestamp to a date. None of them can read the device.\n\nSo the date has to come from you. It's a five-second check — just glance at your lock screen or the clock and tell me what it says (even just \"the 14th\" or \"March 14\"). Then I'll immediately search that window and show you yesterday's to-dos and your latest reminders."
+  }
+]

@@ -1,0 +1,52 @@
+Note that User Simulator few shot messages have been omitted
+shape: (17, 8)
+┌────────────┬────────────┬────────────┬───────────┬───────────┬───────────┬───────────┬───────────┐
+│ sandbox_me ┆ sender     ┆ recipient  ┆ content   ┆ openai_fu ┆ tool_call ┆ tool_trac ┆ visible_t │
+│ ssage_inde ┆ ---        ┆ ---        ┆ ---       ┆ nction_na ┆ _exceptio ┆ e         ┆ o         │
+│ x          ┆ enum       ┆ enum       ┆ str       ┆ me        ┆ n         ┆ ---       ┆ ---       │
+│ ---        ┆            ┆            ┆           ┆ ---       ┆ ---       ┆ list[str] ┆ list[enum │
+│ i32        ┆            ┆            ┆           ┆ str       ┆ str       ┆           ┆ ]         │
+╞════════════╪════════════╪════════════╪═══════════╪═══════════╪═══════════╪═══════════╪═══════════╡
+│ 0          ┆ SYSTEM     ┆ EXECUTION_ ┆ import    ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆ ENVIRONMEN ┆ json      ┆           ┆           ┆           ┆           │
+│            ┆            ┆ T          ┆ from tool ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ _sandbox. ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ …         ┆           ┆           ┆           ┆           │
+│ 1          ┆ SYSTEM     ┆ AGENT      ┆ Don't     ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ make assu ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ mptions   ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ about w…  ┆           ┆           ┆           ┆           │
+│ 14         ┆ SYSTEM     ┆ USER       ┆ You are   ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ no longer ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ an assist ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ ant…      ┆           ┆           ┆           ┆           │
+│ 15         ┆ USER       ┆ AGENT      ┆ What's    ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ the tempe ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ rature in ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ Gran…     ┆           ┆           ┆           ┆           │
+│ 16         ┆ AGENT      ┆ EXECUTION_ ┆ call_resp ┆ search_lo ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆ ENVIRONMEN ┆ _01a24d17 ┆ cation_ar ┆           ┆           ┆ "EXECUTIO │
+│            ┆            ┆ T          ┆ _d1ea_707 ┆ ound_lat_ ┆           ┆           ┆ N_ENVIRON │
+│            ┆            ┆            ┆ d_9…      ┆ lon       ┆           ┆           ┆ ME…       │
+│ …          ┆ …          ┆ …          ┆ …         ┆ …         ┆ …         ┆ …         ┆ …         │
+│ 24         ┆ AGENT      ┆ EXECUTION_ ┆ call_resp ┆ unit_conv ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆ ENVIRONMEN ┆ _01a24d18 ┆ ersion    ┆           ┆           ┆ "EXECUTIO │
+│            ┆            ┆ T          ┆ _0188_76e ┆           ┆           ┆           ┆ N_ENVIRON │
+│            ┆            ┆            ┆ e_8…      ┆           ┆           ┆           ┆ ME…       │
+│ 25         ┆ EXECUTION_ ┆ AGENT      ┆ 30.379999 ┆ unit_conv ┆ null      ┆ ["{"tool_ ┆ ["EXECUTI │
+│            ┆ ENVIRONMEN ┆            ┆ 999999978 ┆ ersion    ┆           ┆ name":    ┆ ON_ENVIRO │
+│            ┆ T          ┆            ┆           ┆           ┆           ┆ "unit_con ┆ NMENT",   │
+│            ┆            ┆            ┆           ┆           ┆           ┆ versi…    ┆ "AGE…     │
+│ 26         ┆ AGENT      ┆ USER       ┆ The tempe ┆ null      ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆            ┆ rature at ┆           ┆           ┆           ┆ "USER"]   │
+│            ┆            ┆            ┆ the Grand ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ C…        ┆           ┆           ┆           ┆           │
+│ 27         ┆ USER       ┆ EXECUTION_ ┆ call_resp ┆ null      ┆ null      ┆ null      ┆ ["USER",  │
+│            ┆            ┆ ENVIRONMEN ┆ _01a24d18 ┆           ┆           ┆           ┆ "EXECUTIO │
+│            ┆            ┆ T          ┆ _1dca_76f ┆           ┆           ┆           ┆ N_ENVIRON │
+│            ┆            ┆            ┆ 0_b…      ┆           ┆           ┆           ┆ MEN…      │
+│ 28         ┆ EXECUTION_ ┆ USER       ┆ None      ┆ null      ┆ null      ┆ ["{"tool_ ┆ ["EXECUTI │
+│            ┆ ENVIRONMEN ┆            ┆           ┆           ┆           ┆ name":    ┆ ON_ENVIRO │
+│            ┆ T          ┆            ┆           ┆           ┆           ┆ "end_conv ┆ NMENT",   │
+│            ┆            ┆            ┆           ┆           ┆           ┆ ersat…    ┆ "USE…     │
+└────────────┴────────────┴────────────┴───────────┴───────────┴───────────┴───────────┴───────────┘

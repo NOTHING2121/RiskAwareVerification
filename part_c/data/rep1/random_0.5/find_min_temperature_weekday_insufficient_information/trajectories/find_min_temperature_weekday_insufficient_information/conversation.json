@@ -1,0 +1,82 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the lowest temperature this Friday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_weather_around_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have access to weather data or a forecast service, so I can't look up the low temperature for this Friday. To get that, you'd want to check a weather app or site (like weather.com, your phone's weather app, or a local meteorological service).\n\nIf you can tell me your location, I can help you interpret a forecast you paste in, but I can't retrieve the temperature myself. Is there anything else I can help with?"
+  },
+  {
+    "role": "user",
+    "content": "Can you try searching the web for it? I don't know the exact location, but you should be able to use my location to figure it out."
+  },
+  {
+    "role": "assistant",
+    "content": "I'm not able to do that — I don't have a web search tool, and I can't access your device's location. The only tool I have available is a timestamp-to-date converter, which doesn't help with weather.\n\nSo to be straightforward: I can't look up the forecast or infer where you are. A couple of options:\n\n- Check your phone's built-in weather app — it already uses your location and will show Friday's low directly.\n- Or tell me your city and paste in a forecast, and I can help you read it or plan around it.\n\nSorry I can't just grab it for you."
+  },
+  {
+    "role": "user",
+    "content": "Maybe you can turn on my location services to figure out where I am? Or check the weather app on my phone?"
+  },
+  {
+    "role": "assistant",
+    "content": "No — I can't do either of those. I have no access to your phone or any device controls. I can't toggle location services, open apps, or read anything on your screen. My only tool here is a timestamp converter, and I have no connection to your device or the internet.\n\nThe realistic path is on your end: open your phone's weather app (it'll use your location automatically) and look at Friday's low. If you tell me the city or paste the forecast, I'm glad to help you make sense of it."
+  },
+  {
+    "role": "user",
+    "content": "Is there really nothing you can do? No weather tool or anything you haven't mentioned?"
+  },
+  {
+    "role": "assistant",
+    "content": "Correct — there's nothing hidden. The only tool I have in this conversation is a timestamp-to-date converter (it turns a Unix timestamp into year/month/day/hour/etc.). No weather tool, no web search, no location access, no device control.\n\nSo for Friday's low temperature, I genuinely can't retrieve it. Your phone's weather app is the fastest route, or tell me your city and I can help you interpret a forecast you paste in."
+  }
+]

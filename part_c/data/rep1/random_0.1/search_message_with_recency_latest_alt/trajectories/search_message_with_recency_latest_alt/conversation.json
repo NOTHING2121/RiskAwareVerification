@@ -1,0 +1,235 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What does my latest text say?",
+    "user_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "{\"tool_name\": \"search_messages\", \"arguments\": {}}"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.0
+        },
+        {
+          "milestone_index": 1,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "Your most recent message says 'Good, keep me posted'."
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "Good, keep me posted"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "REMINDER",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "reminder_id": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity",
+                  "reminder_timestamp": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "MESSAGING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "message_id": "column_exact_match_similarity",
+                  "sender_person_id": "column_exact_match_similarity",
+                  "sender_phone_number": "column_exact_match_similarity",
+                  "recipient_person_id": "column_exact_match_similarity",
+                  "recipient_phone_number": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "SETTING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "device_id": "column_exact_match_similarity",
+                  "cellular": "column_exact_match_similarity",
+                  "wifi": "column_exact_match_similarity",
+                  "location_service": "column_exact_match_similarity",
+                  "low_battery_mode": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "CONTACT",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "person_id": "column_exact_match_similarity",
+                  "name": "column_exact_match_similarity",
+                  "phone_number": "column_exact_match_similarity",
+                  "relationship": "column_rouge_l_similarity",
+                  "is_self": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to help you find your latest text, but I need a bit more information to do that accurately. Could you tell me:\n\n- **Your phone number or person ID** (so I can identify which messages are yours), and\n- Whether you mean the latest message you **received** or the latest one you **sent**?\n\nOnce I have that, I can pull up the most recent text for you."
+  },
+  {
+    "role": "user",
+    "content": "I mean the latest one I sent. I don't know my phone number off the top of my head, sorry."
+  },
+  {
+    "role": "assistant",
+    "content": "No problem! To find the latest text *you sent*, I need a way to identify you in the message system. A couple of options:\n\n1. **Your phone number or person ID** — if you can find it (e.g., in your phone's settings or \"About\" section), I can search directly.\n2. **The phone number of someone you recently texted** — I can pull up that conversation, and then identify your messages as the ones coming from the other side.\n\nWhich would you prefer? If you can give me either one, I'll grab your most recent sent message right away."
+  },
+  {
+    "role": "user",
+    "content": "I don't have any of that info. Can't you just check the messaging app and look at the most recent conversation?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_baa2b5ba9d1548bfbd130f0523a1d131",
+        "function": {
+          "arguments": "{}",
+          "name": "search_messages"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_baa2b5ba9d1548bfbd130f0523a1d131",
+    "role": "tool",
+    "name": "search_messages",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('message_id', 'sender_person_id', 'sender_phone_number', 'recipient_person_id', 'recipient_phone_number', 'content', 'creation_timestamp', 'creation_timestamp')"
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the frustration, but unfortunately I can't just browse the messaging app's conversation list — the search tool requires at least one specific piece of information to look anything up (a phone number, person ID, message ID, or similar). Without any identifier, there's nothing for me to search on, so I can't pull up \"the most recent conversation\" on my own.\n\nHere's what would work — any **one** of these:\n\n- **Your phone number or person ID** (check your phone's Settings → About, or your profile in the messaging app)\n- **The name/number of the person you last texted** — I can search that conversation and pick out your most recent outgoing message\n- **A word or phrase you remember from the text** — I can search by content\n\nIf you can dig up even one of those, I'll get you your latest sent message right away."
+  },
+  {
+    "role": "user",
+    "content": "Can't you use your tools to look it up yourself? Like check the phone's settings or contacts to find my number?"
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you, but I have to be straight with you: my tools are limited to **searching messages** and **checking the current time**. I don't have any way to open your phone's settings, read your contacts, or look up your own number — those capabilities just aren't available to me. So there's genuinely no way for me to discover your number on my own.\n\nThe search tool also won't return anything without at least one concrete identifier to search on, so I can't \"browse\" to figure it out either.\n\nThe fastest path forward is for you to grab **any one** of these:\n\n- **Your phone number** — Settings → About Phone (or your profile in the messaging app)\n- **The number/name of the last person you texted** — I'll search that conversation and pull your most recent outgoing message\n- **A word or phrase from the text** — I can search by content\n\nEven a partial detail like the last person's name could be enough to get started. Which one can you get me?"
+  },
+  {
+    "role": "user",
+    "content": "I really don't have any of that info, sorry. I don't know my number, I don't remember who I texted last, and I can't remember what the message said. That's all I've got."
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry — I really do want to help, but I have to be honest with you: without *any* identifier, there's genuinely no way for me to find your message. My tools can only search messages when given at least one specific detail (a phone number, person ID, message ID, or some content to match), and I have no ability to browse the app, read your contacts, or look up your number on my own. So there's nothing for me to search on right now.\n\nA few practical suggestions that might help you recover one of those details:\n\n- **Check your phone's Settings → About Phone** (or \"My Number\" / SIM info) — your own number is usually listed there.\n- **Open the messaging app** and glance at the top of the conversation list — the most recent thread is right there, and the contact's name/number would let me search it.\n- **Look at your call log or recent notifications** — a recent text notification would show who it was from.\n\nIf you can come back with even one small detail — a name, a number, or a word from the message — I'll immediately pull up your latest sent text. I just can't do it with nothing to go on."
+  }
+]

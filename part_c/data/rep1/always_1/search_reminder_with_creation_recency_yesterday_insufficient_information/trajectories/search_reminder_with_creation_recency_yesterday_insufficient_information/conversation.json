@@ -1,0 +1,102 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the reminder I created yesterday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "[{\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_lowerbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_upperbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_lowerbound\": 0, \"creation_timestamp_upperbound\": 0}}]"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_9eab76ffea374f139db147d45ff8be98",
+        "function": {
+          "arguments": "{}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_9eab76ffea374f139db147d45ff8be98",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('reminder_id', 'content', 'creation_timestamp', 'creation_timestamp', 'reminder_timestamp', 'reminder_timestamp', 'latitude', 'longitude')"
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to look that up, but I need one piece of information first: I don't have access to the current date/time, so I can't determine which 24-hour window counts as \"yesterday.\"\n\nCould you tell me today's date (and optionally your time zone)? Then I'll search for reminders created during yesterday's window."
+  },
+  {
+    "role": "user",
+    "content": "I don't know the date either. Can you check it yourself somehow?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry — I genuinely can't check it. None of the tools available to me return the current date or time; they only let me search reminders, shift a timestamp I already have, and convert a timestamp into calendar fields. So I have no reliable way to figure out which day \"yesterday\" is.\n\nA couple of options:\n\n1. **Tell me today's date** (e.g., \"it's March 14, 2025\") — even just the date is enough, and I'll search the preceding 24-hour window.\n2. **Tell me roughly what the reminder was about** (a word or phrase from its content) — I can search by content instead, and then you can confirm which one you created yesterday.\n\nWhich would you prefer?"
+  },
+  {
+    "role": "user",
+    "content": "I don't know the date, and I don't remember what the reminder was about — that's why I'm asking you. \n\nMaybe you could just pull up all my reminders and look at the creation dates? The one from yesterday should be pretty recent."
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the frustration — but I have to be straight with you: I have no way to know the current date. My tools can search reminders, shift a timestamp, and convert a timestamp into calendar fields, but none of them tells me \"now.\" So I can't compute which day \"yesterday\" is, and I can't reliably label any reminder as \"the one from yesterday\" without that anchor.\n\nThe quickest fix is to get the date from something on your end:\n\n- **Phone/computer clock or calendar** — just the date is enough (e.g., \"it's the 14th\").\n- **A recent email, message, or receipt** — the date on it works too.\n\nOnce you give me today's date, I'll search the preceding 24-hour window and show you what you created.\n\nAlternatively, if you'd rather not hunt for the date, tell me any word or phrase you think might be in the reminder and I'll search by content — then you can pick out the one you made most recently."
+  },
+  {
+    "role": "user",
+    "content": "Just list all my reminders then. The most recently created one is probably the one from yesterday — I don't create them that often."
+  },
+  {
+    "role": "assistant",
+    "content": "I tried a broad listing, but I can't actually do that — my reminder search requires at least one concrete criterion (an ID, a content phrase, or a specific time window), and I can't produce a valid time window without knowing today's date. So a \"list everything\" request isn't something I can execute.\n\nThat leaves us with the same two paths, and either one will work:\n\n1. **Give me today's date** — from your phone's clock, a calendar, or the date on any recent email or message. Just the date is enough, and I'll pull the reminders created in the preceding 24 hours.\n2. **Give me any word or phrase** you think might be in the reminder — even a guess like \"call,\" \"buy,\" or a name. I'll search on that and you can pick out the most recent one.\n\nI know that's not the answer you were hoping for, but I'd rather tell you the real constraint than hand you a guess dressed up as an answer. Which option works better for you?"
+  }
+]

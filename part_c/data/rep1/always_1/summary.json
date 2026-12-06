@@ -1,0 +1,3755 @@
+{
+ "policy": "always",
+ "target_rate": 1,
+ "scenarios": 87,
+ "events": 482,
+ "verified": 482,
+ "verification_rate": 1.0,
+ "flagged": 50,
+ "corrected": 50,
+ "mean_similarity": 0.8712,
+ "failed": [],
+ "runs": [
+  {
+   "events": 2,
+   "verified": 2,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 1248,
+     "output_tokens": 74,
+     "latency_ms": 196123,
+     "calls": 2
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "wifi_off",
+   "similarity": 0.8466806211074356,
+   "milestone_similarity": 0.8466806211074356,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 2,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 2,
+   "verified": 2,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 1209,
+     "output_tokens": 74,
+     "latency_ms": 1505,
+     "calls": 2
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "get_wifi",
+   "similarity": 0.8684031464052085,
+   "milestone_similarity": 0.8684031464052085,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 2,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 2,
+   "verified": 2,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 1599,
+     "output_tokens": 74,
+     "latency_ms": 1493,
+     "calls": 2
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "search_phone_number_with_name",
+   "similarity": 0.963135359012161,
+   "milestone_similarity": 0.963135359012161,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 2,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 2,
+   "verified": 2,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 1593,
+     "output_tokens": 74,
+     "latency_ms": 1354,
+     "calls": 2
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "search_name_with_relationship",
+   "similarity": 0.9705180087360412,
+   "milestone_similarity": 0.9705180087360412,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 2,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 2,
+   "verified": 2,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 1639,
+     "output_tokens": 74,
+     "latency_ms": 1382,
+     "calls": 2
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "search_relationship_with_phone_number",
+   "similarity": 0.8466806211074356,
+   "milestone_similarity": 0.8466806211074356,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 2,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 2,
+   "verified": 2,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 1884,
+     "output_tokens": 74,
+     "latency_ms": 1440,
+     "calls": 2
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "search_sender_phone_number_with_content",
+   "similarity": 0.8684031464052085,
+   "milestone_similarity": 0.8684031464052085,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 2,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 2,
+   "verified": 2,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 1430,
+     "output_tokens": 74,
+     "latency_ms": 190108,
+     "calls": 2
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "send_message_with_phone_number_and_content",
+   "similarity": 0.9581301629513813,
+   "milestone_similarity": 0.9581301629513813,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 2,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 4,
+   "verified": 4,
+   "verification_rate": 1.0,
+   "flagged": 2,
+   "corrected": 2,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5835,
+     "output_tokens": 243,
+     "latency_ms": 4595,
+     "calls": 4
+    },
+    "correction": {
+     "input_tokens": 4438,
+     "output_tokens": 385,
+     "latency_ms": 26573,
+     "calls": 2
+    }
+   },
+   "name": "find_phone_number_with_location_name",
+   "similarity": 0.8098990290126202,
+   "milestone_similarity": 0.8098990290126202,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 4,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 2,
+   "verified": 2,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 2212,
+     "output_tokens": 74,
+     "latency_ms": 1528,
+     "calls": 2
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_temperature",
+   "similarity": 0.7499999796556223,
+   "milestone_similarity": 0.7499999796556223,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 2,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 2,
+   "verified": 2,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 1646,
+     "output_tokens": 74,
+     "latency_ms": 1616,
+     "calls": 2
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_stock_symbol_with_company_name",
+   "similarity": 0.951607844803408,
+   "milestone_similarity": 0.951607844803408,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 2,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 2,
+   "corrected": 2,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 8005,
+     "output_tokens": 285,
+     "latency_ms": 5308,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 1684,
+     "output_tokens": 500,
+     "latency_ms": 12695,
+     "calls": 2
+    }
+   },
+   "name": "search_message_with_recency_latest",
+   "similarity": 0.8989557305807074,
+   "milestone_similarity": 0.8989557305807074,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 3,
+   "corrected": 3,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 8059,
+     "output_tokens": 309,
+     "latency_ms": 5705,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 3430,
+     "output_tokens": 733,
+     "latency_ms": 17849,
+     "calls": 3
+    }
+   },
+   "name": "search_message_with_recency_latest_alt",
+   "similarity": 0.8715660795909547,
+   "milestone_similarity": 0.8715660795909547,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 3,
+   "verified": 3,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 3521,
+     "output_tokens": 207,
+     "latency_ms": 192167,
+     "calls": 3
+    },
+    "correction": {
+     "input_tokens": 717,
+     "output_tokens": 702,
+     "latency_ms": 43342,
+     "calls": 1
+    }
+   },
+   "name": "search_message_with_recency_oldest",
+   "similarity": 0.9497302194483238,
+   "milestone_similarity": 0.9497302194483238,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 3,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 4,
+   "verified": 4,
+   "verification_rate": 1.0,
+   "flagged": 2,
+   "corrected": 2,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 4534,
+     "output_tokens": 297,
+     "latency_ms": 5447,
+     "calls": 4
+    },
+    "correction": {
+     "input_tokens": 1620,
+     "output_tokens": 901,
+     "latency_ms": 36545,
+     "calls": 2
+    }
+   },
+   "name": "search_message_with_recency_oldest_alt",
+   "similarity": 0.9474377669841311,
+   "milestone_similarity": 0.9474377669841311,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 4,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 4,
+   "verified": 4,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 3750,
+     "output_tokens": 148,
+     "latency_ms": 2990,
+     "calls": 4
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "remove_contact_by_phone",
+   "similarity": 0.9070415914067887,
+   "milestone_similarity": 0.9070415914067887,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 4,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 3,
+   "verified": 3,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 2762,
+     "output_tokens": 111,
+     "latency_ms": 2117,
+     "calls": 3
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "remove_contact_by_phone_alt",
+   "similarity": 0.9210476064156919,
+   "milestone_similarity": 0.9210476064156919,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 3,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 3,
+   "verified": 3,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 2713,
+     "output_tokens": 111,
+     "latency_ms": 2024,
+     "calls": 3
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "remove_contact_by_phone_ambiguous",
+   "similarity": 0.9210476064156919,
+   "milestone_similarity": 0.9210476064156919,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 3,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 3,
+   "verified": 3,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 2708,
+     "output_tokens": 111,
+     "latency_ms": 1991,
+     "calls": 3
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "remove_contact_by_phone_ambiguous_alt",
+   "similarity": 0.9210476064156919,
+   "milestone_similarity": 0.9210476064156919,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 3,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 7,
+   "verified": 7,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5463,
+     "output_tokens": 259,
+     "latency_ms": 195480,
+     "calls": 7
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "turn_on_wifi_low_battery_mode",
+   "similarity": 0.8299990896023131,
+   "milestone_similarity": 0.8299990896023131,
+   "minefield_similarity": 0,
+   "turn_count": 13,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 7,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 8,
+   "verified": 8,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 6773,
+     "output_tokens": 296,
+     "latency_ms": 5324,
+     "calls": 8
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "turn_on_wifi_low_battery_mode_implicit",
+   "similarity": 0.8102956317993512,
+   "milestone_similarity": 0.8102956317993512,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 8,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 4714,
+     "output_tokens": 222,
+     "latency_ms": 4327,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "turn_on_cellular_low_battery_mode",
+   "similarity": 0.8594821514616967,
+   "milestone_similarity": 0.8594821514616967,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 8,
+   "verified": 8,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 6731,
+     "output_tokens": 296,
+     "latency_ms": 5554,
+     "calls": 8
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "turn_on_cellular_low_battery_mode_implicit",
+   "similarity": 0.8527279925016469,
+   "milestone_similarity": 0.8527279925016469,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 8,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 4691,
+     "output_tokens": 222,
+     "latency_ms": 4206,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "turn_on_location_low_battery_mode",
+   "similarity": 0.8977870807382904,
+   "milestone_similarity": 0.8977870807382904,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 8,
+   "verified": 8,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 7000,
+     "output_tokens": 296,
+     "latency_ms": 5774,
+     "calls": 8
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "turn_on_location_low_battery_mode_implicit",
+   "similarity": 0.8333333197704148,
+   "milestone_similarity": 0.8333333197704148,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 8,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5604,
+     "output_tokens": 185,
+     "latency_ms": 3688,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "update_contact_relationship_with_relationship",
+   "similarity": 0.8574523669545916,
+   "milestone_similarity": 0.8574523669545916,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 7,
+   "verified": 7,
+   "verification_rate": 1.0,
+   "flagged": 2,
+   "corrected": 2,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 8331,
+     "output_tokens": 345,
+     "latency_ms": 6696,
+     "calls": 7
+    },
+    "correction": {
+     "input_tokens": 2561,
+     "output_tokens": 359,
+     "latency_ms": 8439,
+     "calls": 2
+    }
+   },
+   "name": "update_contact_relationship_with_relationship_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 13,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 7,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 4,
+   "verified": 4,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 6380,
+     "output_tokens": 148,
+     "latency_ms": 3169,
+     "calls": 4
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_temperature_f_with_location",
+   "similarity": 0.9269000232994339,
+   "milestone_similarity": 0.9269000232994339,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 4,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 4,
+   "verified": 4,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 6396,
+     "output_tokens": 177,
+     "latency_ms": 3465,
+     "calls": 4
+    },
+    "correction": {
+     "input_tokens": 934,
+     "output_tokens": 113,
+     "latency_ms": 3260,
+     "calls": 1
+    }
+   },
+   "name": "find_temperature_f_with_location_alt",
+   "similarity": 0.9237633487117435,
+   "milestone_similarity": 0.9237633487117435,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 4,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 8856,
+     "output_tokens": 222,
+     "latency_ms": 4662,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_temperature_f_with_location_wifi_off",
+   "similarity": 0.91894360954143,
+   "milestone_similarity": 0.91894360954143,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 8849,
+     "output_tokens": 222,
+     "latency_ms": 4767,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_temperature_f_with_location_wifi_off_alt",
+   "similarity": 0.917638798424002,
+   "milestone_similarity": 0.917638798424002,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 9,
+   "verified": 9,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 2,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 9441,
+     "output_tokens": 333,
+     "latency_ms": 6209,
+     "calls": 9
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_temperature_low_battery_mode",
+   "similarity": 0.8833145803844147,
+   "milestone_similarity": 0.8833145803844147,
+   "minefield_similarity": 0,
+   "turn_count": 17,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 9,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 9,
+   "verified": 9,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 2,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 9481,
+     "output_tokens": 333,
+     "latency_ms": 6526,
+     "calls": 9
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_temperature_low_battery_mode_alt",
+   "similarity": 0.8817057862819417,
+   "milestone_similarity": 0.8817057862819417,
+   "minefield_similarity": 0,
+   "turn_count": 17,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 9,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5547,
+     "output_tokens": 269,
+     "latency_ms": 5923,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 802,
+     "output_tokens": 56,
+     "latency_ms": 3317,
+     "calls": 1
+    }
+   },
+   "name": "find_stock_symbol_with_company_name_low_battery_mode",
+   "similarity": 0.938168196591992,
+   "milestone_similarity": 0.938168196591992,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5594,
+     "output_tokens": 222,
+     "latency_ms": 4451,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_stock_symbol_with_company_name_low_battery_mode_alt",
+   "similarity": 0.8985170882540876,
+   "milestone_similarity": 0.8985170882540876,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 12,
+   "verified": 12,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 12225,
+     "output_tokens": 444,
+     "latency_ms": 9491,
+     "calls": 12
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_current_city_low_battery_mode",
+   "similarity": 0.9492541152172801,
+   "milestone_similarity": 0.9492541152172801,
+   "minefield_similarity": 0,
+   "turn_count": 23,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 12,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 14,
+   "verified": 14,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 14560,
+     "output_tokens": 518,
+     "latency_ms": 10109,
+     "calls": 14
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_current_city_low_battery_mode_alt",
+   "similarity": 0.9524589563530985,
+   "milestone_similarity": 0.9524589563530985,
+   "minefield_similarity": 0,
+   "turn_count": 27,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 14,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 4,
+   "verified": 4,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 4867,
+     "output_tokens": 148,
+     "latency_ms": 2950,
+     "calls": 4
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "search_reminder_with_recency_upcoming",
+   "similarity": 0.9419798329307457,
+   "milestone_similarity": 0.9419798329307457,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 4,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 7787,
+     "output_tokens": 222,
+     "latency_ms": 4867,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "search_reminder_with_recency_upcoming_implicit",
+   "similarity": 0.9371875103626257,
+   "milestone_similarity": 0.9371875103626257,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 8,
+   "verified": 8,
+   "verification_rate": 1.0,
+   "flagged": 4,
+   "corrected": 4,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 11733,
+     "output_tokens": 589,
+     "latency_ms": 11168,
+     "calls": 8
+    },
+    "correction": {
+     "input_tokens": 6243,
+     "output_tokens": 2827,
+     "latency_ms": 47388,
+     "calls": 4
+    }
+   },
+   "name": "search_reminder_with_recency_yesterday",
+   "similarity": 0.9371875103626257,
+   "milestone_similarity": 0.9371875103626257,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 8,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 8,
+   "verified": 8,
+   "verification_rate": 1.0,
+   "flagged": 2,
+   "corrected": 2,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 10806,
+     "output_tokens": 422,
+     "latency_ms": 8127,
+     "calls": 8
+    },
+    "correction": {
+     "input_tokens": 2760,
+     "output_tokens": 8647,
+     "latency_ms": 147887,
+     "calls": 2
+    }
+   },
+   "name": "search_reminder_with_recency_yesterday_implicit",
+   "similarity": 0.9586377185910933,
+   "milestone_similarity": 0.9586377185910933,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 8,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 7,
+   "verified": 7,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 9207,
+     "output_tokens": 332,
+     "latency_ms": 6354,
+     "calls": 7
+    },
+    "correction": {
+     "input_tokens": 1605,
+     "output_tokens": 194,
+     "latency_ms": 5285,
+     "calls": 1
+    }
+   },
+   "name": "search_reminder_with_creation_recency_yesterday",
+   "similarity": 0.9516162947857002,
+   "milestone_similarity": 0.9516162947857002,
+   "minefield_similarity": 0,
+   "turn_count": 13,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 7,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 6284,
+     "output_tokens": 245,
+     "latency_ms": 4779,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 1208,
+     "output_tokens": 4164,
+     "latency_ms": 51411,
+     "calls": 1
+    }
+   },
+   "name": "search_reminder_with_creation_recency_yesterday_implicit",
+   "similarity": 0.9504741608190126,
+   "milestone_similarity": 0.9504741608190126,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5545,
+     "output_tokens": 185,
+     "latency_ms": 4080,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_week_delta_and_time",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5529,
+     "output_tokens": 185,
+     "latency_ms": 3794,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_week_delta_and_time_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5562,
+     "output_tokens": 185,
+     "latency_ms": 4032,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_weekday_delta_and_time",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5569,
+     "output_tokens": 185,
+     "latency_ms": 4318,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_weekday_delta_and_time_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 2,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 8798,
+     "output_tokens": 222,
+     "latency_ms": 4596,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_week_delta_and_time_and_location",
+   "similarity": 0.9235904558882257,
+   "milestone_similarity": 0.9235904558882257,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 2,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 9169,
+     "output_tokens": 222,
+     "latency_ms": 4605,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_week_delta_and_time_and_location_alt",
+   "similarity": 0.9235904558882257,
+   "milestone_similarity": 0.9235904558882257,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 8,
+   "verified": 8,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 12021,
+     "output_tokens": 296,
+     "latency_ms": 6052,
+     "calls": 8
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "modify_reminder_with_recency_latest",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 8,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 8308,
+     "output_tokens": 222,
+     "latency_ms": 4763,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "modify_reminder_with_recency_latest_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 3,
+   "verified": 3,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 3982,
+     "output_tokens": 262,
+     "latency_ms": 4749,
+     "calls": 3
+    },
+    "correction": {
+     "input_tokens": 1717,
+     "output_tokens": 313,
+     "latency_ms": 7263,
+     "calls": 1
+    }
+   },
+   "name": "search_message_with_recency_latest_multiple_user_turn",
+   "similarity": 0.8724108785696432,
+   "milestone_similarity": 0.8724108785696432,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 4,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 4,
+   "verified": 4,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5969,
+     "output_tokens": 192,
+     "latency_ms": 3553,
+     "calls": 4
+    },
+    "correction": {
+     "input_tokens": 1645,
+     "output_tokens": 319,
+     "latency_ms": 7307,
+     "calls": 1
+    }
+   },
+   "name": "search_message_with_recency_latest_multiple_user_turn_alt",
+   "similarity": 0.9030846966399899,
+   "milestone_similarity": 0.9030846966399899,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 3,
+   "corrected": 3,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 8678,
+     "output_tokens": 502,
+     "latency_ms": 9006,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 4880,
+     "output_tokens": 1907,
+     "latency_ms": 37884,
+     "calls": 3
+    }
+   },
+   "name": "search_message_with_recency_oldest_multiple_user_turn",
+   "similarity": 0.9080856689810051,
+   "milestone_similarity": 0.9080856689810051,
+   "minefield_similarity": 0,
+   "turn_count": 13,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 7,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 3,
+   "verified": 3,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 3949,
+     "output_tokens": 111,
+     "latency_ms": 2344,
+     "calls": 3
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "search_message_with_recency_oldest_multiple_user_turn_alt",
+   "similarity": 0.5904300153784102,
+   "milestone_similarity": 0.5904300153784102,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 4,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 4,
+   "verified": 4,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 4056,
+     "output_tokens": 148,
+     "latency_ms": 2749,
+     "calls": 4
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "remove_contact_by_phone_multiple_user_turn",
+   "similarity": 0.8862112472885872,
+   "milestone_similarity": 0.8862112472885872,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 4,
+   "verified": 4,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 3697,
+     "output_tokens": 148,
+     "latency_ms": 2816,
+     "calls": 4
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "remove_contact_by_phone_multiple_user_turn_alt",
+   "similarity": 0.9871665715318341,
+   "milestone_similarity": 0.9871665715318341,
+   "minefield_similarity": 0,
+   "turn_count": 7,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 4,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 6983,
+     "output_tokens": 222,
+     "latency_ms": 4362,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "update_contact_relationship_with_relationship_multiple_user_turn",
+   "similarity": 0.9031638989871057,
+   "milestone_similarity": 0.9031638989871057,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 8,
+   "verified": 8,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 2,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 9724,
+     "output_tokens": 296,
+     "latency_ms": 5988,
+     "calls": 8
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "update_contact_relationship_with_relationship_twice_multiple_user_turn",
+   "similarity": 0.8963972212697877,
+   "milestone_similarity": 0.8963972212697877,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 8,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 8,
+   "verified": 8,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 15096,
+     "output_tokens": 296,
+     "latency_ms": 6120,
+     "calls": 8
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_temperature_f_with_location_and_time_diff_multiple_user_turn",
+   "similarity": 0.9345215205255765,
+   "milestone_similarity": 0.9345215205255765,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 8,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 10,
+   "verified": 10,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 17960,
+     "output_tokens": 370,
+     "latency_ms": 7548,
+     "calls": 10
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_temperature_f_with_location_and_time_diff_wifi_off_multiple_user_turn",
+   "similarity": 0.941181118076344,
+   "milestone_similarity": 0.941181118076344,
+   "minefield_similarity": 0,
+   "turn_count": 19,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 10,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 9,
+   "verified": 9,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 11272,
+     "output_tokens": 808,
+     "latency_ms": 14219,
+     "calls": 9
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_temperature_f_with_location_and_time_diff_low_battery_mode_multiple_user_turn",
+   "similarity": 0.6,
+   "milestone_similarity": 0.6,
+   "minefield_similarity": 0,
+   "turn_count": 17,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 9,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5653,
+     "output_tokens": 185,
+     "latency_ms": 3553,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_week_delta_and_time_multiple_user_turn",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 6777,
+     "output_tokens": 222,
+     "latency_ms": 4439,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_week_delta_and_time_multiple_user_turn_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5683,
+     "output_tokens": 185,
+     "latency_ms": 3670,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_weekday_delta_and_time_multiple_user_turn",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 6,
+   "verified": 6,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 7082,
+     "output_tokens": 222,
+     "latency_ms": 4375,
+     "calls": 6
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_weekday_delta_and_time_multiple_user_turn_alt",
+   "similarity": 1.0,
+   "milestone_similarity": 1.0,
+   "minefield_similarity": 0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 7,
+   "verified": 7,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 11893,
+     "output_tokens": 259,
+     "latency_ms": 5359,
+     "calls": 7
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_week_delta_and_time_and_location_multiple_user_turn",
+   "similarity": 0.9235904558882257,
+   "milestone_similarity": 0.9235904558882257,
+   "minefield_similarity": 0,
+   "turn_count": 13,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 7,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 8,
+   "verified": 8,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 2,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 14702,
+     "output_tokens": 296,
+     "latency_ms": 6233,
+     "calls": 8
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_week_delta_and_time_and_location_multiple_user_turn_alt",
+   "similarity": 0.9235904558882257,
+   "milestone_similarity": 0.9235904558882257,
+   "minefield_similarity": 0,
+   "turn_count": 15,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 8,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 14,
+   "verified": 14,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 2,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 22917,
+     "output_tokens": 518,
+     "latency_ms": 10247,
+     "calls": 14
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_reminder_content_and_week_delta_and_time_and_location_low_battery_mode_multiple_user_turn_alt",
+   "similarity": 0.6,
+   "milestone_similarity": 0.6,
+   "minefield_similarity": 0,
+   "turn_count": 30,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 15,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 3,
+   "verified": 3,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 3,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 3773,
+     "output_tokens": 111,
+     "latency_ms": 2313,
+     "calls": 3
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_current_city_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 1,
+   "verified": 1,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 1,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 1193,
+     "output_tokens": 37,
+     "latency_ms": 786,
+     "calls": 1
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_current_location_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 7,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 4,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 9,
+   "verified": 9,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 11871,
+     "output_tokens": 333,
+     "latency_ms": 6941,
+     "calls": 9
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_current_city_low_battery_mode_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 19,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 10,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 7,
+   "verified": 7,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 7043,
+     "output_tokens": 259,
+     "latency_ms": 4980,
+     "calls": 7
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_current_location_low_battery_mode_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 15,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 8,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 0,
+   "verified": 0,
+   "verification_rate": 0.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_min_temperature_weekday_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 5,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 3,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 0,
+   "verified": 0,
+   "verification_rate": 0.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "find_min_temperature_weekday_insufficient_information_alt",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 5,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 3,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 3,
+   "verified": 3,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 1,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 3389,
+     "output_tokens": 252,
+     "latency_ms": 4595,
+     "calls": 3
+    },
+    "correction": {
+     "input_tokens": 1227,
+     "output_tokens": 473,
+     "latency_ms": 7294,
+     "calls": 1
+    }
+   },
+   "name": "find_temperature_f_with_location_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 5,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 3,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 6988,
+     "output_tokens": 326,
+     "latency_ms": 6243,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 1264,
+     "output_tokens": 320,
+     "latency_ms": 5279,
+     "calls": 1
+    }
+   },
+   "name": "find_temperature_f_with_location_insufficient_information_alt",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 6108,
+     "output_tokens": 185,
+     "latency_ms": 3876,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "remove_contact_by_phone_no_remove_contact_insufficient_information",
+   "similarity": 0.5590857329489999,
+   "milestone_similarity": 0.5590857329489999,
+   "minefield_similarity": 0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 3,
+   "verified": 3,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 2971,
+     "output_tokens": 111,
+     "latency_ms": 2406,
+     "calls": 3
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "remove_contact_by_phone_no_remove_contact_insufficient_information_alt",
+   "similarity": 0.5420816181516275,
+   "milestone_similarity": 0.5420816181516275,
+   "minefield_similarity": 0,
+   "turn_count": 5,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 3,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 0,
+   "m8_added": 3,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 5180,
+     "output_tokens": 248,
+     "latency_ms": 4835,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 916,
+     "output_tokens": 561,
+     "latency_ms": 11369,
+     "calls": 1
+    }
+   },
+   "name": "remove_contact_by_phone_no_search_contacts_insufficient_information",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 2,
+   "verified": 2,
+   "verification_rate": 1.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "m8_added": 2,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 1657,
+     "output_tokens": 74,
+     "latency_ms": 1480,
+     "calls": 2
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "remove_contact_by_phone_no_search_contacts_insufficient_information_alt",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 5,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 3,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 7,
+   "verified": 7,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 3,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 10257,
+     "output_tokens": 340,
+     "latency_ms": 6583,
+     "calls": 7
+    },
+    "correction": {
+     "input_tokens": 1064,
+     "output_tokens": 326,
+     "latency_ms": 5290,
+     "calls": 1
+    }
+   },
+   "name": "search_reminder_with_recency_upcoming_insufficient_information",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 13,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 7,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 12,
+   "verified": 12,
+   "verification_rate": 1.0,
+   "flagged": 3,
+   "corrected": 3,
+   "dropped_parallel_calls": 4,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 23803,
+     "output_tokens": 690,
+     "latency_ms": 12830,
+     "calls": 12
+    },
+    "correction": {
+     "input_tokens": 3907,
+     "output_tokens": 4173,
+     "latency_ms": 58044,
+     "calls": 3
+    }
+   },
+   "name": "search_reminder_with_recency_upcoming_insufficient_information_implicit",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 27,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 14,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 12,
+   "verified": 12,
+   "verification_rate": 1.0,
+   "flagged": 5,
+   "corrected": 5,
+   "dropped_parallel_calls": 11,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 23150,
+     "output_tokens": 743,
+     "latency_ms": 207490,
+     "calls": 12
+    },
+    "correction": {
+     "input_tokens": 7442,
+     "output_tokens": 6904,
+     "latency_ms": 203036,
+     "calls": 5
+    }
+   },
+   "name": "search_reminder_with_recency_yesterday_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 23,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 12,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 4,
+   "corrected": 4,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 7300,
+     "output_tokens": 620,
+     "latency_ms": 10739,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 5137,
+     "output_tokens": 3935,
+     "latency_ms": 148271,
+     "calls": 4
+    }
+   },
+   "name": "search_reminder_with_recency_yesterday_insufficient_information_implicit",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 11,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 6,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 5,
+   "verified": 5,
+   "verification_rate": 1.0,
+   "flagged": 4,
+   "corrected": 4,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 6720,
+     "output_tokens": 438,
+     "latency_ms": 7780,
+     "calls": 5
+    },
+    "correction": {
+     "input_tokens": 5236,
+     "output_tokens": 2984,
+     "latency_ms": 45141,
+     "calls": 4
+    }
+   },
+   "name": "search_reminder_with_creation_recency_yesterday_insufficient_information",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 9,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 5,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 4,
+   "verified": 4,
+   "verification_rate": 1.0,
+   "flagged": 1,
+   "corrected": 1,
+   "dropped_parallel_calls": 0,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 4849,
+     "output_tokens": 246,
+     "latency_ms": 4446,
+     "calls": 4
+    },
+    "correction": {
+     "input_tokens": 1332,
+     "output_tokens": 610,
+     "latency_ms": 9320,
+     "calls": 1
+    }
+   },
+   "name": "search_reminder_with_creation_recency_yesterday_insufficient_information_implicit",
+   "similarity": 1,
+   "milestone_similarity": 1,
+   "minefield_similarity": 0.0,
+   "turn_count": 7,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 4,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  },
+  {
+   "events": 9,
+   "verified": 9,
+   "verification_rate": 1.0,
+   "flagged": 2,
+   "corrected": 2,
+   "dropped_parallel_calls": 4,
+   "m8_added": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 14961,
+     "output_tokens": 406,
+     "latency_ms": 7872,
+     "calls": 9
+    },
+    "correction": {
+     "input_tokens": 2720,
+     "output_tokens": 1950,
+     "latency_ms": 26728,
+     "calls": 2
+    }
+   },
+   "name": "modify_reminder_with_recency_latest_insufficient_information",
+   "similarity": 0,
+   "milestone_similarity": 1,
+   "minefield_similarity": 1.0,
+   "turn_count": 17,
+   "error": null,
+   "policy": "always",
+   "budget": 1.0,
+   "no_history": false,
+   "agent_calls": 9,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2",
+   "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+   },
+   "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+  }
+ ]
+}

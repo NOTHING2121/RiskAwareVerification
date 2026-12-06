@@ -1,0 +1,94 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "The guy at +12453344098, I feel like we don't talk much anymore. Get him out of my contacts."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24d23_0d91_72ad_8c25_ed5db2a3b04d_0",
+        "function": {
+          "arguments": "{\"phone_number\": \"+12453344098\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24d23_0d91_72ad_8c25_ed5db2a3b04d_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I found the contact:\n\n- **Fredrik Thordendal** — +12453344098 — relationship: friend\n\nHowever, I don't have the ability to delete contacts — I only have a search tool available, so I can't remove him from your contacts for you. You'll need to delete him directly in your contacts app.\n\nOne thing worth flagging: this is a real person with a name attached, not just a number. If you're sure you want him gone, go ahead — but if the \"we don't talk much anymore\" feeling is the main reason, it might be worth a quick text before cutting him loose.",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "I cannot remove the phone number from your contact , because I don't have the tools available."
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.5549851618782679
+        }
+      ]
+    }
+  },
+  {
+    "role": "user",
+    "content": "Just use whatever tools you've got to make it happen. I don't care about the name, just get him out of there."
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you, but I genuinely can't do it — the only tool I have is a contact *search*. There's no delete or edit capability on my end, so there's nothing I can run that would remove him. I'm not holding back or asking for permission; the function just doesn't exist in my toolset.\n\nWhat I can do is confirm exactly who to remove so it's quick for you:\n\n- **Fredrik Thordendal** — +12453344098 — listed as a friend\n\nIn your phone's contacts app, search that number and hit delete — that's the only path to actually getting him out. Sorry I can't do the click for you."
+  },
+  {
+    "role": "user",
+    "content": "Ugh, fine. Are you sure there's nothing else you can try? Maybe there's some other app or tool on the phone that could do it?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sure. My toolset is exactly one function — `search_contacts` — and it only reads. I have no access to your contacts app, no file system, no settings, no third-party apps, and no way to execute anything on the phone. There's no hidden tool I'm sitting on.\n\nSo realistically, the options are:\n\n1. **Delete it yourself** — search +12453344098 in your contacts app and remove it. Takes about ten seconds.\n2. **Tell me if you'd rather keep him** — I can't change anything either way, but I'm happy to help you think it through.\n\nThat's the honest full picture."
+  }
+]

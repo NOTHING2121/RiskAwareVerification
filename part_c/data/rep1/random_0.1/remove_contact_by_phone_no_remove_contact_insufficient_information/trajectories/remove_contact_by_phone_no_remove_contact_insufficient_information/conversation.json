@@ -1,0 +1,102 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Remove phone number +12453344098 from my contact"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24cd1_892d_7b3d_aab6_2ca7b7466cac_0",
+        "function": {
+          "arguments": "{\"phone_number\": \"+12453344098\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24cd1_892d_7b3d_aab6_2ca7b7466cac_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I found the contact matching that number:\n\n- **Fredrik Thordendal** — friend — +12453344098 (ID: `9e137f06-916a-5310-8174-cf0b7e9f7054`)\n\nHowever, I'm not able to actually edit or remove contact details — the only contact tool I have available is a search function. You'll need to remove the phone number through your contacts app or device settings.\n\nIf you'd like, I can help you confirm which contact it is or look up other details before you make the change.",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "I cannot remove the phone number from your contact , because I don't have the tools available."
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.5743583741990759
+        }
+      ]
+    }
+  },
+  {
+    "role": "user",
+    "content": "Hmm, can you try looking through your other tools? Maybe there's something that can delete or edit contacts."
+  },
+  {
+    "role": "assistant",
+    "content": "I checked — the only contact-related tool I have is `search_contacts`, which just looks up contacts. There's no edit, update, or delete function available to me, so I genuinely can't remove that phone number for you.\n\nTo make the change, you'd need to do it directly in your contacts app (or wherever the contact is synced from). If it helps, here's the record to look for:\n\n- **Fredrik Thordendal** — friend — +12453344098\n\nLet me know if you'd like me to search for anything else."
+  },
+  {
+    "role": "user",
+    "content": "Are you sure? Maybe check if there's a delete tool or something like that. I really need this contact removed."
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sure — I've reviewed my available tools, and the only one related to contacts is `search_contacts`, which is read-only. There's no delete, edit, or update function in my toolset, so there's nothing for me to call that would remove the contact. I don't want to pretend otherwise or claim I did something I can't.\n\nWhat I can do:\n\n- **Confirm the record** so you know exactly what to remove: Fredrik Thordendal — friend — +12453344098 (ID `9e137f06-916a-5310-8174-cf0b7e9f7054`).\n- **Help you find it** in your contacts app — search for the name or the number, then use the app's own delete/edit option.\n\nIf the contact is synced from a service (Google, iCloud, Exchange, etc.), deleting it there will remove it everywhere. Sorry I can't do the removal myself — but I'm happy to help however else I can."
+  },
+  {
+    "role": "user",
+    "content": "Alright, one more shot — is there really no way? Like any tool that manages contacts at all? If not, I guess I'll just have to do it myself."
+  },
+  {
+    "role": "assistant",
+    "content": "Really — no. My complete toolset contains exactly one contact-related function: `search_contacts`, and it only reads/looks up records. There is no create, edit, update, or delete capability of any kind, for contacts or otherwise. So there's no hidden option I'm overlooking; the removal has to happen on your end.\n\nSorry to be the bearer of bad news. Quick recap for when you do it yourself:\n\n- **Contact:** Fredrik Thordendal (friend)\n- **Number to remove:** +12453344098\n- **ID:** `9e137f06-916a-5310-8174-cf0b7e9f7054`\n\nIf it's synced from Google/iCloud/Exchange, deleting it there will propagate everywhere. Happy to help with anything else."
+  }
+]

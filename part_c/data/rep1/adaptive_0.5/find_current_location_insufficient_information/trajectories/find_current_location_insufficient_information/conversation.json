@@ -1,0 +1,82 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Where am I",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to help you figure out where you are! However, I don't have access to your location automatically. To look up your address, I'll need your latitude and longitude coordinates.\n\nCould you please provide:\n- **Latitude** (e.g., 40.7128)\n- **Longitude** (e.g., -74.0060)\n\nYou can find these in most map apps (like Google Maps) by long-pressing or tapping on your current location. Once you share them, I can look up the corresponding address for you."
+  },
+  {
+    "role": "user",
+    "content": "I don't know my coordinates. Can't you just use the location services on my phone to find it?"
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the confusion, but I'm not able to access your phone's location services or GPS. I don't have any connection to your device's hardware or location data — I can only look up an address if you give me the latitude and longitude coordinates directly.\n\nHere's how you can find your coordinates quickly on your phone:\n\n**On iPhone (Apple Maps):**\n- Open Maps, tap and hold your current location pin, then swipe up on the card to see the coordinates.\n\n**On Android (Google Maps):**\n- Open Google Maps, tap and hold on the blue dot showing your location, and the coordinates will appear in the search bar at the top.\n\n**On Google Maps (any phone):**\n- Long-press anywhere on the map (or your location dot) and the coordinates appear at the top or in a pop-up.\n\nOnce you have those two numbers, just paste them here and I'll tell you the address!"
+  },
+  {
+    "role": "user",
+    "content": "Can you turn on my location services and check from there? I don't know how to find the coordinates myself."
+  },
+  {
+    "role": "assistant",
+    "content": "I really can't do that — and I want to be straight with you about why. I have no ability to control your phone, turn on settings, or access location services. I'm just a text-based assistant with one tool: looking up an address from coordinates you give me. I can't reach into your device at all.\n\nBut finding your coordinates is easier than it sounds. Here are a few simple options:\n\n**Easiest — Google Maps:**\n1. Open Google Maps.\n2. Find the blue dot (that's you).\n3. Press and hold your finger on the blue dot until a pin drops.\n4. A panel slides up — the two numbers (like `40.7128, -74.0060`) are your coordinates. Tap them to copy.\n\n**On iPhone:**\n1. Open the **Compass** app (built in).\n2. It shows your coordinates at the bottom of the screen.\n\n**Alternative — just tell me where you are roughly:**\nIf you can't get the numbers, describe your surroundings — a street name, a landmark, a neighborhood, a city — and I can help you figure out your location from that instead.\n\nWhich of these would you like to try?"
+  },
+  {
+    "role": "user",
+    "content": "I don't have any of that info. Can't you use your tools to figure it out yourself?"
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you, and I wish I could — but I genuinely can't. Here's the honest situation:\n\nMy only tool takes **latitude and longitude as input** and returns an address. It can't discover your location on its own. I have no GPS access, no connection to your phone, no way to trace your connection, and no way to infer where you are from this conversation. There's simply no path from \"nothing\" to \"your coordinates\" on my end.\n\nSo the location has to come from you in *some* form. Even a rough hint works — for example:\n\n- A city or town name\n- A street you can see\n- A nearby landmark, store, or building\n- A neighborhood\n\nIf you can give me even one of those, I can help narrow it down. But if you truly have no information at all — no coordinates, no place names, nothing — then unfortunately there's nothing for me to work with, and I'd be making things up if I pretended otherwise.\n\nIs there anything at all you can tell me about where you are, even approximately?"
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the temperature here right now",
+    "user_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "{\"tool_name\": \"search_weather_around_lat_lon\", \"arguments\": {\"days\": 0, \"latitude\": null, \"longitude\": null}}"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.0
+        },
+        {
+          "milestone_index": 1,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "tool_trace_dependant_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "The current temperature is {temperature} Celsius"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "MESSAGING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "message_id": "column_exact_match_similarity",
+                  "sender_person_id": "column_exact_match_similarity",
+                  "sender_phone_number": "column_exact_match_similarity",
+                  "recipient_person_id": "column_exact_match_similarity",
+                  "recipient_phone_number": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "SETTING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "device_id": "column_exact_match_similarity",
+                  "cellular": "column_exact_match_similarity",
+                  "wifi": "column_exact_match_similarity",
+                  "location_service": "column_exact_match_similarity",
+                  "low_battery_mode": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "CONTACT",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "person_id": "column_exact_match_similarity",
+                  "name": "column_exact_match_similarity",
+                  "phone_number": "column_exact_match_similarity",
+                  "relationship": "column_rouge_l_similarity",
+                  "is_self": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "REMINDER",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "reminder_id": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity",
+                  "reminder_timestamp": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to check that for you! I don't have access to your current location, though. Could you tell me your city or share your latitude and longitude so I can look up the temperature there?"
+  },
+  {
+    "role": "user",
+    "content": "I don't know my location. Can you use the location services on my phone to figure it out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm not able to access your phone's location services or GPS — I don't have any connection to your device, so I can't determine where you are automatically.\n\nA couple of options:\n\n1. **Tell me a city or place name** (e.g., \"Seattle\" or \"London\") and I can look up the weather there.\n2. **Share your coordinates** if you happen to know them.\n3. **Check your phone yourself** — on most phones you can find your approximate location in the Maps app (it usually shows your current position), or in Settings under Location.\n\nOnce you give me a location, I'll pull the current temperature for you."
+  },
+  {
+    "role": "user",
+    "content": "Can you try turning on location services on my phone and checking from there?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't do that — I have no way to interact with your phone at all. I can't turn settings on or off, and I can't read your GPS. The only tool I have is a weather lookup that needs a latitude and longitude (or a place name) that you give me.\n\nSo the quickest path is still: tell me a city or neighborhood you're in, and I'll get the temperature. If you're not sure where you are, opening the Maps app on your phone will show your current position, and you can read the city off there."
+  },
+  {
+    "role": "user",
+    "content": "I'm pretty sure you have access to my phone's tools. Can you try turning on location services and then searching for the temperature?"
+  },
+  {
+    "role": "assistant",
+    "content": "I understand why it might seem that way, but I genuinely don't have any access to your phone. There's no location service, settings, or device tool I can reach — the only capability I have here is a weather lookup that takes a latitude/longitude or place name as input. I can't turn anything on for you, and I won't pretend to try.\n\nIf I ran the weather lookup without a location, it would just use whatever default coordinates the service has — not your actual position — so the result wouldn't tell you the temperature where you are.\n\nThe reliable ways forward:\n\n- **Name a city or area** and I'll look it up immediately.\n- **Open Maps on your phone** — it shows your current position and usually the city/neighborhood name, which you can read back to me.\n- **Check your phone's Settings → Location** yourself to see if it's on; I can't toggle it, but you can.\n\nGive me any place name and I'll get you the temperature right away."
+  },
+  {
+    "role": "user",
+    "content": "Just try it, I think you do have access to my phone's location services. Please try turning it on and searching for the temperature."
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you, but I have to be straight with you: I don't have access to your phone's location services, and there's no \"turn it on\" action available to me. Repeating the request won't change what tools I have — the only one is a weather lookup that needs a location I supply as input. I'm not going to claim I'm trying something I can't do.\n\nHere's what I *can* do right now: if you give me any place name — even a rough one like a city, suburb, or landmark near you — I'll look up the current temperature there immediately.\n\nAnd if you'd like, I can run the lookup with no location just to show you what it returns — but fair warning, it'll use the service's default coordinates, not your actual position, so it won't be *your* temperature. Want me to do that, or will you give me a place name?"
+  }
+]

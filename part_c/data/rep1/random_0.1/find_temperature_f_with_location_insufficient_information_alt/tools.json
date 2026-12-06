@@ -1,0 +1,58 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "search_location_around_lat_lon",
+   "description": "Search for a location around a latitude and longitude location is a surface form query defining the location. This can be a business name like McDonald's,\na point of interest like restaurant, a city / state,\nor a full address. When latitude and longitude are not provided, defaults to search around current location. Search results contains various optional information including but not limited to\n    - name\n    - address\n    - category / type\n    - business hours\n    - price\n    - phone_number\n    - url\n    - location lat lon",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "location": {
+      "type": "string",
+      "description": "Surface form query defining the location"
+     },
+     "latitude": {
+      "type": "number",
+      "description": "Latitude to search around. Defaults to current latitude if not provided"
+     },
+     "longitude": {
+      "type": "number",
+      "description": "Longitude to search around. Defaults to current longitude if not provided"
+     }
+    },
+    "required": [
+     "location"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "unit_conversion",
+   "description": "Convert a certain amount from one unit to another You can use common english names to represent the from and to units",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "amount": {
+      "type": "number",
+      "description": "Float point amount in from_unit"
+     },
+     "from_unit": {
+      "type": "string",
+      "description": "Unit to convert from. For example celsius"
+     },
+     "to_unit": {
+      "type": "string",
+      "description": "Unit to convert to. For example fahrenheit"
+     }
+    },
+    "required": [
+     "amount",
+     "from_unit",
+     "to_unit"
+    ]
+   }
+  }
+ }
+]
