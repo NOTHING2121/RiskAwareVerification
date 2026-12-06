@@ -105,6 +105,18 @@ def measure(trajectories, config, arm, budget=None):
             split = event["split"]
             error = event.get("error")
             flags = bool(final and final["error_flag"])
+            repair = (
+                event.get("repairs", {}).get("kimi" if k is not None else "qwen")
+                if flags
+                else None
+            )
+            totals[split]["unmeasured_repairs"] += int(flags and repair is None)
+            for bound in ("lower_usd", "upper_usd"):
+                amount = repair[bound] if repair else 0
+                totals[split]["regeneration_" + bound] += amount
+                totals[split]["false_positive_regeneration_" + bound] += (
+                    amount if error is False else 0
+                )
             indicators = {
                 "events": True,
                 "positive": error is True,

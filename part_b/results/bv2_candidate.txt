@@ -1,0 +1,43 @@
+a4d05fa1cc0853fe7b896bfbace805ff2fefef95
+
+POOLED: 610 events, 24 errors   (verification rate / errors caught at 10%, 25%, 50%)
+  b-v1 features and weights               0.10 / 10.0  0.25 / 16.3  0.50 / 19.6
+  b-v1 without tool prior                 0.10 /  6.2  0.25 / 14.9  0.50 / 18.4
+  M1-M5                                   0.10 / 11.0  0.25 / 19.7  0.50 / 21.8
+  M1-M6, said_cannot 1 (candidate)        0.10 / 14.6  0.25 / 20.0  0.50 / 21.8
+  M1-M6, said_cannot 0                    0.10 / 15.4  0.25 / 20.0  0.50 / 21.8
+  M1-M6, said_cannot 1, no tool prior     0.10 / 12.7  0.25 / 20.0  0.50 / 21.9
+
+DeepSeek: 226 events, 6 errors   (verification rate / errors caught at 10%, 25%, 50%)
+  b-v1 features and weights               0.07 /  4.0  0.26 /  5.0  0.51 /  6.0
+  b-v1 without tool prior                 0.07 /  2.5  0.26 /  4.0  0.52 /  5.3
+  M1-M5                                   0.07 /  4.0  0.24 /  5.0  0.51 /  6.0
+  M1-M6, said_cannot 1 (candidate)        0.08 /  5.0  0.25 /  5.0  0.51 /  6.0
+  M1-M6, said_cannot 0                    0.08 /  5.0  0.25 /  5.0  0.52 /  6.0
+  M1-M6, said_cannot 1, no tool prior     0.08 /  4.3  0.25 /  5.0  0.51 /  6.0
+
+GLM-5.3-Flash: 202 events, 5 errors   (verification rate / errors caught at 10%, 25%, 50%)
+  b-v1 features and weights               0.16 /  4.0  0.30 /  5.0  0.53 /  5.0
+  b-v1 without tool prior                 0.15 /  1.7  0.29 /  4.0  0.53 /  4.3
+  M1-M5                                   0.16 /  4.0  0.30 /  5.0  0.54 /  5.0
+  M1-M6, said_cannot 1 (candidate)        0.17 /  5.0  0.29 /  5.0  0.54 /  5.0
+  M1-M6, said_cannot 0                    0.16 /  5.0  0.29 /  5.0  0.53 /  5.0
+  M1-M6, said_cannot 1, no tool prior     0.17 /  4.3  0.29 /  5.0  0.54 /  5.0
+
+gemma-4-31B-it: 182 events, 13 errors   (verification rate / errors caught at 10%, 25%, 50%)
+  b-v1 features and weights               0.07 /  2.0  0.19 /  6.3  0.44 /  8.6
+  b-v1 without tool prior                 0.08 /  2.0  0.19 /  6.9  0.44 /  8.7
+  M1-M5                                   0.07 /  3.0  0.21 /  9.7  0.45 / 10.8
+  M1-M6, said_cannot 1 (candidate)        0.05 /  4.6  0.20 / 10.0  0.45 / 10.8
+  M1-M6, said_cannot 0                    0.05 /  5.4  0.20 / 10.0  0.45 / 10.8
+  M1-M6, said_cannot 1, no tool prior     0.05 /  4.0  0.20 / 10.0  0.44 / 10.9
+
+Feature change (pooled): fired / errors
+  pre_call     time_gap     b-v1  57/ 9   edited  59/11
+  pre_response time_gap     b-v1  12/ 4   edited  14/ 5
+  pre_response after_risky  b-v1   0/ 0   edited  17/ 7
+
+Errors with zero score under the b-v2 candidate (M1-M6, said_cannot 1):
+   gemma-4-31B-it modify_contact_with_message_recency_multiple_user_turn_alt#3
+   gemma-4-31B-it modify_contact_with_message_recency_multiple_user_turn_alt#4
+   gemma-4-31B-it send_message_with_contact_content_cellular_off_insufficient_information#3

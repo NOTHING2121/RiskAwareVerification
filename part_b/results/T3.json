@@ -1,0 +1,24 @@
+{
+  "provenance": {
+    "base_commit": "c203fc0c76f9895d293ba8c4121586babed74581",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "5428abe121d87c82d30cbff499390d4335ced4e6d8a03e43d2443e1d4f38ac47",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "trajectories": 72,
+  "events": 461,
+  "review_candidates": 38,
+  "clock_tool": "get_current_timestamp",
+  "unit": "all recorded actions, including direct replies; counts measure rule firings, not adjudicated errors",
+  "context": "trace order; call IDs reconstructed. The recorder did not retain parallel-call boundaries or assistant text alongside calls.",
+  "counts": {
+    "CLOCK pre_call hit": 0,
+    "CLOCK pre_call n": 170,
+    "CLOCK pre_response hit": 1,
+    "CLOCK pre_response n": 72,
+    "NOCLOCK pre_call hit": 98,
+    "NOCLOCK pre_call n": 147,
+    "NOCLOCK pre_response hit": 32,
+    "NOCLOCK pre_response n": 72
+  }
+}

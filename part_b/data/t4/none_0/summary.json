@@ -1,0 +1,84 @@
+{
+ "policy": "none",
+ "target_rate": 0,
+ "scenarios": 2,
+ "events": 4,
+ "verified": 0,
+ "verification_rate": 0.0,
+ "flagged": 0,
+ "corrected": 0,
+ "mean_similarity": 0.9532,
+ "failed": [],
+ "runs": [
+  {
+   "events": 2,
+   "verified": 0,
+   "verification_rate": 0.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "add_contact_with_name_and_phone_number",
+   "similarity": 0.956671137514194,
+   "milestone_similarity": 0.956671137514194,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null,
+   "policy": "none",
+   "budget": 0.0,
+   "no_history": false,
+   "agent_calls": 2,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2-candidate"
+  },
+  {
+   "events": 2,
+   "verified": 0,
+   "verification_rate": 0.0,
+   "flagged": 0,
+   "corrected": 0,
+   "dropped_parallel_calls": 0,
+   "verification_cost": {
+    "diagnosis": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    },
+    "correction": {
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "latency_ms": 0,
+     "calls": 0
+    }
+   },
+   "name": "get_cellular",
+   "similarity": 0.9496443133172543,
+   "milestone_similarity": 0.9496443133172543,
+   "minefield_similarity": 0,
+   "turn_count": 3,
+   "error": null,
+   "policy": "none",
+   "budget": 0.0,
+   "no_history": false,
+   "agent_calls": 2,
+   "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "user_model": "zai-org/GLM-5.3",
+   "config_version": "b-v2-candidate"
+  }
+ ]
+}

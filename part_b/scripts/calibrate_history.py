@@ -68,8 +68,12 @@ def propagate(paths, cfg, cuts, budget):
     return distributions
 
 
-def calibrate(paths, cfg, b):
-    cuts = cfg["thresholds"][str(b)]
+def exact_cuts(paths, cfg, b):
+    from policies import calibrate as initial_cut
+
+    cuts = cfg["thresholds"].get(str(b)) or {
+        h: initial_cut(table, b) for h, table in cfg["quantiles"].items()
+    }
     for _ in range(100):
         distributions = propagate(paths, cfg, cuts, b)
         rates = {
@@ -85,6 +89,11 @@ def calibrate(paths, cfg, b):
         cuts = {h: weighted_cut(mass, b) for h, mass in distributions.items()}
     else:
         raise RuntimeError(f"Budget {b}: cutoffs did not converge")
+    return cuts, rates
+
+
+def calibrate(paths, cfg, b):
+    cuts, rates = exact_cuts(paths, cfg, b)
     checks, events = Counter(), Counter()
 
     def observe(e, score, q, k, final):
@@ -103,9 +112,20 @@ def calibrate(paths, cfg, b):
 def load_none(cfg):
     source = B / "data/t7/none_0"
     dev = manifest.select("dev", REPO / "part_a/data/scenario_manifest.json")
-    db = sqlite3.connect(f"file:{B / 'results/qwen/cache.sqlite'}?mode=ro", uri=True)
-    cached = {k: json.loads(v) for k, v in db.execute("select key,value from verdicts")}
-    db.close()
+    cached = {}
+    for filename in ("dev.jsonl", "probe.jsonl", "t8_supplement.jsonl"):
+        records = B / "results/qwen" / filename
+        if records.exists():
+            cached.update({v["prompt_hash"]: v["diagnosis"] for v in jsonl(records)})
+    cache_file = B / "results/qwen/cache.sqlite"
+    if cache_file.exists():
+        with sqlite3.connect(f"file:{cache_file}?mode=ro", uri=True) as db:
+            cached.update(
+                {
+                    k: json.loads(v)
+                    for k, v in db.execute("select key,value from verdicts")
+                }
+            )
     paths, missing = [], {}
     for name in dev:
         folder = source / name
@@ -152,15 +172,52 @@ def main():
         from concurrent.futures import ThreadPoolExecutor
 
         db = sqlite3.connect(B / "results/qwen/cache.sqlite")
+        with db:
+            db.execute(
+                "create table if not exists verdicts (key text primary key, value text not null)"
+            )
+            db.execute("create table if not exists t8_attempts (key text not null)")
+            used = db.execute("select count(*) from t8_attempts").fetchone()[0]
+            if used + len(missing) > args.approved_missing:
+                raise SystemExit(
+                    f"T8 has reserved {used} attempts; {len(missing)} more exceed the approved total"
+                )
         with ThreadPoolExecutor(8) as pool:
 
             def check(item):
                 key, (h, msgs) = item
                 return key, json.dumps(review_messages(h, msgs, QWEN))
 
-            for pair in pool.map(check, missing.items()):
-                db.execute("insert or replace into verdicts values (?,?)", pair)
-                db.commit()
+            items = list(missing.items())
+            for start in range(0, len(items), 8):
+                batch = items[start : start + 8]
+                with db:
+                    db.executemany(
+                        "insert into t8_attempts values (?)",
+                        [(key,) for key, _ in batch],
+                    )
+                futures = [pool.submit(check, item) for item in batch]
+                failures = []
+                for future in futures:
+                    try:
+                        pair = future.result()
+                    except Exception as error:
+                        failures.append(error)
+                        continue
+                    with db:
+                        db.execute("insert or replace into verdicts values (?,?)", pair)
+                if failures:
+                    raise failures[0]
+        measured = db.execute(
+            "select key,value from verdicts where key in (select key from t8_attempts) order by key"
+        )
+        extra_path = B / "results/qwen/t8_supplement.jsonl"
+        extra_path.write_text(
+            "".join(
+                json.dumps(dict(prompt_hash=k, diagnosis=json.loads(v))) + "\n"
+                for k, v in measured
+            )
+        )
         db.close()
         paths, remaining = load_none(cfg)
         if remaining:

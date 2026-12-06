@@ -1,0 +1,43 @@
+{
+  "provenance": {
+    "base_commit": "a4d05fa1cc0853fe7b896bfbace805ff2fefef95",
+    "part_b_python_sha256": "272855a93197b9d7fe6c89ec8f260c99d30ada31ab4d9720a979957f4f612c5a",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "model": "q1-lora-v1",
+  "rows": 461,
+  "unique_inputs": 376,
+  "invalid": 3,
+  "summary": {
+    "probe": {
+      "events": {
+        "n": 461,
+        "scenarios": 6
+      },
+      "flagged": {
+        "n": 58,
+        "scenarios": 5
+      },
+      "known_error": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "known_correct": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "detected": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "false_positive": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "unadjudicated": {
+        "n": 461,
+        "scenarios": 6
+      }
+    }
+  }
+}

@@ -24,6 +24,15 @@ def judged(stage):
 
 def paths(cfg):
     verdicts = judged("dev")
+    cost_file = RESULTS / "repair_costs.json"
+    repairs = (
+        {
+            (r["tag"], r["model"], r["id"]): r["cost"]
+            for r in json.loads(cost_file.read_text())["events"]
+        }
+        if cost_file.exists()
+        else {}
+    )
     held = {r["id"].split("#")[0] for r in jsonl(DATA / "heldout_natural.jsonl")}
     schemas = tool_schemas()
     natural = defaultdict(list)
@@ -38,6 +47,10 @@ def paths(cfg):
                     dict(
                         e,
                         trajectory=group,
+                        repairs={
+                            tag: repairs.get((tag, model, e["event_id"]))
+                            for tag in ("qwen", "kimi")
+                        },
                         error=e["event_id"] in errors,
                         split="III"
                         if name in held
@@ -195,40 +208,196 @@ def checks(arms):
     return out
 
 
+def cost_of(stats, gpu_unit):
+    def value(key):
+        return stats[key]["mean"]
+
+    cached = value("kimi_cached_tokens")
+    unknown = value("kimi_cache_unknown_tokens")
+    upper = (
+        (value("kimi_input_tokens") - cached) * 1.5
+        + cached * 0.2
+        + value("kimi_output_tokens") * 10
+    ) / 1e6
+    q = value("qwen_calls") * gpu_unit
+    n = value("events")
+    measured = value("unmeasured_repairs") == 0
+    return {
+        "diagnosis_lower": (q + upper - unknown * 1.3 / 1e6) / n,
+        "diagnosis_upper": (q + upper) / n,
+        "regeneration_lower": value("regeneration_lower_usd") / n if measured else None,
+        "regeneration_upper": value("regeneration_upper_usd") / n if measured else None,
+        "total_lower": (
+            q + upper - unknown * 1.3 / 1e6 + value("regeneration_lower_usd")
+        )
+        / n
+        if measured
+        else None,
+        "total_upper": (q + upper + value("regeneration_upper_usd")) / n
+        if measured
+        else None,
+    }
+
+
+def natural_cost(arm, unit):
+    slices = [
+        (cost_of(arm[s], unit), arm[s]["events"]["mean"]) for s in ("I", "II", "III")
+    ]
+    if any(cost["total_lower"] is None for cost, n in slices):
+        return None
+    return [
+        sum(cost[key] * n for cost, n in slices) / sum(n for cost, n in slices)
+        for key in ("total_lower", "total_upper")
+    ]
+
+
+def relative_cost(cost, reference):
+    if not cost or not reference or reference[0] <= 0:
+        return None
+    return [cost[0] / reference[1], cost[1] / reference[0]]
+
+
+def matched_kimi(rows, cfg, target, unit):
+    from calibrate_history import exact_cuts, load_none
+
+    baseline, missing = load_none(cfg)
+    if missing:
+        raise ValueError("Incomplete T8 calibration inputs")
+    natural = [
+        t
+        for t in rows
+        if t[0]["split"] in ("I", "II", "III")
+        and not t[0].get("prefix_only")
+        and t[-1]["split"] != "perturbed"
+    ]
+    low, high = 0.0, 1.0
+    best = None
+    for _ in range(12):
+        b = (low + high) / 2
+        cuts, _ = exact_cuts(baseline, cfg, b)
+        trial = dict(cfg, thresholds={**cfg["thresholds"], str(b): cuts})
+        observed = natural_cost(measure(natural, trial, "C", b), unit)
+        mid = sum(observed) / 2
+        err = abs(mid - target)
+        if best is None or err < best[0]:
+            best = (err, b, cuts, observed)
+        if err <= target * 0.01:
+            break
+        if mid < target:
+            low = b
+        else:
+            high = b
+    _, b, cuts, observed = best
+    trial = dict(cfg, thresholds={**cfg["thresholds"], str(b): cuts})
+    return dict(
+        budget=b,
+        cuts=cuts,
+        target_usd=target,
+        actual_usd=observed,
+        arms=measure(rows, trial, "C", b),
+    )
+
+
+def compare_costs(arms, rows, cfg, unit):
+    import operator as op
+
+    decisions = checks(arms)
+    matched = {}
+    reference = natural_cost(arms["A"], unit)
+    for name, arm, fp_factor, tp_factor in (
+        ("C2", "E", 0.5, 0.9),
+        ("C3", "F", 1.5, 1.3),
+        ("C4", "C", 0.5, 0.8),
+    ):
+        cost = natural_cost(arms[arm], unit)
+        ratio = relative_cost(cost, reference)
+        if ratio is None:
+            continue
+        lo, hi = ratio
+        verdict = "pass"
+        needs_match = (lo > 1.2 or hi < 0.8) if name == "C4" else lo > 1.2
+        if name != "C4" and lo > 1.8:
+            verdict = "fail"
+        if needs_match:
+            target = sum(reference if name == "C4" else cost) / 2
+            if target not in matched:
+                matched[target] = matched_kimi(rows, cfg, target, unit)
+            alt = matched[target]
+            alt_ratio = relative_cost(
+                alt["actual_usd"], reference if name == "C4" else cost
+            )
+            if alt_ratio[0] < 0.8 or alt_ratio[1] > 1.2:
+                verdict = "insufficient evidence"
+            left, right = (
+                (alt["arms"], arms["A"]) if name == "C4" else (arms[arm], alt["arms"])
+            )
+            for split in ("III", "probe", "perturbed"):
+                fp = split == "III"
+                metric = "false_positive" if fp else "detected"
+                decisions[name]["matched_" + split] = condition(
+                    left[split],
+                    right[split],
+                    metric,
+                    metric,
+                    op.le if fp else op.ge,
+                    fp_factor if fp else tp_factor,
+                )
+            decisions[name]["matched_budget"] = alt["budget"]
+            decisions[name]["matched_cost_ratio"] = alt_ratio
+        elif name == "C4" and (lo < 0.8 or hi > 1.2):
+            verdict = "insufficient evidence"
+        decisions[name]["cost"] = {"status": verdict, "relative_to_A": ratio}
+        conditions = [
+            v["status"]
+            for k, v in decisions[name].items()
+            if isinstance(v, dict)
+            and "status" in v
+            and not (
+                name == "C4"
+                and needs_match
+                and k in ("false_positive", "probe", "perturbed")
+            )
+        ]
+        decisions[name]["status"] = (
+            "insufficient evidence"
+            if "insufficient evidence" in conditions
+            else "fail"
+            if "fail" in conditions
+            else "pass"
+        )
+    return decisions, [dict(target=k, **v) for k, v in matched.items()]
+
+
 def main():
     cfg = json.loads((B / "config/risk_config.json").read_text())
     if cfg["version"] != "b-v2":
         raise ValueError("T9 requires the T8 freeze")
     rows = paths(cfg)
-    arms = {}
-    for arm in "ABCDEFG":
-        arms[arm] = measure(rows, cfg, arm)
-        for split, stats in arms[arm].items():
-            m = lambda key: stats[key]["mean"]
-            # Provider's published default tariff per million tokens. Unknown cached input is shown as bounds.
-            cached = m("kimi_cached_tokens")
-            unknown = m("kimi_cache_unknown_tokens")
-            upper = (
-                (m("kimi_input_tokens") - cached) * 1.5
-                + cached * 0.2
-                + m("kimi_output_tokens") * 10
-            ) / 1e6
-            q_per_call = m("qwen_calls") * 0.00098
-            stats["diagnosis_usd_per_event"] = {
-                "continuous_qwen_assumption": 0.00098,
-                "lower": (q_per_call + upper - unknown * 1.3 / 1e6) / m("events"),
-                "upper": (q_per_call + upper) / m("events"),
+    gpu = json.loads((RESULTS / "gpu_t5.json").read_text())
+    list_unit = 0.00098
+    measured_unit = gpu["per_unique_review_usd"]
+    arms = {arm: measure(rows, cfg, arm) for arm in "ABCDEFG"}
+    for arm in arms.values():
+        for stats in arm.values():
+            stats["cost_usd_per_event"] = {
+                "continuous_per_call": cost_of(stats, list_unit),
+                "t5_batch_amortized": cost_of(stats, measured_unit),
             }
+    decisions, matched = compare_costs(arms, rows, cfg, list_unit)
+    batch_decisions, batch_matched = compare_costs(arms, rows, cfg, measured_unit)
     output = dict(
         provenance=provenance(),
         seeds=[0, 199],
         arms=arms,
-        gates=checks(arms),
+        gates=decisions,
+        cost_matched=matched,
+        t5_batch_sensitivity={"gates": batch_decisions, "cost_matched": batch_matched},
         pricing="https://docs.sailresearch.com/pricing",
-        price_scope="Diagnostic only; counterfactual corrections and per-arm GPU duration are unobserved.",
+        gpu_measurement=gpu,
+        price_scope="Natural-dev counterfactual cost applies recorded tokens and observed repairs when available. T5 GPU dollars are a measured whole-batch amount. Amortization is an estimate for a different arm, not that arm's bill.",
     )
     (RESULTS / "T9.json").write_text(json.dumps(output, indent=2) + "\n")
-    print({k: r["status"] for k, r in output["gates"].items()})
+    print({k: r["status"] for k, r in decisions.items()})
 
 
 if __name__ == "__main__":

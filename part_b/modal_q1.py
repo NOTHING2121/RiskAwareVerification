@@ -10,11 +10,12 @@ import modal
 
 APP_NAME = "risk-aware-part-b-q1"
 REVISION = "4a90b53a45f29148a38940d4c865c65b1f5ba1c3"
+BASE_REVISION = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
 app = modal.App(APP_NAME)
 cache = modal.Volume.from_name("risk-aware-part-b-models", create_if_missing=True)
 image = (
     modal.Image.debian_slim(python_version="3.11")
-    .pip_install("vllm")
+    .pip_install("vllm==0.34.0")
     .env({"HF_HOME": "/vol/hf"})
 )
 
@@ -46,6 +47,8 @@ class Diagnostic:
                 "vllm",
                 "serve",
                 "Qwen/Qwen3.5-4B",
+                "--revision",
+                BASE_REVISION,
                 "--host",
                 "127.0.0.1",
                 "--port",

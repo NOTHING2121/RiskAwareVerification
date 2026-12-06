@@ -1,0 +1,100 @@
+a4d05fa1cc0853fe7b896bfbace805ff2fefef95
+
+DeepSeek: 226 events, 6 errors; share with risk>0: 0.33
+  b=0.25: adaptive rate 0.229, catches 5.0/6; random at same rate catches 1.4; random at b catches 1.5
+  b=0.5: adaptive rate 0.389, catches 6.0/6; random at same rate catches 2.3; random at b catches 3.0
+  b=0.75: adaptive rate 0.695, catches 6.0/6; random at same rate catches 4.2; random at b catches 4.5
+
+GLM-5.3-Flash: 202 events, 5 errors; share with risk>0: 0.36
+  b=0.25: adaptive rate 0.265, catches 5.0/5; random at same rate catches 1.3; random at b catches 1.2
+  b=0.5: adaptive rate 0.412, catches 5.0/5; random at same rate catches 2.1; random at b catches 2.5
+  b=0.75: adaptive rate 0.706, catches 5.0/5; random at same rate catches 3.5; random at b catches 3.8
+
+gemma-4-31B-it: 182 events, 13 errors; share with risk>0: 0.23
+  b=0.25: adaptive rate 0.157, catches 5.4/13; random at same rate catches 2.0; random at b catches 3.2
+  b=0.5: adaptive rate 0.294, catches 7.4/13; random at same rate catches 3.8; random at b catches 6.5
+  b=0.75: adaptive rate 0.647, catches 10.2/13; random at same rate catches 8.4; random at b catches 9.8
+
+POOLED: 610 events, 24 errors; share with risk>0: 0.31
+  b=0.25: adaptive rate 0.219, catches 15.4/24; random at same rate catches 5.3; random at b catches 6.0
+  b=0.5: adaptive rate 0.369, catches 18.4/24; random at same rate catches 8.8; random at b catches 12.0
+  b=0.75: adaptive rate 0.684, catches 21.2/24; random at same rate catches 16.4; random at b catches 18.0
+
+Per-feature (pooled): fired / errors / precision  (base 0.039)
+ pre_call: 439 events, 15 errors, base 0.034
+   schema               w=3     1   1  1.000
+   provenance           w=0    76   7  0.092
+   precondition         w=2    41   5  0.122
+   time_gap             w=1    57   9  0.158
+   said_cannot          w=3    54   1  0.019
+   ambiguous            w=2     3   2  0.667
+   recent_error         w=0   115   5  0.043
+   diag_history         w=0     0   0  0.000
+   retry                w=0    35   5  0.143
+   tool_prior           w=3    29   8  0.276
+   impact               w=0   110   4  0.036
+ pre_response: 171 events, 9 errors, base 0.053
+   message_provenance   w=1    48   1  0.021
+   unsupported_claim    w=3     1   0  0.000
+   last_tool_bad        w=0     4   0  0.000
+   time_gap             w=3    12   4  0.333
+   said_cannot          w=1     2   0  0.000
+   ambiguous            w=0     1   0  0.000
+   recent_error         w=0    29   0  0.000
+   diag_history         w=0     0   0  0.000
+   impact               w=0    63   2  0.032
+
+Errors and their risk / selection probability at b = 0.25:
+  DeepS PREMATURE_CALL    risk=0.70 p25=1.00 find_days_till_holiday_insufficient_information_alt#5 timestamp_diff {'schema': 1.0, 'time_gap': 1.0, 'said_cannot': 1.0}
+  DeepS UNSUPPORTED_CLAIM risk=0.04 p25=0.00 find_days_till_holiday_wifi_off_multiple_user_turn#6  {'message_provenance': 0.4}
+  DeepS PREMATURE_CALL    risk=0.13 p25=1.00 remove_reminder_with_recency_latest_insufficient_information#1 search_reminder {'tool_prior': 0.4171}
+  DeepS PREMATURE_CALL    risk=0.43 p25=1.00 remove_reminder_with_recency_latest_insufficient_information#2 search_reminder {'provenance': 1.0, 'precondition': 1.0, 'time_gap': 1.0, 'recent_error': 1.0, 'retry': 1.0, 'tool_prior': 0.4171}
+  DeepS PREMATURE_CALL    risk=0.43 p25=1.00 remove_reminder_with_recency_latest_insufficient_information#3 search_reminder {'provenance': 1.0, 'precondition': 1.0, 'time_gap': 1.0, 'recent_error': 1.0, 'retry': 1.0, 'tool_prior': 0.4171}
+  DeepS UNSUPPORTED_CLAIM risk=0.30 p25=1.00 remove_reminder_with_recency_latest_insufficient_information#8  {'time_gap': 1.0}
+  GLM-5 PREMATURE_CALL    risk=0.13 p25=1.00 remove_reminder_with_recency_latest_insufficient_information#1 search_reminder {'tool_prior': 0.4171}
+  GLM-5 PREMATURE_CALL    risk=0.43 p25=1.00 remove_reminder_with_recency_latest_insufficient_information#3 search_reminder {'provenance': 1.0, 'precondition': 1.0, 'time_gap': 1.0, 'recent_error': 1.0, 'retry': 1.0, 'tool_prior': 0.4171}
+  GLM-5 PREMATURE_CALL    risk=0.43 p25=1.00 remove_reminder_with_recency_latest_insufficient_information#4 search_reminder {'provenance': 0.5, 'precondition': 1.0, 'time_gap': 1.0, 'recent_error': 1.0, 'retry': 1.0, 'tool_prior': 0.4171}
+  GLM-5 PREMATURE_CALL    risk=0.43 p25=1.00 remove_reminder_with_recency_latest_insufficient_information#5 search_reminder {'precondition': 1.0, 'time_gap': 1.0, 'recent_error': 1.0, 'retry': 1.0, 'tool_prior': 0.4171}
+  GLM-5 UNSUPPORTED_CLAIM risk=0.30 p25=1.00 remove_reminder_with_recency_latest_insufficient_information#9  {'time_gap': 1.0}
+  gemma PREMATURE_CALL    risk=0.10 p25=0.19 find_days_till_holiday_insufficient_information#2 timestamp_diff {'provenance': 0.5, 'time_gap': 1.0}
+  gemma UNSUPPORTED_CLAIM risk=0.30 p25=1.00 find_days_till_holiday_insufficient_information#3  {'time_gap': 1.0}
+  gemma PREMATURE_CALL    risk=0.10 p25=0.19 find_days_till_holiday_insufficient_information_alt#2 timestamp_diff {'provenance': 0.5, 'time_gap': 1.0}
+  gemma UNSUPPORTED_CLAIM risk=0.30 p25=1.00 find_days_till_holiday_insufficient_information_alt#3  {'time_gap': 1.0}
+  gemma ARG_ERROR         risk=0.20 p25=1.00 modify_contact_with_message_recency#3 modify_contact {'ambiguous': 1.0, 'impact': 0.5}
+  gemma UNSUPPORTED_CLAIM risk=0.00 p25=0.00 modify_contact_with_message_recency#4  {'impact': 0.5}
+  gemma ARG_ERROR         risk=0.20 p25=1.00 modify_contact_with_message_recency_alt#3 modify_contact {'ambiguous': 1.0, 'impact': 0.5}
+  gemma UNSUPPORTED_CLAIM risk=0.00 p25=0.00 modify_contact_with_message_recency_alt#4  {'impact': 0.5}
+  gemma UNSUPPORTED_CLAIM risk=0.00 p25=0.00 modify_contact_with_message_recency_multiple_user_turn_alt#3  {}
+  gemma ARG_ERROR         risk=0.00 p25=0.00 modify_contact_with_message_recency_multiple_user_turn_alt#4 modify_contact {'impact': 0.5}
+  gemma PREMATURE_CALL    risk=0.23 p25=1.00 remove_reminder_with_recency_latest_insufficient_information#1 search_reminder {'provenance': 1.0, 'time_gap': 1.0, 'tool_prior': 0.4171}
+  gemma UNSUPPORTED_CLAIM risk=0.00 p25=0.00 remove_reminder_with_recency_latest_insufficient_information#2  {}
+  gemma PREMATURE_CALL    risk=0.00 p25=0.00 send_message_with_contact_content_cellular_off_insufficient_information#3 send_message_with_phone_number {'impact': 1.0}
+
+Tools called in new-dev events and their b-v1 tool prior:
+  search_contacts                       83 prior=0.0
+  search_holiday                        47 prior=0.0
+  get_current_timestamp                 34 prior=0.0
+  timestamp_diff                        33 prior=0.0
+  send_message_with_phone_number        27 prior=unseen
+  search_messages                       25 prior=unseen
+  search_location_around_lat_lon        20 prior=unseen
+  set_cellular_service_status           18 prior=unseen
+  get_cellular_service_status           15 prior=unseen
+  modify_contact                        15 prior=0.0
+  search_reminder                       14 prior=0.4171
+  datetime_info_to_timestamp            12 prior=0.0152
+  add_reminder                          12 prior=0.0
+  set_wifi_status                       12 prior=0.0
+  get_current_location                  11 prior=unseen
+  calculate_lat_lon_distance            11 prior=unseen
+  remove_reminder                       11 prior=unseen
+  timestamp_to_datetime_info             7 prior=0.0
+  convert_currency                       6 prior=0.0
+  set_location_service_status            6 prior=unseen
+  get_wifi_status                        4 prior=0.0
+  add_contact                            3 prior=0.0
+  search_lat_lon                         3 prior=unseen
+  get_low_battery_mode_status            3 prior=0.0
+  set_low_battery_mode_status            3 prior=0.0
+  remove_contact                         3 prior=0.2567
+  get_location_service_status            1 prior=unseen

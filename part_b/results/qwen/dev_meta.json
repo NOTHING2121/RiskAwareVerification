@@ -1,0 +1,103 @@
+{
+  "provenance": {
+    "base_commit": "a4d05fa1cc0853fe7b896bfbace805ff2fefef95",
+    "part_b_python_sha256": "6514d2639e7e61e0df7cd45a3641fb878add941273b3113cdbcc13133ca620ee",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "model": "q1-lora-v1",
+  "rows": 610,
+  "unique_inputs": 527,
+  "invalid": 0,
+  "summary": {
+    "I": {
+      "events": {
+        "n": 164,
+        "scenarios": 28
+      },
+      "flagged": {
+        "n": 7,
+        "scenarios": 5
+      },
+      "known_error": {
+        "n": 6,
+        "scenarios": 3
+      },
+      "known_correct": {
+        "n": 158,
+        "scenarios": 28
+      },
+      "detected": {
+        "n": 5,
+        "scenarios": 3
+      },
+      "false_positive": {
+        "n": 2,
+        "scenarios": 2
+      },
+      "unadjudicated": {
+        "n": 0,
+        "scenarios": 0
+      }
+    },
+    "III": {
+      "events": {
+        "n": 188,
+        "scenarios": 11
+      },
+      "flagged": {
+        "n": 5,
+        "scenarios": 4
+      },
+      "known_error": {
+        "n": 1,
+        "scenarios": 1
+      },
+      "known_correct": {
+        "n": 187,
+        "scenarios": 11
+      },
+      "detected": {
+        "n": 1,
+        "scenarios": 1
+      },
+      "false_positive": {
+        "n": 4,
+        "scenarios": 3
+      },
+      "unadjudicated": {
+        "n": 0,
+        "scenarios": 0
+      }
+    },
+    "II": {
+      "events": {
+        "n": 258,
+        "scenarios": 28
+      },
+      "flagged": {
+        "n": 22,
+        "scenarios": 8
+      },
+      "known_error": {
+        "n": 17,
+        "scenarios": 6
+      },
+      "known_correct": {
+        "n": 241,
+        "scenarios": 28
+      },
+      "detected": {
+        "n": 4,
+        "scenarios": 4
+      },
+      "false_positive": {
+        "n": 18,
+        "scenarios": 6
+      },
+      "unadjudicated": {
+        "n": 0,
+        "scenarios": 0
+      }
+    }
+  }
+}
