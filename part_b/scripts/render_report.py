@@ -109,6 +109,8 @@ def main():
             "",
             "片 III 的 187 个正确事件用于误报判断，探针和扰动的检出条件分别计算。按固定轨迹回放，随机决策使用种子 0 至 199。",
             "",
+            "A 为 Qwen 全量，B 为 Qwen 零分把关。C、D 分别为 Kimi 在 10% 名义预算下按风险和随机送检。E 让 Kimi 复核 Qwen 的报错，F 让 Kimi 补查 Qwen 放行的高风险事件。G 为 15% 名义预算的 Kimi 风险送检。",
+            "",
             "|臂|片 III 平均送检|片 III 误报|片 III 检出|扰动检出 / 99|",
             "|---|---:|---:|---:|---:|",
         ]
@@ -119,7 +121,7 @@ def main():
             )
         report += [
             "",
-            ", ".join(f"{k} {v['status']}" for k, v in x["gates"].items())
+            "、".join(f"{k} " + {"insufficient evidence": "证据不足", "pass": "通过", "fail": "不通过"}[v["status"]] for k, v in x["gates"].items())
             + "。每项分子、分母、场景数、成本边界和 5%–95% 范围见 [T9.json](T9.json)。[Sail 计费](https://docs.sailresearch.com/pricing)",
         ]
         paired = x["paired_counts"]

@@ -50,6 +50,11 @@ def main():
         "diagnostic": "q1-lora-v1 / q1",
         "history_features": risk.HISTORY,
         "arm_gates": {k: v["status"] for k, v in t9["gates"].items()},
+        "eligible_comparison_arms": ["A"] + [
+            arm for gate, arms in {"C1": "B", "C2": "E", "C3": "F", "C4": "CD"}.items()
+            if t9["gates"][gate]["status"] == "pass" for arm in arms
+        ],
+        "core_online_policies": ["none", "always", "random", "adaptive"],
         "selector_gate": "pass",
         "budgets": [0.10, 0.25, 0.50],
         "cost_tolerance": 0.20,

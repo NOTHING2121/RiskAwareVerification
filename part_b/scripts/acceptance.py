@@ -4,6 +4,7 @@ import argparse
 import json
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 from fit_dev import B, BUDGETS, provenance
 from offline_verdicts import jsonl
@@ -31,13 +32,15 @@ def main():
     if cfg["version"] != "b-v2" or not (B / "results/T9.json").exists():
         raise SystemExit("T8 freeze and T9 decisions are required")
     rows = []
-    for name, b in (
+    configs = (
         [("none", 0), ("always", 1)]
         + [(p, b) for p in ("random", "adaptive") for b in BUDGETS]
         + [("gate", 0)]
-    ):
-        out = B / "data/t10"
-        if not args.check_only:
+    )
+    out = B / "data/t10"
+    if not args.check_only:
+        def run_config(pair):
+            name, b = pair
             subprocess.run(
                 [
                     sys.executable,
@@ -47,6 +50,8 @@ def main():
                     name,
                     "--budget",
                     str(b),
+                    "-j",
+                    "1",
                     "--scenarios",
                     *SCENARIOS,
                     "-o",
@@ -54,6 +59,10 @@ def main():
                 ],
                 check=True,
             )
+        # Four concurrent episodes, each writing to a different policy directory.
+        with ThreadPoolExecutor(4) as pool:
+            list(pool.map(run_config, configs))
+    for name, b in configs:
         counts = {"events": 0, "verified": 0, "flags": 0, "corrected": 0}
         usage = {k: 0 for k in COST_KEYS}
         for sc in SCENARIOS:
