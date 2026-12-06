@@ -91,6 +91,8 @@ def main():
                 f"|{name}|{x['scenarios']}|{x['events']}|{x['verified']}|{x['flagged']}|{x['corrected']}|{sum(x['repeat_flags'].values())}|{x['mean_similarity']:.4f}|"
             )
         report += ["", "两个臂的用户模拟器均为 GLM-5.3，每个场景各运行一次。"]
+        always = read("T7.json")["arms"]["always_1"]
+        report.append(f"Always 中，重复标记发生在 {len(always['repeat_scenarios'])} 个场景。M8 新增 {always['m8_events']} 个回复事件。所有策略均使用同一回复触发规则。[T7.json](T7.json)")
     if (R / "T8.json").exists():
         x = read("T8.json")
         report += [
@@ -120,6 +122,8 @@ def main():
             ", ".join(f"{k} {v['status']}" for k, v in x["gates"].items())
             + "。每项分子、分母、场景数、成本边界和 5%–95% 范围见 [T9.json](T9.json)。[Sail 计费](https://docs.sailresearch.com/pricing)",
         ]
+        paired = x["paired_counts"]
+        report += ["", f"自然 dev 修正成本共尝试 {paired['attempted']} 个不同输入，收到 {paired['measured']} 份用量。缺失用量按 T7 同一 hook 的重新生成平均 token 数及原主 Agent 单价估算。GPU 同时报告连续推理单价和 T5 批次实际秒数摊销。"]
     if (R / "T10.json").exists():
         x = read("T10.json")
         report += [
@@ -127,7 +131,13 @@ def main():
             "## T10 在线验收",
             "",
             f"{len(x['scenarios'])} 个 dev 场景、{len(x['runs'])} 个配置。所有记录的选择决策均与按原种子重建的结果一致。[T10.json](T10.json)",
+            "",
+            "|策略|预算|事件|送检|实际送检率|标记|修正|输入 tokens|输出 tokens|累计秒数|",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
+        for row in x["runs"]:
+            cost = row["verification_cost"]
+            report.append(f"|{row['policy']}|{row['budget']:.0%}|{row['events']}|{row['verified']}|{row['verification_rate']:.1%}|{row['flags']}|{row['corrected']}|{cost['input_tokens']}|{cost['output_tokens']}|{cost['latency_ms']/1000:.1f}|")
     report += [
         "",
         "## Test 交接",

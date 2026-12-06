@@ -22,17 +22,60 @@ def judged(stage):
     }
 
 
+def estimate_repairs():
+    """Transfer T7 DeepSeek regeneration token means to dev actors, exposing the assumption."""
+    from statistics import mean
+    from repair_costs import RATES, prepare_request
+
+    samples = defaultdict(list)
+    for path in (B / "data/t7/always_1").glob("*/events.jsonl"):
+        for r in jsonl(path):
+            if (r.get("correction") or {}).get("applied") == "regenerate":
+                samples[r["hook"]].append(r["cost"]["correction"])
+    pooled = [c for subset in samples.values() for c in subset]
+    if not pooled:
+        return {}
+    source = {(m, e["event_id"]): e for m in MODELS for e in load_events(m)[0]}
+    schema = tool_schemas()
+    estimates = {}
+    for tag in ("qwen", "kimi"):
+        for v in jsonl(RESULTS / tag / "dev.jsonl"):
+            if not v["diagnosis"]["error_flag"]:
+                continue
+            m, eid = v["group"], v["id"]
+            e = source[m, eid]
+            regenerate = (
+                prepare_request(
+                    e["hook"],
+                    e["context"],
+                    e["proposed"],
+                    schema[e["scenario"]],
+                    v["diagnosis"],
+                )
+                is not None
+            )
+            ref = samples[e["hook"]] or pooled
+            inp = mean(r["input_tokens"] for r in ref) if regenerate else 0.0
+            out = mean(r["output_tokens"] for r in ref) if regenerate else 0.0
+            full, cached, output = RATES[m]
+            estimates[tag, m, eid] = {
+                "estimated": regenerate,
+                "lower_usd": (cached * inp + output * out) / 1e6,
+                "upper_usd": (full * inp + output * out) / 1e6,
+                "reference_regenerations": len(ref),
+            }
+    return estimates
+
+
 def paths(cfg):
     verdicts = judged("dev")
     cost_file = RESULTS / "repair_costs.json"
-    repairs = (
-        {
+    repair_data = json.loads(cost_file.read_text()) if cost_file.exists() else {}
+    repairs = {} if repair_data.get("paired_complete") else estimate_repairs()
+    repairs.update({
             (r["tag"], r["model"], r["id"]): r["cost"]
-            for r in json.loads(cost_file.read_text())["events"]
-        }
-        if cost_file.exists()
-        else {}
-    )
+            for r in repair_data.get("events", []) if r["cost"] is not None
+        })
     held = {r["id"].split("#")[0] for r in jsonl(DATA / "heldout_natural.jsonl")}
     schemas = tool_schemas()
     natural = defaultdict(list)
@@ -225,6 +268,8 @@ def cost_of(stats, gpu_unit):
     return {
         "diagnosis_lower": (q + upper - unknown * 1.3 / 1e6) / n,
         "diagnosis_upper": (q + upper) / n,
+        "estimated_regenerations": value("estimated_repairs"),
+        "unmeasured_regenerations": value("unmeasured_repairs"),
         "regeneration_lower": value("regeneration_lower_usd") / n if measured else None,
         "regeneration_upper": value("regeneration_upper_usd") / n if measured else None,
         "total_lower": (
@@ -346,6 +391,8 @@ def compare_costs(arms, rows, cfg, unit):
             decisions[name]["matched_cost_ratio"] = alt_ratio
         elif name == "C4" and (lo < 0.8 or hi > 1.2):
             verdict = "insufficient evidence"
+        elif name != "C4" and (lo <= 1.2 < hi or lo <= 1.8 < hi):
+            verdict = "insufficient evidence"
         decisions[name]["cost"] = {"status": verdict, "relative_to_A": ratio}
         conditions = [
             v["status"]
@@ -385,12 +432,30 @@ def main():
             }
     decisions, matched = compare_costs(arms, rows, cfg, list_unit)
     batch_decisions, batch_matched = compare_costs(arms, rows, cfg, measured_unit)
+    cost_file = RESULTS / "repair_costs.json"
+    paired = json.loads(cost_file.read_text()) if cost_file.exists() else {}
+    measured_repairs = paired.get("paired_complete", False)
+    if not measured_repairs:
+        for decisions_for_price in (decisions, batch_decisions):
+            for name in ("C2", "C3", "C4"):
+                gate = decisions_for_price[name]
+                gate["cost"]["measurement"] = (
+                    "Measured paired usages where available; missing usages estimated from T7 by hook and actor tariff."
+                )
+                gate["cost"]["estimated_status"] = gate["cost"]["status"]
+                gate["cost"]["status"] = "unmeasured"
+                if gate["status"] == "pass":
+                    gate["status"] = "insufficient evidence"
     output = dict(
         provenance=provenance(),
         seeds=[0, 199],
         arms=arms,
         gates=decisions,
         cost_matched=matched,
+        regeneration_cost_source="paired executions"
+        if measured_repairs
+        else "available paired executions plus T7 estimates for missing usages",
+        paired_counts={k: paired.get(k) for k in ("distinct_requests", "attempted", "measured")},
         t5_batch_sensitivity={"gates": batch_decisions, "cost_matched": batch_matched},
         pricing="https://docs.sailresearch.com/pricing",
         gpu_measurement=gpu,

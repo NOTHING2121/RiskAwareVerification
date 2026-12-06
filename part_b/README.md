@@ -26,3 +26,12 @@ T3 的原始记录只保留了顺序动作和返回值。重建使用确定性�
 ## Part C 交接
 
 在线 runner 的默认配置路径为 `part_b/config/risk_config.json`，由 T8 生成。T2 候选在 T7 之前通过 `--config part_b/config/risk_candidate.json` 显式指定。Part C 的 test 共 87 个场景。T12 须等待冻结清单提交，以及 Part C 的独立盲标和 Part A 对错误的复核。全量标签覆盖、正确事件抽查和 87/58 双口径见实验计划 §9、§11。
+
+冻结后，Part C 可在自己持有的日志上运行下列命令。每个 `--runs` 参数是一次独立重复的 none 目录，按传入顺序编号为字符串 `1`、`2`、`3`。
+
+```bash
+python part_b/scripts/test_selection.py --runs RUN_1/none_0 RUN_2/none_0 RUN_3/none_0 \
+  --roster roster.json --labels reviewed_labels.jsonl --output h3.json
+```
+
+`roster.json` 提供 `scenarios` 和 `old_dev_overlap` 两个 ID 列表。盲标文件逐事件提供 `run`、`scenario`、`event_id`、`input_hash`、`has_error`、`borderline` 和 `reviewed`。正确标签的随机抽查使用 `random_audit` 和 `initial_has_error` 记录抽查及改标情况。Part C 在给标注人发放材料时去除风险分、Tier 0、选择结果和执行后信息。H3 在固定 none 轨迹上只评选择器，历史中的已验证次数为零。含诊断反馈的策略使用 T9 的逐臂回放。

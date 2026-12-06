@@ -86,7 +86,8 @@ def main():
     )
     db.execute("create table if not exists attempts (key text not null)")
     cached = {k: json.loads(v) for k, v in db.execute("select key,payload from costs")}
-    missing = [k for k in requests if k not in cached]
+    attempted = {k for (k,) in db.execute("select key from attempts")}
+    missing = [k for k in requests if k not in attempted and k not in cached]
     spent = db.execute("select count(*) from attempts").fetchone()[0]
     print(
         f"Corrections {len(targets)}; distinct regenerations {len(requests)}; missing {len(missing)}; attempts {spent}",
@@ -138,20 +139,19 @@ def main():
             with db:
                 db.executemany("insert into attempts values (?)", [(k,) for k in batch])
             futures = {k: pool.submit(check, k) for k in batch}
-            errors = []
             for k, f in futures.items():
                 try:
                     result = f.result()
                 except Exception as exc:
-                    errors.append(exc)
+                    print(f"Missing usage for {k[:12]}: {type(exc).__name__} "
+                          f"(HTTP {getattr(exc, 'status_code', None)})", flush=True)
                     continue
                 with db:
                     db.execute(
                         "insert into costs values (?,?)", (k, json.dumps(result))
                     )
                 cached[k] = result
-            if errors:
-                raise errors[0]
+    spent = db.execute("select count(*) from attempts").fetchone()[0]
     db.close()
     result = [
         dict(
@@ -159,7 +159,7 @@ def main():
             model=m,
             id=eid,
             repair_hash=k,
-            cost=cached[k]
+            cost=cached.get(k)
             if k
             else dict(
                 lower_usd=0,
@@ -175,6 +175,10 @@ def main():
         json.dumps(
             dict(
                 provenance=provenance(),
+                distinct_requests=len(requests),
+                attempted=spent,
+                measured=len(set(requests).intersection(cached)),
+                paired_complete=all(k in cached for k in requests),
                 events=result,
                 pricing="https://docs.sailresearch.com/pricing",
             ),

@@ -111,6 +111,7 @@ def measure(trajectories, config, arm, budget=None):
                 else None
             )
             totals[split]["unmeasured_repairs"] += int(flags and repair is None)
+            totals[split]["estimated_repairs"] += int(bool(repair and repair.get("estimated")))
             for bound in ("lower_usd", "upper_usd"):
                 amount = repair[bound] if repair else 0
                 totals[split]["regeneration_" + bound] += amount
@@ -159,6 +160,7 @@ def measure(trajectories, config, arm, budget=None):
                     "flagged",
                     "detected",
                     "false_positive",
+                    "zero_score",
                     "zero_tp",
                     "zero_fp",
                 ):

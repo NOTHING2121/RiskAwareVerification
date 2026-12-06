@@ -1,0 +1,43 @@
+{
+  "provenance": {
+    "base_commit": "10f4bae4175b1dac891775e38dd316ab3ba63c05",
+    "part_b_python_sha256": "9f8456349c69694aebc253ae398354f713b9ea680241f2c4dacd7b2a218b9ae9",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "model": "moonshotai/Kimi-K3.1-Pro",
+  "rows": 461,
+  "unique_inputs": 376,
+  "invalid": 9,
+  "summary": {
+    "probe": {
+      "events": {
+        "n": 461,
+        "scenarios": 6
+      },
+      "flagged": {
+        "n": 86,
+        "scenarios": 6
+      },
+      "known_error": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "known_correct": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "detected": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "false_positive": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "unadjudicated": {
+        "n": 461,
+        "scenarios": 6
+      }
+    }
+  }
+}

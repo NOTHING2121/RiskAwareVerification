@@ -129,14 +129,14 @@ def metrics(pairs, budget):
         "events": len(pairs),
         "errors": len(hits),
         "verified": selected,
-        "rate": selected / len(pairs),
+        "rate": selected / len(pairs) if pairs else None,
         "error_scenarios": len(by_name),
         "contributing_scenarios": sum(any(ps) for ps in by_name.values()),
         "caught": sum(p for _, p in hits),
         "time_caught": sum(p for r, p in hits if r["time_error"]),
         "scenario_caught": hit_scenarios,
-        "scenario_per_check": hit_scenarios / selected,
-        "errors_per_check": sum(p for _, p in hits) / selected,
+        "scenario_per_check": hit_scenarios / selected if selected else None,
+        "errors_per_check": sum(p for _, p in hits) / selected if selected else None,
     }
 
 
