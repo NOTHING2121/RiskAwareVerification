@@ -153,7 +153,8 @@ def main():
         ]
         for row in x["runs"]:
             cost = row["verification_cost"]
-            report.append(f"|{row['policy']}|{row['budget']:.0%}|{row['events']}|{row['verified']}|{row['verification_rate']:.1%}|{row['flags']}|{row['corrected']}|{cost['input_tokens']}|{cost['output_tokens']}|{cost['latency_ms']/1000:.1f}|")
+            budget = "风险分 > 0" if row["policy"] == "gate" else f"{row['budget']:.0%}"
+            report.append(f"|{row['policy']}|{budget}|{row['events']}|{row['verified']}|{row['verification_rate']:.1%}|{row['flags']}|{row['corrected']}|{cost['input_tokens']}|{cost['output_tokens']}|{cost['latency_ms']/1000:.1f}|")
         a25 = next(r for r in x["runs"] if r["policy"] == "adaptive" and r["budget"] == 0.25)
         report += ["", f"25% 档在五个在线验收场景实际送检 {a25['verified']}/{a25['events']}（{a25['verification_rate']:.1%}）。T8 的期望验证率来自 42 个场景的固定 none 轨迹。T10 的场景子集、对话和修正后的事件序列均会影响实际送检率。"]
     if (R / "gpu_dev.json").exists():

@@ -4,6 +4,8 @@
 
 ## 开发集实验
 
+开发集的选中数、误报、成本和在线验收结果见 [dev 实验报告](results/dev_report.md)。交给 Part C 的源码、参数、证据门槛及结果指纹见 [冻结清单](results/freeze.json)。
+
 从仓库根目录运行，使用安装了项目固定版本 ToolSandbox 的 Python 3.11。在线工具另需 OpenAI SDK、Modal 客户端以及计划指定的 Sail、RapidAPI、Modal 凭据。Qwen 默认调用私有 Modal RPC，也可以将 `QWEN_BASE_URL` 设为提供同一 adapter 的 OpenAI 兼容服务的 `/v1` 地址。
 
 | 阶段 | 入口 | 产物 |

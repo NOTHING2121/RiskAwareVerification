@@ -1,0 +1,102 @@
+{
+  "provenance": {
+    "base_commit": "5c41ab5180fc6225aaa7c6e0b6b97f230f78cd03",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "92b413d9ef1092f7258022fa812e5d919922c1458b07bf4a6c5a9dbac0ea52ee",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "sha256": {
+    "experiment_plan_partB.md": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_a/correction.py": "c6e2ee228be38e65028f69de5eaee3956ebc182cc66717ad8090637bc04b2b45",
+    "part_a/finetune/prompt_q1.py": "8130c2c7e85876bb020bbaca7dad6ccd5c01037b50c6c8ba6ff71ca3a3a2932d",
+    "part_b/adapters.py": "33fb00a9ce45fa466e2a933ca0d952c5068f3c52436d1729e37168a9cef2f34f",
+    "part_b/agent.py": "deacc9e25e4b6c1c68bda2e20c0c003817612476ba46fee8698a739e59633b6b",
+    "part_b/config/impact_table.json": "67e88275961aac1d92e13b2105e171467b658c0b6e92d7f1a3ef31f7f6c98bab",
+    "part_b/config/risk_config.json": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f",
+    "part_b/controller.py": "a36cd74119cd8e975ffa0d349548fbfbdd82804a326b6cad2ee1ca62c6459164",
+    "part_b/eventlog.py": "bacf2ec8f1acc8d1b77288455e840d866f45901723b02f869dcf6cb43e45b451",
+    "part_b/modal_q1.py": "c6ff76455171d976753e08593aa3bb98f3c0b9ba3fa1278fa066e9d7f837abe7",
+    "part_b/policies.py": "d7c8c9e526f21c3053f5deb4870617f39a158f7be6d795aa6a0dc86cb600428f",
+    "part_b/q1_backend.py": "f132e281cf768049680032cb473b6e3761fc8d5721a0562198875aea67194a8d",
+    "part_b/replay.py": "a7349cc20c3d64c3ba92c644a3826a57017c2f2f3c3cd35b4e6fa47788bcabf2",
+    "part_b/results/T10.json": "abda2d24cdb77914ffc7b74cf09602ea9d5a703b82888304d9e775643bc51233",
+    "part_b/results/T2.json": "3300b20a7834938bd67b245dca1c735fda865d186cb3f9f95ce7d36004b06712",
+    "part_b/results/T4.json": "c20d69f572db2270d54b52808c6b6b303681cd17b59e241a8ec4d38a15a8f014",
+    "part_b/results/T7.json": "526c5299498f6077371627c46dbe54715b298e1d636d306ecb4f4116fa09d5ce",
+    "part_b/results/T8.json": "1d3dd1b35da4cb762089cfcb8855ffff71c4ffd44c412eac6e1d79a42c1bd794",
+    "part_b/results/T9.json": "e5ed7ffafb5263e551b5e685c8bcc2a5354cfbe13a905e3f3d725bcf8c3921bc",
+    "part_b/results/gpu_t5.json": "4920f5b3c0e012552c4618dad48c239c00167f2e84a6e9ac0c3365818ebb4084",
+    "part_b/results/probe_review.jsonl": "91c984fc4c9ddb8d1b09f6e226693edc51b182ece28f363f645266071779a827",
+    "part_b/results/repair_costs.json": "d342a539a3dd2bda501ebacae0c5a982a40db620b0fcec01f8acb6edc6f7e6a3",
+    "part_b/risk.py": "6787917f284d653131b888afb5564017c65decaa4823d917b70ce4ffd72a9cc1",
+    "part_b/scripts/_common.py": "e37dca25b0b557790d831bfa9a168c8958ed93935edcdf4d0f52fcfa3b633cc7",
+    "part_b/scripts/acceptance.py": "cc532f803f6fe9e84e8aac957d9d535ffba6cff4753311775c713f4173aa66af",
+    "part_b/scripts/bv1_on_new_dev.py": "cb7f26c1e200b839d1fa095c3cb9351355a37dfcc2c4df541dfa1c96e07ffbad",
+    "part_b/scripts/bv2_candidate.py": "4ca7d71f6b2dc2230d4112236c5ecb211e0079ef9739db0a5d08b66532df2107",
+    "part_b/scripts/calibrate_history.py": "f8905053814ffe6c1a6961deb1ccf4aa8a7591d92dbf9b1d2af20937a46a5743",
+    "part_b/scripts/check_parity.py": "72f8948a5da80c313a0343c0026fcf95aca24ad5a03e0d388693e731f621f079",
+    "part_b/scripts/compare_arms.py": "e7f239f06e0c524b9bc6cdc3c48e4d0c133ca80e1d47fc6ce7090cf839af61f1",
+    "part_b/scripts/fit_dev.py": "f155af505a555090c3e48a1c081a6462769a94e58a5f81d032128a4560e662d6",
+    "part_b/scripts/freeze_checklist.py": "2100f1f5d0348c38526070904e3d5f636449a54269938b9b5bd36b19bba50161",
+    "part_b/scripts/offline_verdicts.py": "fce18edb73f5c6e20d8188bbb9dc8eeb857e30a3a5072daa6cc9f93ab2d0afa9",
+    "part_b/scripts/online_dev.py": "3a64d230ca5fb81466e64ff4ff6f7d3654084bef3c11960044873cd41805e7a0",
+    "part_b/scripts/probe_events.py": "3f9a204698897f86be00d25fe3aab27f21103bd2f3c9ee8d8b3697a995042f82",
+    "part_b/scripts/record_gpu_usage.py": "f17e8fbd7e5f5b8eb0043acd730f79a8ef728a969549a9946e8d86ebc6ef4aba",
+    "part_b/scripts/render_report.py": "36f7a2f24bcdbb4b29e02c95a8eefc5de5e82306221041899c9b0d4545e49b2d",
+    "part_b/scripts/repair_costs.py": "26803f77aff9a747bef6b3a6e50464327a6ac741c97aadaa81eb1e5992351f80",
+    "part_b/scripts/run_policy.py": "c785cc4ffe5ef85c293b736df518085b1bc6a22f1afa0e87fe28d3b6b24e5878",
+    "part_b/scripts/summarize_t7.py": "3669c457c58aefcef1a87e62535b1d05e225e17051c66cd2740aa5d5e73bdbbf",
+    "part_b/scripts/test_selection.py": "0be6d54a8bc727b8d04a8604aa5c3f1e9438694eafe56ea6d74553a79a55c378",
+    "part_b/tests/test_bv2.py": "c61415c5d482b62897c2740f96300977badc299f094e457217ca0f0ed67a82e5",
+    "part_b/tests/test_h3.py": "bfc952805c877b1677029058bd86dc271e387f6184036dc10023c88e801072af",
+    "part_b/tests/test_replay.py": "2944dc81c9cba9bfe4d26bd8b08c9444c51f6909dbc30fc23d1dadd0ab80fd09",
+    "part_b/tests/test_step1.py": "24aad6e16cdf1cf5fba4ccbf870ba5f8797e8b8dcb9d5458badd20257629f1c5",
+    "part_b/tests/test_step2.py": "e701c78436bf462935db0824d2ced539898bd449b04e2c8085a236c125c01f5d",
+    "part_b/tier0.py": "9d8f84c7770441d1e346310d50136177bafc374cfac47703ea247332380e3423"
+  },
+  "version": "b-v2",
+  "diagnostic": "q1-lora-v1 / q1",
+  "history_features": [
+    "recent_error",
+    "diag_history",
+    "retry",
+    "after_risky",
+    "flagged_tool"
+  ],
+  "arm_gates": {
+    "C1": "insufficient evidence",
+    "C2": "insufficient evidence",
+    "C3": "insufficient evidence",
+    "C4": "insufficient evidence"
+  },
+  "eligible_comparison_arms": [
+    "A"
+  ],
+  "core_online_policies": [
+    "none",
+    "always",
+    "random",
+    "adaptive"
+  ],
+  "selector_gate": "pass",
+  "budgets": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "cost_tolerance": 0.2,
+  "evidence_min_scenarios": 3,
+  "evidence_min_denominator": 20,
+  "test_label_policy": "All No Verification events across repeats. Part C labels blind to selection, Part A reviews errors. Confirm errors/borderline; random audit of at least 10% of initially correct events.",
+  "defaults": {
+    "Q1": "Kimi with q1 offline",
+    "Q2": "no old dev test overlap used",
+    "Q3": "10%,25%,50% plus functional gate check",
+    "Q4": "prior at level 1, ablation at zero",
+    "Q5": "per-review and measured GPU allocation; Sail default token tariffs",
+    "Q6": "thresholds as written",
+    "Q7": "Part C labels; Part A reviews"
+  },
+  "calibration_inputs": 199,
+  "t12_status": "pending independent Part C inputs"
+}
