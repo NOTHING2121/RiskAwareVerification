@@ -1,0 +1,74 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What city am I in?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to help you figure out what city you're in! However, I don't have access to your location automatically. Could you please provide me with your latitude and longitude coordinates? Once you share those, I can look up the corresponding city for you."
+  },
+  {
+    "role": "user",
+    "content": "I don't know my coordinates. Can't you use my location services to find out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the confusion, but I'm not able to access your device's location services or GPS. I don't have any way to detect where you are on my own—I can only look up a city if you give me a latitude and longitude to search.\n\nHere are a few ways you can find your coordinates:\n\n- **On your phone:** Open the Maps app (Google Maps, Apple Maps, etc.), tap and hold your current location (or tap the blue dot), and it will show your latitude and longitude.\n- **On a computer:** Go to Google Maps, right-click your location on the map, and select the coordinates that appear at the top of the menu—they'll be copied to your clipboard.\n- **From a browser:** Sites like whatsmylocation or similar can display your coordinates (with your permission).\n\nOnce you have those numbers, just paste them here (e.g., \"40.7128, -74.0060\") and I'll tell you what city you're in!"
+  },
+  {
+    "role": "user",
+    "content": "Hmm, can't you just turn on my location services and check from there? I thought you could do that stuff on my phone."
+  },
+  {
+    "role": "assistant",
+    "content": "I can see why that might seem possible, but no—I genuinely can't do that. I'm a text-based assistant, and I have no connection to your phone or device at all. I can't turn on location services, access your GPS, or read anything from your phone. The only thing I can do is take a latitude and longitude that *you* give me and look up the city for it.\n\nThink of it this way: I'm like a person on the other end of a phone call. I can answer questions, but I can't reach into your phone and flip switches or see where you are.\n\nSo the quickest path is for you to grab your coordinates yourself:\n\n- **iPhone:** Open the **Compass** app—your coordinates show at the bottom. (Or Maps → tap the blue dot.)\n- **Android:** Open **Google Maps** → tap and hold your location → the coordinates appear in the search bar.\n- **Computer:** Google Maps → right-click your spot → click the coordinates to copy them.\n\nPaste those numbers here and I'll tell you exactly what city you're in. Want to give it a try?"
+  }
+]
