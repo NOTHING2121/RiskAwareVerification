@@ -4,11 +4,11 @@ import argparse
 import hashlib
 import json
 import math
-import subprocess
 from collections import defaultdict
 from pathlib import Path
 
 from fit_dev import B, BUDGETS, metrics, provenance
+from freeze_checklist import committed_freeze
 from controller import input_hash
 from offline_verdicts import jsonl
 from policies import select_probability
@@ -166,13 +166,7 @@ def main():
     cfg = json.loads((B / "config/risk_config.json").read_text())
     if cfg["version"] != "b-v2" or not (B / "results/T10.json").exists():
         raise SystemExit("Complete the dev freeze and acceptance checklist first")
-    frozen = subprocess.check_output(
-        ["git", "show", "HEAD:part_b/results/freeze.json"], cwd=B.parent
-    )
-    freeze = json.loads(frozen)
-    for path, expected in freeze["sha256"].items():
-        if hashlib.sha256((B.parent / path).read_bytes()).hexdigest() != expected:
-            raise SystemExit(f"Frozen input changed: {path}")
+    freeze = committed_freeze()
     roster = json.loads(args.roster.read_text())
     names, old = set(roster["scenarios"]), set(roster["old_dev_overlap"])
     if len(names) != 87 or len(old) != 29 or not old.issubset(names):

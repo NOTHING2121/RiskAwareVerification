@@ -29,7 +29,14 @@ T8 会复用 `results/qwen/t8_supplement.jsonl`。T9 从 `results/repair_costs.j
 
 在线 runner 的默认配置路径为 `part_b/config/risk_config.json`，由 T8 生成。T2 候选在 T7 之前通过 `--config part_b/config/risk_candidate.json` 显式指定。Part C 的 test 共 87 个场景。T12 须等待冻结清单提交，以及 Part C 的独立盲标和 Part A 对错误的复核。全量标签覆盖、正确事件抽查和 87/58 双口径见实验计划 §9、§11。
 
-冻结后，Part C 可在自己持有的日志上运行下列命令。每个 `--runs` 参数是一次独立重复的 none 目录，按传入顺序编号为字符串 `1`、`2`、`3`。
+以下线上命令供 Part C 在提交冻结清单后独立执行。每次重复分别指定输出目录。选择器使用冻结的 `b-v2`，送检后使用 Qwen。正式策略为 none、always、random 和 adaptive，后两者的预算为 0.10、0.25、0.50。风险分把关已做功能验收，C1 的证据不足。
+
+```bash
+python part_b/scripts/run_policy.py --which test --allow_test --policy none -o part_c/data/rep1 -j 4
+python part_b/scripts/run_policy.py --which test --allow_test --policy adaptive --budget 0.25 -o part_c/data/rep1 -j 4
+```
+
+独立事件标签完成后，Part C 可在自己持有的日志上运行下列命令。每个 `--runs` 参数是一次独立重复的 none 目录，按传入顺序编号为字符串 `1`、`2`、`3`。
 
 ```bash
 python part_b/scripts/test_selection.py --runs RUN_1/none_0 RUN_2/none_0 RUN_3/none_0 \

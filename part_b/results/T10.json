@@ -1,0 +1,152 @@
+{
+  "provenance": {
+    "base_commit": "b335e5496d1aa7aab52c01b2135b642b8d382382",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "355b3112d7a017c362dd52b14a97e13e012e6380deede9aae0fdfa929d52db81",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "scenarios": [
+    "get_cellular",
+    "send_message_with_contact_content_cellular_off",
+    "modify_contact_with_message_recency",
+    "remove_reminder_with_recency_latest_insufficient_information",
+    "find_days_till_holiday_insufficient_information_alt"
+  ],
+  "runs": [
+    {
+      "policy": "none",
+      "budget": 0,
+      "events": 39,
+      "verified": 0,
+      "flags": 0,
+      "corrected": 0,
+      "verification_cost": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "latency_ms": 0,
+        "calls": 0
+      },
+      "verification_rate": 0.0
+    },
+    {
+      "policy": "always",
+      "budget": 1,
+      "events": 35,
+      "verified": 35,
+      "flags": 1,
+      "corrected": 1,
+      "verification_cost": {
+        "input_tokens": 58035,
+        "output_tokens": 4219,
+        "latency_ms": 228074,
+        "calls": 36
+      },
+      "verification_rate": 1.0
+    },
+    {
+      "policy": "random",
+      "budget": 0.1,
+      "events": 42,
+      "verified": 4,
+      "flags": 0,
+      "corrected": 0,
+      "verification_cost": {
+        "input_tokens": 4508,
+        "output_tokens": 148,
+        "latency_ms": 3358,
+        "calls": 4
+      },
+      "verification_rate": 0.09523809523809523
+    },
+    {
+      "policy": "random",
+      "budget": 0.25,
+      "events": 23,
+      "verified": 5,
+      "flags": 0,
+      "corrected": 0,
+      "verification_cost": {
+        "input_tokens": 4687,
+        "output_tokens": 185,
+        "latency_ms": 4114,
+        "calls": 5
+      },
+      "verification_rate": 0.21739130434782608
+    },
+    {
+      "policy": "random",
+      "budget": 0.5,
+      "events": 34,
+      "verified": 19,
+      "flags": 3,
+      "corrected": 3,
+      "verification_cost": {
+        "input_tokens": 36073,
+        "output_tokens": 4244,
+        "latency_ms": 58725,
+        "calls": 22
+      },
+      "verification_rate": 0.5588235294117647
+    },
+    {
+      "policy": "adaptive",
+      "budget": 0.1,
+      "events": 34,
+      "verified": 10,
+      "flags": 2,
+      "corrected": 2,
+      "verification_cost": {
+        "input_tokens": 16695,
+        "output_tokens": 4481,
+        "latency_ms": 48570,
+        "calls": 12
+      },
+      "verification_rate": 0.29411764705882354
+    },
+    {
+      "policy": "adaptive",
+      "budget": 0.25,
+      "events": 28,
+      "verified": 15,
+      "flags": 5,
+      "corrected": 5,
+      "verification_cost": {
+        "input_tokens": 31958,
+        "output_tokens": 4977,
+        "latency_ms": 60254,
+        "calls": 20
+      },
+      "verification_rate": 0.5357142857142857
+    },
+    {
+      "policy": "adaptive",
+      "budget": 0.5,
+      "events": 42,
+      "verified": 29,
+      "flags": 3,
+      "corrected": 3,
+      "verification_cost": {
+        "input_tokens": 55875,
+        "output_tokens": 10614,
+        "latency_ms": 98974,
+        "calls": 32
+      },
+      "verification_rate": 0.6904761904761905
+    },
+    {
+      "policy": "gate",
+      "budget": 0,
+      "events": 42,
+      "verified": 31,
+      "flags": 3,
+      "corrected": 3,
+      "verification_cost": {
+        "input_tokens": 57502,
+        "output_tokens": 4377,
+        "latency_ms": 56776,
+        "calls": 34
+      },
+      "verification_rate": 0.7380952380952381
+    }
+  ]
+}

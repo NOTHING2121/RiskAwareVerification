@@ -154,6 +154,11 @@ def main():
         for row in x["runs"]:
             cost = row["verification_cost"]
             report.append(f"|{row['policy']}|{row['budget']:.0%}|{row['events']}|{row['verified']}|{row['verification_rate']:.1%}|{row['flags']}|{row['corrected']}|{cost['input_tokens']}|{cost['output_tokens']}|{cost['latency_ms']/1000:.1f}|")
+        a25 = next(r for r in x["runs"] if r["policy"] == "adaptive" and r["budget"] == 0.25)
+        report += ["", f"25% 档在五个在线验收场景实际送检 {a25['verified']}/{a25['events']}（{a25['verification_rate']:.1%}）。T8 的期望验证率来自 42 个场景的固定 none 轨迹。T10 的场景子集、对话和修正后的事件序列均会影响实际送检率。"]
+    if (R / "gpu_dev.json").exists():
+        g = read("gpu_dev.json")
+        report += ["", f"专用 Qwen 服务共记录 {len(g['lifetimes'])} 段 L40S 容器运行，合计 {g['seconds']:.2f} 秒，按 GPU 公示价格折算 {g['gpu_usd']:.4f} 美元。该合计包含 T5、容器启动及空闲时间。[GPU 明细](gpu_dev.json)"]
     report += [
         "",
         "## Test 交接",

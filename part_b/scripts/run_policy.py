@@ -88,7 +88,8 @@ def main() -> None:
     p.add_argument("--no_history", action="store_true", help="C5 ablation: zero the history features")
     sys.path.insert(0, str(ROOT / "part_a/scripts"))
     import manifest
-    p.add_argument("--which", default="dev", choices=["dev", "heldout_dev", "train"])
+    p.add_argument("--which", default="dev", choices=manifest.CHOICES)
+    p.add_argument("--allow_test", action="store_true", help="Part C final runs after the committed freeze")
     p.add_argument("--scenarios", nargs="*", help="run only these (must be in the chosen split)")
     p.add_argument("--config", default=str(B / "config/risk_config.json"))
     p.add_argument("--agent_model", default=AGENT_MODEL)
@@ -97,7 +98,12 @@ def main() -> None:
     p.add_argument("-j", "--processes", type=int, default=4)
     a = p.parse_args()
 
-    names = manifest.select(a.which, ROOT / "part_a/data/scenario_manifest.json")
+    if a.which == "test" and a.allow_test:
+        from freeze_checklist import committed_freeze
+        committed_freeze()
+        if Path(a.config).resolve() != (B / "config/risk_config.json").resolve() or a.out == B / "data/runs_dev":
+            sys.exit("Part C final runs require the frozen default config and a separate output directory.")
+    names = manifest.select(a.which, ROOT / "part_a/data/scenario_manifest.json", allow_test=a.allow_test)
     if a.scenarios:
         bad = set(a.scenarios) - set(names)
         if bad:

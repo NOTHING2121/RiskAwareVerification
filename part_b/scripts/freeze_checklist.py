@@ -2,10 +2,20 @@
 
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 from fit_dev import B, REPO, provenance
 import risk
+
+
+def committed_freeze():
+    frozen = subprocess.check_output(["git", "show", "HEAD:part_b/results/freeze.json"], cwd=REPO)
+    freeze = json.loads(frozen)
+    for path, expected in freeze["sha256"].items():
+        if hashlib.sha256((REPO / path).read_bytes()).hexdigest() != expected:
+            raise SystemExit(f"Frozen input changed: {path}")
+    return freeze
 
 
 def main():
@@ -33,8 +43,13 @@ def main():
         B / "config/risk_config.json",
         B / "config/impact_table.json",
         REPO / "experiment_plan_partB.md",
+        B / "results/T2.json",
+        B / "results/probe_review.jsonl",
         B / "results/T4.json",
+        B / "results/T7.json",
         B / "results/T8.json",
+        B / "results/repair_costs.json",
+        B / "results/gpu_t5.json",
         B / "results/T9.json",
         B / "results/T10.json",
         REPO / "part_a/finetune/prompt_q1.py",
