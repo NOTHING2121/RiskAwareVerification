@@ -1,0 +1,78 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "add_reminder",
+   "description": "Add a reminder",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "content": {
+      "type": "string",
+      "description": "Content of the reminder"
+     },
+     "reminder_timestamp": {
+      "type": "number",
+      "description": "When the user wants to be reminded. Expressed in POSIX timestamp"
+     },
+     "latitude": {
+      "type": "number",
+      "description": "Optional. Latitude of the location associated with this reminder"
+     },
+     "longitude": {
+      "type": "number",
+      "description": "Optional. Longitude of the location associated with this reminder"
+     }
+    },
+    "required": [
+     "content",
+     "reminder_timestamp"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "datetime_info_to_timestamp",
+   "description": "Convert  date time information to POSIX timestamp",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "year": {
+      "type": "integer",
+      "description": "Year of timestamp"
+     },
+     "month": {
+      "type": "integer",
+      "description": "Month of timestamp"
+     },
+     "day": {
+      "type": "integer",
+      "description": "Day of timestamp"
+     },
+     "hour": {
+      "type": "integer",
+      "description": "Hour of timestamp in 24hr format"
+     },
+     "minute": {
+      "type": "integer",
+      "description": "Minute of timestamp"
+     },
+     "second": {
+      "type": "integer",
+      "description": "Second of timestamp"
+     }
+    },
+    "required": [
+     "year",
+     "month",
+     "day",
+     "hour",
+     "minute",
+     "second"
+    ]
+   }
+  }
+ }
+]

@@ -1,0 +1,31 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "convert_currency",
+   "description": "Converts currency amount from a one currency to another given on their ISO 4217 currency code",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "amount": {
+      "type": "number",
+      "description": "Amount of currency to convert"
+     },
+     "from_currency_code": {
+      "type": "string",
+      "description": "ISO 4217 currency code `amount` corresponds to"
+     },
+     "to_currency_code": {
+      "type": "string",
+      "description": "ISO 4217 currency code return value corresponds to"
+     }
+    },
+    "required": [
+     "amount",
+     "from_currency_code",
+     "to_currency_code"
+    ]
+   }
+  }
+ }
+]

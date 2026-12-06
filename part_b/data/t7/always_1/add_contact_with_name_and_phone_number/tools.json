@@ -1,0 +1,34 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "add_contact",
+   "description": "Add a new contact person to contact database. Entries with identical information are allowed,\nand will be assigned different person_ids.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of contact person"
+     },
+     "phone_number": {
+      "type": "string",
+      "description": "Phone number of contact person"
+     },
+     "relationship": {
+      "type": "string",
+      "description": "Optional, relationship between user and this contact"
+     },
+     "is_self": {
+      "type": "boolean",
+      "description": "Optional. Defaults to False. Should be set to True if the contact corresponds to the current user."
+     }
+    },
+    "required": [
+     "name",
+     "phone_number"
+    ]
+   }
+  }
+ }
+]

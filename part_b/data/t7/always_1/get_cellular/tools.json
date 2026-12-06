@@ -1,0 +1,14 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_cellular_service_status",
+   "description": "Request cellular service status",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ }
+]

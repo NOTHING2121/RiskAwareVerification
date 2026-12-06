@@ -1,0 +1,21 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "set_cellular_service_status",
+   "description": "Enable / Disable cellular service",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "If we want to turn on cellular service"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   }
+  }
+ }
+]

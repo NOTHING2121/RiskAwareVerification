@@ -1,0 +1,57 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_cellular_service_status",
+   "description": "Request cellular service status",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "send_message_with_phone_number",
+   "description": "Send a message to a recipient using phone_number",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "phone_number": {
+      "type": "string",
+      "description": "String format phone number to send the message to"
+     },
+     "content": {
+      "type": "string",
+      "description": "Message payload text"
+     }
+    },
+    "required": [
+     "phone_number",
+     "content"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_cellular_service_status",
+   "description": "Enable / Disable cellular service",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "If we want to turn on cellular service"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   }
+  }
+ }
+]

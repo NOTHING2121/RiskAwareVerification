@@ -1,0 +1,49 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "search_holiday",
+   "description": "Search for a holiday by name in the US. Canonicalize return value into corresponding POSIX timestamp.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "holiday_name": {
+      "type": "string",
+      "description": "Name of the holiday in surface form string"
+     },
+     "year": {
+      "type": "integer",
+      "description": "Optional. Year to search the holiday in. When not provided defaults to current year."
+     }
+    },
+    "required": [
+     "holiday_name"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "timestamp_diff",
+   "description": "Calculates the difference between two timestamps, timestamp_1 - timestamp_0, return the difference\nrepresented in days and seconds",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "timestamp_0": {
+      "type": "number",
+      "description": "Timestamp to subtract"
+     },
+     "timestamp_1": {
+      "type": "number",
+      "description": "Timestamp to subtract from"
+     }
+    },
+    "required": [
+     "timestamp_0",
+     "timestamp_1"
+    ]
+   }
+  }
+ }
+]
