@@ -124,6 +124,20 @@ def main():
         ]
         paired = x["paired_counts"]
         report += ["", f"自然 dev 修正成本共尝试 {paired['attempted']} 个不同输入，收到 {paired['measured']} 份用量。缺失用量按 T7 同一 hook 的重新生成平均 token 数及原主 Agent 单价估算。GPU 同时报告连续推理单价和 T5 批次实际秒数摊销。"]
+        report += ["", "下表合并 610 个自然 dev 事件。单价单位为美元/事件，区间反映未报告的缓存命中数。误报重新生成同时计入两种总成本。", "",
+                   "|臂|实际送检率|连续推理口径|按 T5 容器耗时摊销|", "|---|---:|---:|---:|"]
+        for arm, stats in x["arms"].items():
+            slices = [stats[k] for k in ("I", "II", "III")]
+            n = sum(s["events"]["mean"] for s in slices)
+            costs = []
+            for price in ("continuous_per_call", "t5_batch_amortized"):
+                interval = []
+                for bound in ("total_lower", "total_upper"):
+                    values = [s["cost_usd_per_event"][price][bound] for s in slices]
+                    if all(v is not None for v in values):
+                        interval.append(sum(v*s["events"]["mean"] for v,s in zip(values,slices)) / n)
+                costs.append("–".join(f"{v:.6f}" for v in interval) or "缺用量")
+            report.append(f"|{arm}|{sum(s['sent']['mean'] for s in slices)/n:.2%}|{costs[0]}|{costs[1]}|")
     if (R / "T10.json").exists():
         x = read("T10.json")
         report += [

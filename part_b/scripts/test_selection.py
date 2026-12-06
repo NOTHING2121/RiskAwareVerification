@@ -19,7 +19,7 @@ def identity(run, scenario, row):
     return run, scenario, row["event_id"], row["input_hash"]
 
 
-def evaluate(runs, manifest_ids, old_dev, labels, cfg):
+def evaluate(runs, manifest_ids, old_dev, labels, cfg, config_sha256=None):
     lookup = {}
     for label in labels:
         key = identity(label["run"], label["scenario"], label)
@@ -48,6 +48,7 @@ def evaluate(runs, manifest_ids, old_dev, labels, cfg):
                 summary["policy"] != "none"
                 or summary.get("error")
                 or summary["config_version"] != cfg["version"]
+                or (config_sha256 is not None and summary.get("config_sha256") != config_sha256)
             ):
                 raise ValueError(f"Unsuitable source {path}")
             tools = json.loads((path / "tools.json").read_text())
@@ -179,7 +180,8 @@ def main():
     runs = {str(i): path for i, path in enumerate(args.runs, 1)}
     if len(set(path.resolve() for path in runs.values())) != len(runs):
         raise ValueError("Repeat directories must be distinct")
-    result = evaluate(runs, names, old, jsonl(args.labels), cfg)
+    result = evaluate(runs, names, old, jsonl(args.labels), cfg,
+                      config_sha256=freeze["sha256"]["part_b/config/risk_config.json"])
     result.update(
         provenance=provenance(),
         labels_sha256=hashlib.sha256(args.labels.read_bytes()).hexdigest(),

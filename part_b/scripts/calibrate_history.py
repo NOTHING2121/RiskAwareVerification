@@ -208,24 +208,30 @@ def main():
                         db.execute("insert or replace into verdicts values (?,?)", pair)
                 if failures:
                     raise failures[0]
-        measured = db.execute(
-            "select key,value from verdicts where key in (select key from t8_attempts) order by key"
-        )
-        extra_path = B / "results/qwen/t8_supplement.jsonl"
-        extra_path.write_text(
-            "".join(
-                json.dumps(dict(prompt_hash=k, diagnosis=json.loads(v))) + "\n"
-                for k, v in measured
-            )
-        )
         db.close()
         paths, remaining = load_none(cfg)
         if remaining:
             raise RuntimeError("Missing T8 verdicts after supplemental run")
+    extra_path = B / "results/qwen/t8_supplement.jsonl"
+    extra = {r["prompt_hash"]: r["diagnosis"] for r in jsonl(extra_path)} if extra_path.exists() else {}
+    cache_file = B / "results/qwen/cache.sqlite"
+    attempts = None
+    if cache_file.exists():
+        with sqlite3.connect(f"file:{cache_file}?mode=ro", uri=True) as db:
+            if db.execute("select 1 from sqlite_master where name='t8_attempts'").fetchone():
+                attempts = db.execute("select count(*) from t8_attempts").fetchone()[0]
+                extra.update({k: json.loads(v) for k, v in db.execute(
+                    "select key,value from verdicts where key in (select key from t8_attempts)"
+                )})
+    if extra:
+        tmp = extra_path.with_suffix(".tmp")
+        tmp.write_text("".join(json.dumps(dict(prompt_hash=k, diagnosis=extra[k])) + "\n" for k in sorted(extra)))
+        tmp.replace(extra_path)
     report = {
         "provenance": provenance(),
         "events": count,
-        "extra_input_count": len(missing),
+        "extra_input_count": len(extra),
+        "supplement_attempts": attempts,
         "budgets": {},
     }
     for b in BUDGETS:

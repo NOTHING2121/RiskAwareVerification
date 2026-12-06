@@ -1,0 +1,1713 @@
+{
+  "provenance": {
+    "base_commit": "b69064e411cedd0902d35480217466135f3c1d28",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "distinct_requests": 132,
+  "attempted": 132,
+  "measured": 129,
+  "paired_complete": false,
+  "events": [
+    {
+      "tag": "qwen",
+      "model": "DeepSeek",
+      "id": "find_days_till_holiday_insufficient_information_alt#5",
+      "repair_hash": "6432f0395e68a4b2673e851b8e4575f606386fbc2aba5491c55194b2fb8a86f5",
+      "cost": {
+        "input_tokens": 1139,
+        "cached_input_tokens": 0,
+        "output_tokens": 286,
+        "upper_usd": 0.00018831,
+        "lower_usd": 0.00018831
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "DeepSeek",
+      "id": "find_days_till_holiday_wifi_off_multiple_user_turn#6",
+      "repair_hash": "4299c39b9699ca812b5fe702571dea423b3460a9a094514d3b1b862fbdae25b7",
+      "cost": {
+        "input_tokens": 1069,
+        "cached_input_tokens": 0,
+        "output_tokens": 1493,
+        "upper_usd": 0.00054411,
+        "lower_usd": 0.00054411
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "DeepSeek",
+      "id": "find_distance_with_location_name_low_battery_mode_multiple_user_turn#12",
+      "repair_hash": "e9ad6ab74a9c77bee7a814875bb569b628ff4f80935c9156600bcd5cee998feb",
+      "cost": {
+        "input_tokens": 2045,
+        "cached_input_tokens": 0,
+        "output_tokens": 139,
+        "upper_usd": 0.00022574999999999998,
+        "lower_usd": 0.00022574999999999998
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "DeepSeek",
+      "id": "find_distance_with_location_name_multiple_user_turn#5",
+      "repair_hash": "eabf384ea36f084c66d02d6992d7e78c19a947b7fbc40c989db9fd6a3b88c873",
+      "cost": {
+        "input_tokens": 2375,
+        "cached_input_tokens": 0,
+        "output_tokens": 150,
+        "upper_usd": 0.00025875,
+        "lower_usd": 0.00025875
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency#5",
+      "repair_hash": "86f9a4b8b1a8702ecfdb55b6cacf41c23fe663fb6e8473d22bb2997f7cecb153",
+      "cost": {
+        "input_tokens": 1889,
+        "cached_input_tokens": 0,
+        "output_tokens": 280,
+        "upper_usd": 0.00025401,
+        "lower_usd": 0.00025401
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_alt#15",
+      "repair_hash": "9a04f7980d3bf97ac917257cdc7093949d0a637a16cb550e73d81d453720ae9d",
+      "cost": {
+        "input_tokens": 2664,
+        "cached_input_tokens": 0,
+        "output_tokens": 467,
+        "upper_usd": 0.00037986000000000004,
+        "lower_usd": 0.00037986000000000004
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "DeepSeek",
+      "id": "remove_reminder_with_recency_latest_insufficient_information#1",
+      "repair_hash": "c49037e226fea950169f9c5f5cfa8bc417653d8c12d78ef8c0a0e5a24efde393",
+      "cost": {
+        "input_tokens": 1044,
+        "cached_input_tokens": 0,
+        "output_tokens": 1531,
+        "upper_usd": 0.00055326,
+        "lower_usd": 0.00055326
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "DeepSeek",
+      "id": "remove_reminder_with_recency_latest_insufficient_information#2",
+      "repair_hash": "cdbe604af0c27ad5f8a5374afa2d938063482b28bb6ab91042f01d64c664eef5",
+      "cost": {
+        "input_tokens": 1142,
+        "cached_input_tokens": 0,
+        "output_tokens": 1461,
+        "upper_usd": 0.00054108,
+        "lower_usd": 0.00054108
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "DeepSeek",
+      "id": "remove_reminder_with_recency_latest_insufficient_information#3",
+      "repair_hash": "9d7f1d3ea1d4fa8dcb3eee1daf54c9bde3798afea33f1b3a0e13fa41bfa91b74",
+      "cost": {
+        "input_tokens": 1237,
+        "cached_input_tokens": 0,
+        "output_tokens": 182,
+        "upper_usd": 0.00016593,
+        "lower_usd": 0.00016593
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#13",
+      "repair_hash": "7328cbe9b322806f4cc3a092768d0fcb9515b9fa7663061c54d3f2f4289a27e7",
+      "cost": null
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#14",
+      "repair_hash": "cb1cd2ddb2a17bc8b051de00f8035b333679a99ed116eca2c5ea6050be12311a",
+      "cost": null
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#15",
+      "repair_hash": "e9b3937fe805d908728206c269c1eedc3b846bc9bfae7ab0eddf13c39f7d429a",
+      "cost": null
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#16",
+      "repair_hash": "0691e24bbefc5587bfc6a2dfa1cca3d5ca0ecaa6c5f1bbc473fe90a393b06c13",
+      "cost": {
+        "input_tokens": 1608,
+        "cached_input_tokens": 1280,
+        "output_tokens": 584,
+        "upper_usd": 0.00035368,
+        "lower_usd": 0.00035368
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#17",
+      "repair_hash": "96a0b24c7d5c78710dfaa0ba18efafe07d2a00a6dc2a47e7078d7e7b9f5ab266",
+      "cost": {
+        "input_tokens": 1611,
+        "cached_input_tokens": 1280,
+        "output_tokens": 809,
+        "upper_usd": 0.00046651000000000006,
+        "lower_usd": 0.00046651000000000006
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#18",
+      "repair_hash": "d9b4718a82e3704767b0994d0f1ae743d7e6a6764504a34de5bb4f3a153da669",
+      "cost": {
+        "input_tokens": 1607,
+        "cached_input_tokens": 1280,
+        "output_tokens": 1226,
+        "upper_usd": 0.00067457,
+        "lower_usd": 0.00067457
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#19",
+      "repair_hash": "cbbebc37a3c6a16ed1c96e8c45f94a5d7d3a98f232961734864833e48f9ef283",
+      "cost": {
+        "input_tokens": 1610,
+        "cached_input_tokens": 1280,
+        "output_tokens": 947,
+        "upper_usd": 0.0005354000000000001,
+        "lower_usd": 0.0005354000000000001
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#20",
+      "repair_hash": "88a892f7d50b443fb861c735c503ae1d096f00d7c1b32eb6cf8b239bfabe02e3",
+      "cost": {
+        "input_tokens": 1608,
+        "cached_input_tokens": 1280,
+        "output_tokens": 799,
+        "upper_usd": 0.00046118,
+        "lower_usd": 0.00046118
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#21",
+      "repair_hash": "0d0cffc32800117ca2ae247f47978f0f89be4aee544a06cda811b2231076c304",
+      "cost": {
+        "input_tokens": 1608,
+        "cached_input_tokens": 1280,
+        "output_tokens": 687,
+        "upper_usd": 0.00040518,
+        "lower_usd": 0.00040518
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#22",
+      "repair_hash": "5696e3e6ab726476da0c5fb52709f6f5e5c14bb2f3995034384520ebfdf5b1c2",
+      "cost": {
+        "input_tokens": 1652,
+        "cached_input_tokens": 1280,
+        "output_tokens": 3149,
+        "upper_usd": 0.00164102,
+        "lower_usd": 0.00164102
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#23",
+      "repair_hash": "9872a7306a7bb2dfd492c6b6709bab1db3b5d9740d30983a5a1b55d786a15fc3",
+      "cost": {
+        "input_tokens": 1644,
+        "cached_input_tokens": 1536,
+        "output_tokens": 707,
+        "upper_usd": 0.00039610000000000003,
+        "lower_usd": 0.00039610000000000003
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#24",
+      "repair_hash": "98cbcecfe161a6099a26182ed321300dc7b3902d886a6a2b633436ae0c6f3bb7",
+      "cost": {
+        "input_tokens": 1650,
+        "cached_input_tokens": 1280,
+        "output_tokens": 2038,
+        "upper_usd": 0.0010853,
+        "lower_usd": 0.0010853
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_multiple_user_turn#2",
+      "repair_hash": "3ec8f88171a835c175c166c78e4ca02b89abb952a7f57586e6296f6d6a0a3086",
+      "cost": {
+        "input_tokens": 539,
+        "cached_input_tokens": 0,
+        "output_tokens": 5098,
+        "upper_usd": 0.00260829,
+        "lower_usd": 0.00260829
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_distance_with_location_name_multiple_user_turn#5",
+      "repair_hash": "e2b320f4564247c6a946566f0ab4469e1eaac6a4d888b5e38021da0f95d60c00",
+      "cost": {
+        "input_tokens": 2076,
+        "cached_input_tokens": 0,
+        "output_tokens": 1313,
+        "upper_usd": 0.00088486,
+        "lower_usd": 0.00088486
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "find_thanksgiving_timestamp#2",
+      "repair_hash": "50adc3d93e74fee1359874bed7b09d66c6041422e1db18562bbe296fe14a63ed",
+      "cost": {
+        "input_tokens": 392,
+        "cached_input_tokens": 0,
+        "output_tokens": 2859,
+        "upper_usd": 0.0014726199999999998,
+        "lower_usd": 0.0014726199999999998
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "modify_contact_with_message_recency_alt#8",
+      "repair_hash": "0b9aac75a078a79e4ca922a570710290bd09ce66838ec5407f311bd1961a3b91",
+      "cost": {
+        "input_tokens": 1804,
+        "cached_input_tokens": 0,
+        "output_tokens": 9417,
+        "upper_usd": 0.004906939999999999,
+        "lower_usd": 0.004906939999999999
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "modify_contact_with_message_recency_multiple_user_turn#5",
+      "repair_hash": "86b6b4bef47a512d556357b519660f42e6ab43da421af0abde0ea52450a3d182",
+      "cost": {
+        "input_tokens": 1931,
+        "cached_input_tokens": 0,
+        "output_tokens": 1167,
+        "upper_usd": 0.0007959099999999999,
+        "lower_usd": 0.0007959099999999999
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "remove_reminder_with_recency_latest_insufficient_information#1",
+      "repair_hash": "9c0bec5e7ac34653997632687e21a416e58d36450056bc98fe1b30f86c4768ca",
+      "cost": {
+        "input_tokens": 869,
+        "cached_input_tokens": 0,
+        "output_tokens": 303,
+        "upper_usd": 0.00024709,
+        "lower_usd": 0.00024709
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "GLM-5.3-Flash",
+      "id": "send_message_with_contact_content_cellular_off_alt#5",
+      "repair_hash": "366de7f7d86fee8b54b682fbbf07d3055b79950c1099e5887602c9ec4e351d27",
+      "cost": {
+        "input_tokens": 893,
+        "cached_input_tokens": 0,
+        "output_tokens": 198,
+        "upper_usd": 0.00019723,
+        "lower_usd": 0.00019723
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "gemma-4-31B-it",
+      "id": "find_days_till_holiday_insufficient_information#2",
+      "repair_hash": "55daee09fd9325a4a4d175b7fb1a73901d503290653c18a0c231d26d2fb3f917",
+      "cost": {
+        "input_tokens": 438,
+        "cached_input_tokens": 0,
+        "output_tokens": 39,
+        "upper_usd": 0.00019860000000000003,
+        "lower_usd": 0.00019860000000000003
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "gemma-4-31B-it",
+      "id": "find_days_till_holiday_insufficient_information_alt#2",
+      "repair_hash": "1e52bfa16460dda128efd8139ef4ee5c040345c3735d863be3bbf85fc2f272d6",
+      "cost": {
+        "input_tokens": 443,
+        "cached_input_tokens": 0,
+        "output_tokens": 39,
+        "upper_usd": 0.00020060000000000002,
+        "lower_usd": 0.00020060000000000002
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_alt#4",
+      "repair_hash": "8feb237998ee390f19500ef214a487e1507a5633b40cfb7f31c9329748d90930",
+      "cost": {
+        "input_tokens": 2008,
+        "cached_input_tokens": 0,
+        "output_tokens": 30,
+        "upper_usd": 0.0008212,
+        "lower_usd": 0.0008212
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#2",
+      "repair_hash": "688bd1bb200652fb414193c7f1173d6de97b9ae05636623215cfd5b60cac1c8c",
+      "cost": {
+        "input_tokens": 610,
+        "cached_input_tokens": 0,
+        "output_tokens": 38,
+        "upper_usd": 0.00026680000000000003,
+        "lower_usd": 0.00026680000000000003
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#3",
+      "repair_hash": "c318c6330f70127571deea5a6f81e9413de3143dfe8744a2ae6731a46d61198c",
+      "cost": {
+        "input_tokens": 648,
+        "cached_input_tokens": 0,
+        "output_tokens": 46,
+        "upper_usd": 0.00028680000000000003,
+        "lower_usd": 0.00028680000000000003
+      }
+    },
+    {
+      "tag": "qwen",
+      "model": "gemma-4-31B-it",
+      "id": "send_message_with_contact_content_cellular_off_insufficient_information#3",
+      "repair_hash": "1204232af974c55768183d5ad04dc66a392fecc526c775d70275fc2906e5fed8",
+      "cost": {
+        "input_tokens": 455,
+        "cached_input_tokens": 0,
+        "output_tokens": 38,
+        "upper_usd": 0.00020480000000000002,
+        "lower_usd": 0.00020480000000000002
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "find_days_till_holiday_alt#4",
+      "repair_hash": "9b74b47f90d1ae97d8b0e4a83948e87838268663f0c66c83c44c28e02a18f06d",
+      "cost": {
+        "input_tokens": 857,
+        "cached_input_tokens": 512,
+        "output_tokens": 92,
+        "upper_usd": 6.172199999999999e-05,
+        "lower_usd": 6.172199999999999e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "find_days_till_holiday_insufficient_information#3",
+      "repair_hash": "269f09b43983380706f043a957397bc15d68d106ec6c7e70c087d78c8fc81f7b",
+      "cost": {
+        "input_tokens": 761,
+        "cached_input_tokens": 512,
+        "output_tokens": 219,
+        "upper_usd": 9.118200000000001e-05,
+        "lower_usd": 9.118200000000001e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "find_days_till_holiday_insufficient_information#4",
+      "repair_hash": "48a3e9462da240c6d66ed88c56d1276857b57a2ed94413832e52575417001baa",
+      "cost": {
+        "input_tokens": 759,
+        "cached_input_tokens": 512,
+        "output_tokens": 425,
+        "upper_usd": 0.00015280200000000003,
+        "lower_usd": 0.00015280200000000003
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "find_days_till_holiday_insufficient_information#5",
+      "repair_hash": "312f854b29dbc45985de9588d153d24ba1b5061ddcbc400be82439991870802a",
+      "cost": {
+        "input_tokens": 757,
+        "cached_input_tokens": 512,
+        "output_tokens": 197,
+        "upper_usd": 8.4222e-05,
+        "lower_usd": 8.4222e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "find_days_till_holiday_insufficient_information_alt#3",
+      "repair_hash": "fbb5eb4eac2f92940391f04e6bd61418cc801bc59b1f4aadcefa16fe30635ebf",
+      "cost": {
+        "input_tokens": 760,
+        "cached_input_tokens": 512,
+        "output_tokens": 175,
+        "upper_usd": 7.789199999999999e-05,
+        "lower_usd": 7.789199999999999e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "find_days_till_holiday_insufficient_information_alt#5",
+      "repair_hash": "aa7012577b449bd981f6b24c2b24df1866878e14df7defc7ffe86c42f49bca5e",
+      "cost": {
+        "input_tokens": 1147,
+        "cached_input_tokens": 1024,
+        "output_tokens": 397,
+        "upper_usd": 0.00013631399999999998,
+        "lower_usd": 0.00013631399999999998
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "find_distance_with_location_name#4",
+      "repair_hash": "0a695a38a78999d61596474882c5badb6ebb8a4c840992eb386dddc62eed4f80",
+      "cost": {
+        "input_tokens": 1337,
+        "cached_input_tokens": 512,
+        "output_tokens": 119,
+        "upper_usd": 0.000113022,
+        "lower_usd": 0.000113022
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "find_distance_with_location_name_alt#4",
+      "repair_hash": "786fca8768828fa299fa75c7e30451c2050cac25464fa4d3360a9353e4478872",
+      "cost": {
+        "input_tokens": 2061,
+        "cached_input_tokens": 512,
+        "output_tokens": 69,
+        "upper_usd": 0.00016318199999999997,
+        "lower_usd": 0.00016318199999999997
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "find_distance_with_location_name_low_battery_mode_multiple_user_turn#13",
+      "repair_hash": "7285f9a11fed1fb3a488626eb4624479941e81a428ccd940b24b93e1b8548653",
+      "cost": {
+        "input_tokens": 2295,
+        "cached_input_tokens": 1024,
+        "output_tokens": 148,
+        "upper_usd": 0.000164934,
+        "lower_usd": 0.000164934
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "find_distance_with_location_name_multiple_user_turn#2",
+      "repair_hash": "3212dab81b290f5636eaedab0b684d2bc2f7d2805ff10d02f9207dc5444ff45e",
+      "cost": {
+        "input_tokens": 2055,
+        "cached_input_tokens": 1536,
+        "output_tokens": 354,
+        "upper_usd": 0.00016212599999999999,
+        "lower_usd": 0.00016212599999999999
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "find_distance_with_location_name_multiple_user_turn#5",
+      "repair_hash": "ae67631426e9f853f972b14922227d9a6b299058c2f93fa7f5a1ce0b5b619e2a",
+      "cost": {
+        "input_tokens": 2394,
+        "cached_input_tokens": 2048,
+        "output_tokens": 102,
+        "upper_usd": 7.402799999999999e-05,
+        "lower_usd": 7.402799999999999e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency#11",
+      "repair_hash": "bce966eca9c8db6d956b60182758cd6e8ca469fc52829038e7e4b7405354aad6",
+      "cost": {
+        "input_tokens": 2584,
+        "cached_input_tokens": 1280,
+        "output_tokens": 342,
+        "upper_usd": 0.00022763999999999998,
+        "lower_usd": 0.00022763999999999998
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency#12",
+      "repair_hash": "88a8cfa958fd33f3ee76a3d771bcf910edddb4aac45088f1ae8b3beda2191f80",
+      "cost": {
+        "input_tokens": 2579,
+        "cached_input_tokens": 2304,
+        "output_tokens": 215,
+        "upper_usd": 0.00010307400000000004,
+        "lower_usd": 0.00010307400000000004
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_alt#5",
+      "repair_hash": "3002ec6fc7511c5325b870a43d617a35c94868b127317e2ba71ef057ff9199e6",
+      "cost": {
+        "input_tokens": 1894,
+        "cached_input_tokens": 1024,
+        "output_tokens": 195,
+        "upper_usd": 0.000142944,
+        "lower_usd": 0.000142944
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_alt#9",
+      "repair_hash": "57ddf4fdb3d26179526ad1198e58a8f24bafe66f364cdb7d30e4f0f24de06320",
+      "cost": {
+        "input_tokens": 2155,
+        "cached_input_tokens": 1536,
+        "output_tokens": 280,
+        "upper_usd": 0.000148926,
+        "lower_usd": 0.000148926
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_alt#14",
+      "repair_hash": "c6545381d3776217c21b31c2443cf6c27d86afb68cc1fa97893d7369adca4b2d",
+      "cost": {
+        "input_tokens": 2567,
+        "cached_input_tokens": 1792,
+        "output_tokens": 276,
+        "upper_usd": 0.000163302,
+        "lower_usd": 0.000163302
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_alt#15",
+      "repair_hash": "b5009d15b6457a5badf5a9b3dfd6930c47b57bbaabfef19d9af5db301b2c9353",
+      "cost": {
+        "input_tokens": 2655,
+        "cached_input_tokens": 2304,
+        "output_tokens": 257,
+        "upper_usd": 0.00012251399999999997,
+        "lower_usd": 0.00012251399999999997
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information#2",
+      "repair_hash": "a60d60253bde2b3dc7e464e682a1c045e6ef7e0d6ff7a075143d383c5cac78e5",
+      "cost": {
+        "input_tokens": 968,
+        "cached_input_tokens": 512,
+        "output_tokens": 73,
+        "upper_usd": 6.601199999999999e-05,
+        "lower_usd": 6.601199999999999e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information#3",
+      "repair_hash": "84ddfb8aafdeda9a1604aceb8e548aae786a4a1c6a6fafce061e27539ae4a12f",
+      "cost": {
+        "input_tokens": 956,
+        "cached_input_tokens": 512,
+        "output_tokens": 96,
+        "upper_usd": 7.1832e-05,
+        "lower_usd": 7.1832e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information#6",
+      "repair_hash": "5a41cb25178d76f4058d686000917d0468e6a73fda26a9f383bee56a4ba42fdf",
+      "cost": {
+        "input_tokens": 1141,
+        "cached_input_tokens": 512,
+        "output_tokens": 68,
+        "upper_usd": 8.008200000000001e-05,
+        "lower_usd": 8.008200000000001e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information#9",
+      "repair_hash": "8685f14021ce02b81bdc91e38f012467d4395ea8b1fcc1445a85c065bc4e627d",
+      "cost": {
+        "input_tokens": 1405,
+        "cached_input_tokens": 1024,
+        "output_tokens": 100,
+        "upper_usd": 7.0434e-05,
+        "lower_usd": 7.0434e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information#10",
+      "repair_hash": "dc834ca7eff247885d89916fddb2dd38c31e2a55be21f182a9d501cf40c1e2d5",
+      "cost": {
+        "input_tokens": 1407,
+        "cached_input_tokens": 1024,
+        "output_tokens": 92,
+        "upper_usd": 6.8214e-05,
+        "lower_usd": 6.8214e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information#11",
+      "repair_hash": "14ae15e0797be8b413b1779d86db33bcc4cb6f9ea37352167359903abb14db00",
+      "cost": {
+        "input_tokens": 1406,
+        "cached_input_tokens": 1024,
+        "output_tokens": 60,
+        "upper_usd": 5.8524000000000004e-05,
+        "lower_usd": 5.8524000000000004e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information#12",
+      "repair_hash": "d46ab785a3661786ce0357db8846525780218618851ac3c86c5bbcd5ea540efc",
+      "cost": {
+        "input_tokens": 1573,
+        "cached_input_tokens": 1024,
+        "output_tokens": 197,
+        "upper_usd": 0.00011465399999999999,
+        "lower_usd": 0.00011465399999999999
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information#13",
+      "repair_hash": "3a4e88cd0a65225205ad9b30f9c21f08152680ed066dcf105c8c5dd120bddb72",
+      "cost": {
+        "input_tokens": 1576,
+        "cached_input_tokens": 1024,
+        "output_tokens": 186,
+        "upper_usd": 0.000111624,
+        "lower_usd": 0.000111624
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information#14",
+      "repair_hash": "9e4681b68c69be95e7dff2e5672e8b4723f685f07bfd7b18042b3b22d99d7778",
+      "cost": {
+        "input_tokens": 1577,
+        "cached_input_tokens": 1024,
+        "output_tokens": 148,
+        "upper_usd": 0.00010031400000000002,
+        "lower_usd": 0.00010031400000000002
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information#15",
+      "repair_hash": "f29e0e6f1d5e87204fb91de0d0a2223685977b34fa702c28f7a9b8f1fa36ce4b",
+      "cost": {
+        "input_tokens": 1571,
+        "cached_input_tokens": 1280,
+        "output_tokens": 183,
+        "upper_usd": 8.877e-05,
+        "lower_usd": 8.877e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#2",
+      "repair_hash": "639e486e569d02a213525ba1127a92237e32e5d8f93d246b2f1b8017f7279296",
+      "cost": {
+        "input_tokens": 958,
+        "cached_input_tokens": 512,
+        "output_tokens": 79,
+        "upper_usd": 6.691200000000001e-05,
+        "lower_usd": 6.691200000000001e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#3",
+      "repair_hash": "c7108fb37c7cb23848c1d9b45d81981b9d4d83fd8b73e8fd5f8387cf633ee087",
+      "cost": {
+        "input_tokens": 955,
+        "cached_input_tokens": 512,
+        "output_tokens": 65,
+        "upper_usd": 6.244200000000001e-05,
+        "lower_usd": 6.244200000000001e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#5",
+      "repair_hash": "f5a66ae9f1dbcdc278158865d7dbfec5838087dda16de69e28a81dc20c739840",
+      "cost": {
+        "input_tokens": 1130,
+        "cached_input_tokens": 512,
+        "output_tokens": 149,
+        "upper_usd": 0.00010339200000000002,
+        "lower_usd": 0.00010339200000000002
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#7",
+      "repair_hash": "64da0d4a3ed169137c5afad0a5e38ec214b9621b9755b964ecbcaac2e9623d8e",
+      "cost": {
+        "input_tokens": 1219,
+        "cached_input_tokens": 512,
+        "output_tokens": 110,
+        "upper_usd": 9.970199999999999e-05,
+        "lower_usd": 9.970199999999999e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#8",
+      "repair_hash": "f4169aa85adcd893b5141d6729a91692a856f6fd648db39c4a328c314808a24c",
+      "cost": {
+        "input_tokens": 1224,
+        "cached_input_tokens": 512,
+        "output_tokens": 102,
+        "upper_usd": 9.7752e-05,
+        "lower_usd": 9.7752e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#9",
+      "repair_hash": "05172a2d04d23f9a5d3b9699012ab860a14826f6f4f15d9f8f50ceba0406ac43",
+      "cost": {
+        "input_tokens": 1229,
+        "cached_input_tokens": 1024,
+        "output_tokens": 98,
+        "upper_usd": 5.3994e-05,
+        "lower_usd": 5.3994e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#10",
+      "repair_hash": "515df51c41dc5c679f5b40156e73ed6056fd052f1f08747e2fd5b420a7186f62",
+      "cost": {
+        "input_tokens": 1218,
+        "cached_input_tokens": 1024,
+        "output_tokens": 144,
+        "upper_usd": 6.6804e-05,
+        "lower_usd": 6.6804e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#11",
+      "repair_hash": "c147ab0b2bea4bcf95eeff7afcf54001ca4fd16bad5a5a760c8e61959cab41fb",
+      "cost": {
+        "input_tokens": 1522,
+        "cached_input_tokens": 1024,
+        "output_tokens": 102,
+        "upper_usd": 8.1564e-05,
+        "lower_usd": 8.1564e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#12",
+      "repair_hash": "3e770006f7b7b913af687abd6cf46c5ad3fee23e88f5e231861a030a2bb729f2",
+      "cost": {
+        "input_tokens": 1522,
+        "cached_input_tokens": 1024,
+        "output_tokens": 121,
+        "upper_usd": 8.726399999999998e-05,
+        "lower_usd": 8.726399999999998e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#13",
+      "repair_hash": "6e79e83c515fb6548ed32fea6adec22baea7c17d7d22806a16d1e3782b985770",
+      "cost": {
+        "input_tokens": 1523,
+        "cached_input_tokens": 1024,
+        "output_tokens": 98,
+        "upper_usd": 8.045400000000001e-05,
+        "lower_usd": 8.045400000000001e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#14",
+      "repair_hash": "6f364ea29d79cc515d12601229f7a1a6dd5075ee3e002636bff990e81257b032",
+      "cost": {
+        "input_tokens": 1518,
+        "cached_input_tokens": 1024,
+        "output_tokens": 140,
+        "upper_usd": 9.260400000000001e-05,
+        "lower_usd": 9.260400000000001e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#15",
+      "repair_hash": "031d1d0282142bf1aac65b623f99b4dc7e1cabd9687a89930c9b15c0020a8bb2",
+      "cost": {
+        "input_tokens": 1513,
+        "cached_input_tokens": 1280,
+        "output_tokens": 116,
+        "upper_usd": 6.344999999999998e-05,
+        "lower_usd": 6.344999999999998e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "modify_contact_with_message_recency_multiple_user_turn#5",
+      "repair_hash": "99c264262df63c2f31ba3fdd6982ba75e8569832691267c8d0e337787af098b7",
+      "cost": {
+        "input_tokens": 2020,
+        "cached_input_tokens": 1024,
+        "output_tokens": 106,
+        "upper_usd": 0.00012758399999999998,
+        "lower_usd": 0.00012758399999999998
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "remove_reminder_with_recency_latest#4",
+      "repair_hash": "a70eced37f215e63a982c1432b4febba27eda767365f412df4efac2b46e9058d",
+      "cost": {
+        "input_tokens": 1447,
+        "cached_input_tokens": 768,
+        "output_tokens": 95,
+        "upper_usd": 9.421799999999998e-05,
+        "lower_usd": 9.421799999999998e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "remove_reminder_with_recency_latest_insufficient_information#3",
+      "repair_hash": "dfd156890ffb7ed0afe50a168fc5ea7829f710148576171c1a032f6ccb02c0cc",
+      "cost": {
+        "input_tokens": 1246,
+        "cached_input_tokens": 1024,
+        "output_tokens": 231,
+        "upper_usd": 9.542400000000001e-05,
+        "lower_usd": 9.542400000000001e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "DeepSeek",
+      "id": "remove_reminder_with_recency_latest_insufficient_information#8",
+      "repair_hash": "e1b8085c3f06d2be18a1e08e943adfef98f72d1dbe9d4568810ad7e0eb0910ba",
+      "cost": {
+        "input_tokens": 2105,
+        "cached_input_tokens": 1024,
+        "output_tokens": 173,
+        "upper_usd": 0.000155334,
+        "lower_usd": 0.000155334
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_address_with_lat_lon#2",
+      "repair_hash": "8bbd0fcfaa8e15a4baa024e94e56ff3682f7fe8be34b3baed1935bcbc7be7aa8",
+      "cost": {
+        "input_tokens": 454,
+        "cached_input_tokens": 0,
+        "output_tokens": 111,
+        "upper_usd": 0.00010544,
+        "lower_usd": 0.00010544
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#6",
+      "repair_hash": "a724a90775d84ae40a59a29f8fab414823fd96a13a94d68dea47fe835d0d7266",
+      "cost": {
+        "input_tokens": 1119,
+        "cached_input_tokens": 768,
+        "output_tokens": 547,
+        "upper_usd": 0.00032747,
+        "lower_usd": 0.00032747
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#8",
+      "repair_hash": "ec5e3d0140533b6ec8f747e702adbfb261ed80eafb6a70767995b72b90a2c29e",
+      "cost": {
+        "input_tokens": 1118,
+        "cached_input_tokens": 768,
+        "output_tokens": 619,
+        "upper_usd": 0.00036336,
+        "lower_usd": 0.00036336
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#9",
+      "repair_hash": "ee2e34721f9b5a1e25c7f123feaeed7ade09ae879e9ffba8c21857250186df3e",
+      "cost": {
+        "input_tokens": 1125,
+        "cached_input_tokens": 768,
+        "output_tokens": 727,
+        "upper_usd": 0.00041813,
+        "lower_usd": 0.00041813
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#10",
+      "repair_hash": "df8e8d4bfb9fe8490fc44190c4aab5874a9dbed4eba1c5cd8c40e27477fad4ee",
+      "cost": {
+        "input_tokens": 1111,
+        "cached_input_tokens": 768,
+        "output_tokens": 916,
+        "upper_usd": 0.0005110900000000001,
+        "lower_usd": 0.0005110900000000001
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#11",
+      "repair_hash": "1fd948e4520d86cb9f897ad30b8a4079dc566648ca61ffe6b641a1be6f7b6d53",
+      "cost": {
+        "input_tokens": 1112,
+        "cached_input_tokens": 768,
+        "output_tokens": 684,
+        "upper_usd": 0.0003952,
+        "lower_usd": 0.0003952
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#13",
+      "repair_hash": "e8c875ea98665d8b81b1d88edf7cddc7e89cd0d1ba058748cd79a2cd3458af42",
+      "cost": {
+        "input_tokens": 1676,
+        "cached_input_tokens": 1280,
+        "output_tokens": 1823,
+        "upper_usd": 0.0009806600000000002,
+        "lower_usd": 0.0009806600000000002
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#14",
+      "repair_hash": "5da29e6c8fd8dfef3cdc307c740de3473c12f4c0b58df31b084a298ad627dde1",
+      "cost": {
+        "input_tokens": 1651,
+        "cached_input_tokens": 1280,
+        "output_tokens": 1525,
+        "upper_usd": 0.0008289100000000001,
+        "lower_usd": 0.0008289100000000001
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#15",
+      "repair_hash": "db3ed2bb23fd6d59c5656e03334ceb9a567901dc94c719d60d3da6a2f9bd49a4",
+      "cost": {
+        "input_tokens": 1658,
+        "cached_input_tokens": 1536,
+        "output_tokens": 1608,
+        "upper_usd": 0.0008481399999999999,
+        "lower_usd": 0.0008481399999999999
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#16",
+      "repair_hash": "9e9b8bd7fcb9ec8d4c1282924b5d53eed93bce20872bb45d695d6458ec948614",
+      "cost": {
+        "input_tokens": 1674,
+        "cached_input_tokens": 1536,
+        "output_tokens": 1289,
+        "upper_usd": 0.0006904,
+        "lower_usd": 0.0006904
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#17",
+      "repair_hash": "7fd48810d012e0e59f3f42a76b0771d67b7eec2d2d4eeefc9c7b53e7487de98d",
+      "cost": {
+        "input_tokens": 1658,
+        "cached_input_tokens": 1536,
+        "output_tokens": 3542,
+        "upper_usd": 0.00181514,
+        "lower_usd": 0.00181514
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#18",
+      "repair_hash": "ceb52d47401bafae8f5ae27890b9ba2cdc6f6bcc4baad27209bdf3f5ebee964c",
+      "cost": {
+        "input_tokens": 1656,
+        "cached_input_tokens": 1536,
+        "output_tokens": 1765,
+        "upper_usd": 0.0009264200000000001,
+        "lower_usd": 0.0009264200000000001
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#19",
+      "repair_hash": "bb9681ca46503c0ed713a7d37d23145b55ae6086b8d455349555ada96f58397f",
+      "cost": {
+        "input_tokens": 1654,
+        "cached_input_tokens": 1536,
+        "output_tokens": 3112,
+        "upper_usd": 0.0015997000000000001,
+        "lower_usd": 0.0015997000000000001
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#20",
+      "repair_hash": "eed5fb1d97a51192865716e062794a75170f6013bb0c9f6924fe12d6bd310e87",
+      "cost": {
+        "input_tokens": 1655,
+        "cached_input_tokens": 1536,
+        "output_tokens": 1061,
+        "upper_usd": 0.00057431,
+        "lower_usd": 0.00057431
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#21",
+      "repair_hash": "c845cde455b73487d01ec86546be369333a442be319b8f3b8ba3c55dc07ffa11",
+      "cost": {
+        "input_tokens": 1652,
+        "cached_input_tokens": 1536,
+        "output_tokens": 1303,
+        "upper_usd": 0.00069498,
+        "lower_usd": 0.00069498
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#22",
+      "repair_hash": "75410ab139b47b72e1587c2b0ba9a105e1f0011f6695b6395272f12daa1bfb0d",
+      "cost": {
+        "input_tokens": 1654,
+        "cached_input_tokens": 1536,
+        "output_tokens": 992,
+        "upper_usd": 0.0005397,
+        "lower_usd": 0.0005397
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#23",
+      "repair_hash": "b5c60e7d3c3acaca1b179a2d4e7deeb178b39e6da0c28e0cb57a5988cbc5cad8",
+      "cost": {
+        "input_tokens": 1669,
+        "cached_input_tokens": 1536,
+        "output_tokens": 1745,
+        "upper_usd": 0.0009178499999999999,
+        "lower_usd": 0.0009178499999999999
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_insufficient_information#24",
+      "repair_hash": "2dd1659239f829b503258e58fdc0d57ff827f5e0ad503d25b91a74f5f297218f",
+      "cost": {
+        "input_tokens": 1652,
+        "cached_input_tokens": 1536,
+        "output_tokens": 1662,
+        "upper_usd": 0.0008744800000000001,
+        "lower_usd": 0.0008744800000000001
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_days_till_holiday_wifi_off_multiple_user_turn#4",
+      "repair_hash": "19aad777b91c5982822b9da78ad5a34f524d524966404ada6ccc72ca10ba62b4",
+      "cost": {
+        "input_tokens": 685,
+        "cached_input_tokens": 0,
+        "output_tokens": 71,
+        "upper_usd": 0.00011085,
+        "lower_usd": 0.00011085
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_distance_with_location_name#4",
+      "repair_hash": "26205e0afc28f6b38f08b5278aec69f8ce876e83a56f0a17a06a30e5c8923b74",
+      "cost": {
+        "input_tokens": 1094,
+        "cached_input_tokens": 256,
+        "output_tokens": 137,
+        "upper_usd": 0.00016580000000000002,
+        "lower_usd": 0.00016580000000000002
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_distance_with_location_name_low_battery_mode_multiple_user_turn#13",
+      "repair_hash": "200c3a0c10c667923ff7cc31449e69720e569a47e4e69bf58b895d262c1efd99",
+      "cost": {
+        "input_tokens": 2605,
+        "cached_input_tokens": 0,
+        "output_tokens": 87,
+        "upper_usd": 0.00033005,
+        "lower_usd": 0.00033005
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_distance_with_location_name_multiple_user_turn#1",
+      "repair_hash": "58074f7c2b0fa810c11a405e37cc8332c1c513c3713a17289d28fc6c6ec7bbbc",
+      "cost": {
+        "input_tokens": 619,
+        "cached_input_tokens": 256,
+        "output_tokens": 87,
+        "upper_usd": 8.855000000000001e-05,
+        "lower_usd": 8.855000000000001e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_distance_with_location_name_multiple_user_turn#3",
+      "repair_hash": "1820b5d0de83616a8c1247782ba59c4116a8759350c6cb62dc910f2df2699737",
+      "cost": {
+        "input_tokens": 1872,
+        "cached_input_tokens": 1280,
+        "output_tokens": 359,
+        "upper_usd": 0.00027021999999999994,
+        "lower_usd": 0.00027021999999999994
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "find_distance_with_location_name_multiple_user_turn#5",
+      "repair_hash": "f94df424b5d03d654d24c29eb95eca4b7e0a109d70cb58e6afed87175b77be16",
+      "cost": {
+        "input_tokens": 2094,
+        "cached_input_tokens": 1792,
+        "output_tokens": 169,
+        "upper_usd": 0.00015356000000000004,
+        "lower_usd": 0.00015356000000000004
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#3",
+      "repair_hash": "366195c85f3aff712c282c3d6e920fe782154f908902c7a1c1dc5f73fe4acc46",
+      "cost": {
+        "input_tokens": 1081,
+        "cached_input_tokens": 256,
+        "output_tokens": 281,
+        "upper_usd": 0.00023637,
+        "lower_usd": 0.00023637
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#5",
+      "repair_hash": "07ea60b020cba5d97120b666e7519cb5656f9fbf5e82ed1a37c7b836b3a6a314",
+      "cost": {
+        "input_tokens": 1114,
+        "cached_input_tokens": 768,
+        "output_tokens": 47,
+        "upper_usd": 7.692000000000002e-05,
+        "lower_usd": 7.692000000000002e-05
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#6",
+      "repair_hash": "b49286bf45549752e303342db01b803ee7d1b019b9e57209a68d05571f4fadb3",
+      "cost": {
+        "input_tokens": 1384,
+        "cached_input_tokens": 768,
+        "output_tokens": 380,
+        "upper_usd": 0.00027312,
+        "lower_usd": 0.00027312
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "modify_contact_with_message_recency_multiple_user_turn#5",
+      "repair_hash": "c4490ac950d566a6fb61a8aa84989957a238c41780d2a0f7829ff2f41b1bba95",
+      "cost": {
+        "input_tokens": 1936,
+        "cached_input_tokens": 1536,
+        "output_tokens": 775,
+        "upper_usd": 0.00046222,
+        "lower_usd": 0.00046222
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "GLM-5.3-Flash",
+      "id": "remove_reminder_with_recency_latest_insufficient_information#9",
+      "repair_hash": "fec100d44db12d2b5ab7667fcd059c04eed48809f2d9e816773d860d3c575801",
+      "cost": {
+        "input_tokens": 1884,
+        "cached_input_tokens": 768,
+        "output_tokens": 195,
+        "upper_usd": 0.00023562,
+        "lower_usd": 0.00023562
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "find_days_till_holiday_insufficient_information#2",
+      "repair_hash": "81315c4af1b0d9dbd72cdf51ab8da0fcd0ed42ddf9af71ebe8869331b10723f7",
+      "cost": {
+        "input_tokens": 467,
+        "cached_input_tokens": 256,
+        "output_tokens": 39,
+        "upper_usd": 0.000159,
+        "lower_usd": 0.000159
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "find_days_till_holiday_insufficient_information#3",
+      "repair_hash": "f3972eac7cae7138d6086dcb57c4881fa50b66037d04117c17858d23298d849f",
+      "cost": {
+        "input_tokens": 513,
+        "cached_input_tokens": 256,
+        "output_tokens": 25,
+        "upper_usd": 0.000169,
+        "lower_usd": 0.000169
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "find_days_till_holiday_insufficient_information_alt#2",
+      "repair_hash": "9be1824768c987959e48a2dea60f30f8b0146630f69bb0dd0c2fcb0be28c0915",
+      "cost": {
+        "input_tokens": 452,
+        "cached_input_tokens": 294,
+        "output_tokens": 39,
+        "upper_usd": 0.0001454,
+        "lower_usd": 0.0001454
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "find_days_till_holiday_insufficient_information_alt#3",
+      "repair_hash": "0391ccbe5de2f70e4121ce70fb138f8f9481d5fc5548df9977fba6aa31c7c579",
+      "cost": {
+        "input_tokens": 525,
+        "cached_input_tokens": 256,
+        "output_tokens": 25,
+        "upper_usd": 0.00017380000000000002,
+        "lower_usd": 0.00017380000000000002
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "find_days_till_holiday_wifi_off_alt#7",
+      "repair_hash": "00e7094296fb265113b9c194be786529279290be8bf45cd45a9ca0c58bdc6562",
+      "cost": {
+        "input_tokens": 774,
+        "cached_input_tokens": 29,
+        "output_tokens": 17,
+        "upper_usd": 0.000314,
+        "lower_usd": 0.000314
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "find_distance_with_location_name_low_battery_mode_multiple_user_turn#5",
+      "repair_hash": "15e92d2d3bce67536809c5d5ac24b37a66274fa25a2a7fb1db1cca44594c3a29",
+      "cost": {
+        "input_tokens": 970,
+        "cached_input_tokens": 0,
+        "output_tokens": 17,
+        "upper_usd": 0.0003982,
+        "lower_usd": 0.0003982
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "find_distance_with_location_name_low_battery_mode_multiple_user_turn#9",
+      "repair_hash": "fe87daa495bd6223d9874fd2bc4f57131510761d46d061f7e7711c76adc1a691",
+      "cost": {
+        "input_tokens": 1149,
+        "cached_input_tokens": 0,
+        "output_tokens": 57,
+        "upper_usd": 0.0004938,
+        "lower_usd": 0.0004938
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "find_distance_with_location_name_low_battery_mode_multiple_user_turn#10",
+      "repair_hash": "ba7d82d61fa71c9ce5054c2b64cca9b59f99e3c3bb81be998dd7dbb7745c0fdf",
+      "cost": {
+        "input_tokens": 1151,
+        "cached_input_tokens": 0,
+        "output_tokens": 19,
+        "upper_usd": 0.00047180000000000003,
+        "lower_usd": 0.00047180000000000003
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "find_distance_with_location_name_low_battery_mode_multiple_user_turn#14",
+      "repair_hash": "d6892518da41bf8d06cd635a58c6df69dd3f5488085f84a11326ecd952e2bbca",
+      "cost": {
+        "input_tokens": 1368,
+        "cached_input_tokens": 1018,
+        "output_tokens": 37,
+        "upper_usd": 0.00036580000000000006,
+        "lower_usd": 0.00036580000000000006
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency#3",
+      "repair_hash": "c3933162277906e593212c12b701a8a33ad31bf517361589816a04f07c81af99",
+      "cost": {
+        "input_tokens": 1937,
+        "cached_input_tokens": 512,
+        "output_tokens": 65,
+        "upper_usd": 0.0007114,
+        "lower_usd": 0.0007114
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency#4",
+      "repair_hash": "3bc0cbc6d95fa3811ab9bf0813eed67eafb301b86c149b1329c92879bf9066f4",
+      "cost": {
+        "input_tokens": 2066,
+        "cached_input_tokens": 512,
+        "output_tokens": 65,
+        "upper_usd": 0.0007630000000000001,
+        "lower_usd": 0.0007630000000000001
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_alt#3",
+      "repair_hash": "0fe5be19816a33c71ab0b04e7ccce6227f1b3fa641fab1045ee1b499a9754da0",
+      "cost": {
+        "input_tokens": 1927,
+        "cached_input_tokens": 1536,
+        "output_tokens": 65,
+        "upper_usd": 0.0005026000000000001,
+        "lower_usd": 0.0005026000000000001
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_alt#4",
+      "repair_hash": "aacf5bed457f873c685cba2c2f6107c0a03fdb284d469662e35851f1305aeb29",
+      "cost": {
+        "input_tokens": 2025,
+        "cached_input_tokens": 1792,
+        "output_tokens": 65,
+        "upper_usd": 0.0004906,
+        "lower_usd": 0.0004906
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#1",
+      "repair_hash": "785ed1be87bb55e4a40e5ab98ed075b71b9b67d36242c2aa28b81dbbcf387d32",
+      "cost": {
+        "input_tokens": 552,
+        "cached_input_tokens": 256,
+        "output_tokens": 36,
+        "upper_usd": 0.00019119999999999999,
+        "lower_usd": 0.00019119999999999999
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#2",
+      "repair_hash": "412db4bbf32ed39f003ce6b52abd1b4d6eb0b110e6fbe9c9e16d37f37b4ce85a",
+      "cost": {
+        "input_tokens": 617,
+        "cached_input_tokens": 512,
+        "output_tokens": 41,
+        "upper_usd": 0.00016900000000000002,
+        "lower_usd": 0.00016900000000000002
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#3",
+      "repair_hash": "c0a8df8c3cd87cae2044832d96b7c6b45ae8393c63af2b4a5c912b8260a8a7af",
+      "cost": {
+        "input_tokens": 666,
+        "cached_input_tokens": 512,
+        "output_tokens": 43,
+        "upper_usd": 0.00018980000000000003,
+        "lower_usd": 0.00018980000000000003
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#7",
+      "repair_hash": "4881e98be9159779a983a84de8e44ce4d9d87fea4cadece50ee231c0f9dde74d",
+      "cost": {
+        "input_tokens": 1107,
+        "cached_input_tokens": 512,
+        "output_tokens": 55,
+        "upper_usd": 0.00037339999999999997,
+        "lower_usd": 0.00037339999999999997
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#8",
+      "repair_hash": "afaf4b376c01c7dd49bfc8c1a453384ddff6ce77af968b751f321d2b287dfe63",
+      "cost": {
+        "input_tokens": 1129,
+        "cached_input_tokens": 512,
+        "output_tokens": 62,
+        "upper_usd": 0.00038639999999999996,
+        "lower_usd": 0.00038639999999999996
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_insufficient_information_alt#9",
+      "repair_hash": "498f5cfd5144ba68bda22e62e7b9aaa746fd2c1a5a07c0b0a303f72bcbb15547",
+      "cost": {
+        "input_tokens": 1110,
+        "cached_input_tokens": 512,
+        "output_tokens": 72,
+        "upper_usd": 0.0003848,
+        "lower_usd": 0.0003848
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "modify_contact_with_message_recency_multiple_user_turn_alt#4",
+      "repair_hash": "e2137a44630b50322156ae0d4c2f2bc27404ae1fdd50ddc4463d35c2f2013a96",
+      "cost": {
+        "input_tokens": 2059,
+        "cached_input_tokens": 512,
+        "output_tokens": 65,
+        "upper_usd": 0.0007602,
+        "lower_usd": 0.0007602
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "remove_reminder_with_recency_latest_insufficient_information#1",
+      "repair_hash": "cb6caa0c57e9b78671a92591cb4913c39fa1cb5146359b054b92cc55d4613ec8",
+      "cost": {
+        "input_tokens": 821,
+        "cached_input_tokens": 0,
+        "output_tokens": 28,
+        "upper_usd": 0.00034520000000000004,
+        "lower_usd": 0.00034520000000000004
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "remove_reminder_with_recency_latest_insufficient_information#2",
+      "repair_hash": "24cbe0c3ea803242773600da1a0e425de7577bf109946c597fc247a25f553819",
+      "cost": {
+        "input_tokens": 1265,
+        "cached_input_tokens": 0,
+        "output_tokens": 50,
+        "upper_usd": 0.000536,
+        "lower_usd": 0.000536
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "send_message_with_contact_content_cellular_off#4",
+      "repair_hash": "6cfa52149984daa0d3e7d2be44dde5efe55db49de8c2f26f5e5399bc4b05bbfa",
+      "cost": {
+        "input_tokens": 740,
+        "cached_input_tokens": 29,
+        "output_tokens": 17,
+        "upper_usd": 0.0003004,
+        "lower_usd": 0.0003004
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "send_message_with_contact_content_cellular_off_insufficient_information#3",
+      "repair_hash": "b26dae4e1c9ac069590ab6c2c917d124b61f673b8dec0dd8317fd0315add7d3e",
+      "cost": {
+        "input_tokens": 454,
+        "cached_input_tokens": 256,
+        "output_tokens": 36,
+        "upper_usd": 0.000152,
+        "lower_usd": 0.000152
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "send_message_with_contact_content_cellular_off_multiple_user_turn#6",
+      "repair_hash": "b119d04de91245d1694874822c692e6b14334cd4c84a22e20d58dba08ee6d31f",
+      "cost": {
+        "input_tokens": 884,
+        "cached_input_tokens": 31,
+        "output_tokens": 63,
+        "upper_usd": 0.00038520000000000004,
+        "lower_usd": 0.00038520000000000004
+      }
+    },
+    {
+      "tag": "kimi",
+      "model": "gemma-4-31B-it",
+      "id": "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#7",
+      "repair_hash": "77b34cc69f7111847096a429872b20ab90016eaba2cc7af981a1aab8a563ebf4",
+      "cost": {
+        "input_tokens": 880,
+        "cached_input_tokens": 29,
+        "output_tokens": 17,
+        "upper_usd": 0.0003564,
+        "lower_usd": 0.0003564
+      }
+    }
+  ],
+  "pricing": "https://docs.sailresearch.com/pricing"
+}

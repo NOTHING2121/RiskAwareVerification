@@ -23,6 +23,8 @@ T2 以手工档位为起点。在每个留出模板组之外，用训练族拟�
 
 T3 的原始记录只保留了顺序动作和返回值。重建使用确定性的调用 ID；原始并行批次边界及随调用附带的文本无法恢复。人工复核员可以从确认表的事件 ID 在同目录的 `probe_events.jsonl` 查看动作前上下文。`human_confirmed` 填 true 或 false，必要时校正类别。只有确认的错误计入检出条件。
 
+T8 会复用 `results/qwen/t8_supplement.jsonl`。T9 从 `results/repair_costs.json` 读取自然 dev 的逐输入修正用量，对缺失记录按 T7 同一 hook 的实测平均 token 数估算。复算已存结果可直接运行标定和回放脚本。需要启动在线 Qwen 时，在当前 Modal workspace 中部署 `modal deploy part_b/modal_q1.py`，完成后可用 `modal app stop risk-aware-part-b-q1` 停止该服务。
+
 ## Part C 交接
 
 在线 runner 的默认配置路径为 `part_b/config/risk_config.json`，由 T8 生成。T2 候选在 T7 之前通过 `--config part_b/config/risk_candidate.json` 显式指定。Part C 的 test 共 87 个场景。T12 须等待冻结清单提交，以及 Part C 的独立盲标和 Part A 对错误的复核。全量标签覆盖、正确事件抽查和 87/58 双口径见实验计划 §9、§11。
