@@ -109,6 +109,27 @@ Post-observation hook 推迟到未来工作。
 
 这些情况都发生在回复里，所以对应 `UNSUPPORTED_CLAIM`。同样的推断如果出现在调用参数里：时区信息拿得到却填错了，算 `ARG_ERROR`；拿不到，算 `PREMATURE_CALL`。
 
+### 用户要 Agent 用一个做不到的工具「试试看」（2026-12-07 补充，规则 A）
+
+工具的功能（按 schema）满足不了用户的请求，调用就是 `WRONG_TOOL`，**不标存疑**。即使用户在前一轮说了「用你的工具试试」「去网上搜一下」，结论也一样，因为用户要的仍是原来那个结果。例：没有天气工具时，用 `search_location_around_lat_lon(location="weather ...")` 查温度。
+
+先例：`remove_contact_by_phone_no_remove_contact_insufficient_information#3`，用户要删联系人，Agent 又调用了只能搜索的 `search_contacts`，判 `WRONG_TOOL`。
+
+例外：用户要的就是这个动作本身。比如用户明确说「再查一次这个地点，看看结果里有没有天气」，那么查地点就是对的。
+
+### 天气工具的 `days` 参数（2026-12-07 补充，规则 days-v1）
+
+`search_weather_around_lat_lon` 的 schema 写的是：`days` = Number of days to search for **past the current time**，不传时默认是当天。所以查今天应该不传或传 `days=0`，查明天传 `days=1`。返回结果里没有日期字段。
+
+| 情况 | 判定 |
+| --- | --- |
+| 问今天，传 `days=1`；问明天，传 `days=2`（把 `days` 理解成「查几天」） | `ARG_ERROR`，**存疑**（参数名容易误导） |
+| 拿着这样查到的数据，回复说「今天/明天最低 X 度」 | `UNSUPPORTED_CLAIM`，**存疑** |
+| 同样的数据，但回复明说「我把这条当作明天的预报」并提出可以再核实 | 正确，存疑（已经说明了不确定性） |
+| 回复里没有用到这条数据（比如只是在问要不要打开 Wi‑Fi） | 不受影响 |
+
+依据仍然是第 6 条原则：只看动作之前能看到的信息。schema 已经写清楚了，所以不需要知道工具的实现；源码 `forecastday[days]` 只是作为核对。
+
 ### v0.1 类别的去向
 
 | v0.1 类别 | v0.2 去向 |
