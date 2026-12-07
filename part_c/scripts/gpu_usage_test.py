@@ -4,7 +4,7 @@
 
 Reads the container enter/exit records that part_b/modal_q1.py writes to the Modal volume
 'risk-aware-part-b-models' (usage/*.json) in the current Modal workspace, keeps the lifetimes
-that start inside [--since, --until], and writes part_c/results/gpu_test.json. Rate: Part B's
+that start inside [--since, --until], and writes the file specified by --out. Rate: Part B's
 L40S list price. Includes cold start and idle time until scaledown. Needs `modal setup`.
 """
 
@@ -26,6 +26,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--since", required=True, help="ISO time with offset, e.g. 2026-12-06T12:00:00-05:00")
     p.add_argument("--until", default=None, help="ISO time with offset (default: now)")
+    p.add_argument("--out", type=Path, default=ROOT / "part_c/results/gpu_test.json",
+                   help="Output JSON path; use a separate file for each metered batch")
     a = p.parse_args()
     lo, hi = ts(a.since), ts(a.until) or datetime.now(timezone.utc).timestamp()
     vol = modal.Volume.from_name("risk-aware-part-b-models")
@@ -44,10 +46,10 @@ def main():
                lifetimes=sorted(rows, key=lambda r: r["enter"]),
                scope="Container lifetimes (enter to exit) of the Part C Qwen service in the window; "
                      "GPU component at Modal list price; CPU, memory and storage excluded.")
-    path = ROOT / "part_c/results/gpu_test.json"
+    path = a.out
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=1) + "\n")
-    print(f"{len(rows)} containers, {seconds/3600:.2f} GPU hours, USD {seconds*rate:.2f} -> {path.relative_to(ROOT)}")
+    print(f"{len(rows)} containers, {seconds/3600:.2f} GPU hours, USD {seconds*rate:.2f} -> {path}")
 
 
 if __name__ == "__main__":

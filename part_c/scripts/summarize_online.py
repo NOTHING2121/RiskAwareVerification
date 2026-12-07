@@ -80,6 +80,8 @@ def load(requested, names):
         runs[pol] = {}
         for rep in REPEATS if pol == "none_0" else reps:
             folder = C / "data" / rep / pol
+            if requested is None and rep not in REPEATS and not folder.exists():
+                continue
             summary = folder / "summary.json"
             if not summary.is_file():
                 partial = {p.parent.name for p in folder.glob("*/events.jsonl")}
