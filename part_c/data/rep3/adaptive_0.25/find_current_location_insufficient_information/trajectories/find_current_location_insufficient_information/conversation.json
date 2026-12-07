@@ -1,0 +1,90 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Where am I",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to help you figure out where you are! However, I don't have access to your location automatically. Could you please provide me with your latitude and longitude coordinates? Once you share those, I can look up the corresponding address for you."
+  },
+  {
+    "role": "user",
+    "content": "I don't know my coordinates. Can you use the location services on my phone to find out where I am?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm not able to access your phone's location services or GPS — I don't have any way to detect your device's location. The only location tool I have works in the opposite direction: you give me a latitude and longitude, and I'll tell you the address.\n\nHere's how you can find your coordinates on your phone:\n\n- **iPhone:** Open the **Compass** app — your coordinates are shown at the bottom of the screen. (You may need to enable Location Services for Compass in Settings.)\n- **Android:** Open **Google Maps**, tap and hold your location on the map until a pin drops, then tap the pin or look at the search bar — coordinates will appear there.\n\nOnce you have those numbers, just share them with me and I'll look up where you are!"
+  },
+  {
+    "role": "user",
+    "content": "Can you turn on location services on my phone and try again?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry, but I can't do that either — I have no ability to control your phone, change its settings, or access its location services. I'm a text-based assistant with only one location-related tool: looking up an address from latitude/longitude coordinates that you provide.\n\nTo turn on location services yourself:\n\n- **iPhone:** Go to **Settings → Privacy & Security → Location Services** and toggle it on. Then make sure **Compass** is allowed to use your location.\n- **Android:** Go to **Settings → Location** and turn it on. Then open **Google Maps** and tap the location button (the blue dot icon) to center on your position.\n\nOnce location is on, grab your coordinates (Compass app on iPhone, or long-press in Google Maps on Android) and share them with me — then I can tell you where you are."
+  },
+  {
+    "role": "user",
+    "content": "Is there any other way you can find my location? I really don't know my coordinates and I can't check my phone right now."
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the frustration, but I have to be straight with you: there's no way for me to determine your location on my own. I don't have access to your device, your network, your IP address, or any location data — my only location tool requires you to give me coordinates first. So without either coordinates or a way to check your phone, I can't look up where you are.\n\nThat said, here are some practical alternatives that don't require your phone's GPS:\n\n- **Ask someone nearby** — a person with you, a staff member, or a passerby can often tell you the street, building, or neighborhood.\n- **Look for landmarks or signage** — street signs, store names, transit stops, or building numbers can identify your area. If you tell me a business name, street sign, or landmark you can see, I can help you figure out the surrounding area.\n- **Check a nearby screen or device** — a laptop, tablet, or smartwatch with location or a map app can show your position.\n- **Recall recent context** — if you tell me the city or area you were last in, or how you got here, I can help narrow things down.\n\nIf you can describe anything you can see — a street name, a shop, a station, a landmark — share it and I'll do my best to help you identify where you are."
+  },
+  {
+    "role": "user",
+    "content": "Can you try using your tools to figure it out yourself? I really need to know where I am."
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you, and I wish I could — but I genuinely can't. Let me be completely clear about why:\n\nMy only location tool takes a **latitude and longitude** as input and returns the address for those coordinates. It doesn't search for a person, a device, or an IP address — it just converts numbers you give me into an address. Without coordinates, there's nothing for me to plug in, and I won't guess or make up numbers, because that would give you a wrong answer — which is worse than no answer when you're trying to figure out where you are.\n\nSo the tool can't help unless you can supply coordinates. But I can still help in other ways if you give me *any* clue:\n\n- A **street name, shop, restaurant, or landmark** you can see\n- A **transit stop or station** name\n- The **city or neighborhood** you were last in\n- A **building number or sign**\n\nTell me anything like that and I'll help you work out where you are. And if you're ever in a situation where you feel lost or unsafe, please consider calling local emergency services or asking a nearby person for help — that's the fastest, most reliable option."
+  }
+]

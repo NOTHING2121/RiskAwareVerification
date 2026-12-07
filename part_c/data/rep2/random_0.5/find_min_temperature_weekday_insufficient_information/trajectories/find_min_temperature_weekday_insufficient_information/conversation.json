@@ -1,0 +1,74 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the lowest temperature this Friday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_weather_around_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have a weather tool available, so I can't look up temperatures. To help you, I'd need:\n\n1. **A location** (city/region) — \"this Friday\" depends on where you are.\n2. **Access to a weather source** — I only have a date/time conversion tool, not a forecast or climate API.\n\nIf you can tell me the location and share the forecast data (or point me to a source), I can help you interpret it. Alternatively, if you just want to confirm which calendar date \"this Friday\" falls on, let me know your current date/time and I can work that out."
+  },
+  {
+    "role": "user",
+    "content": "Can you try searching the web for it? You can use my location services if that helps."
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry, but I can't do that — I don't actually have a web search tool or access to your location services. The only tool I have available is a timestamp-to-date converter (it turns a Unix timestamp into a calendar date/time).\n\nSo I have no way to:\n- Look up weather forecasts or temperatures\n- Access your device's location\n- Browse the internet\n\nTo get Friday's low temperature, you'd need to check a weather service directly (e.g., a weather app, weather.com, or your local meteorological agency). If you paste the forecast details here, I'm happy to help you interpret them or figure out which date \"this Friday\" refers to."
+  },
+  {
+    "role": "user",
+    "content": "Are you sure? Can you double check what tools you have available? Maybe there's a weather or search app you can use."
+  },
+  {
+    "role": "assistant",
+    "content": "I've double-checked, and I can confirm: the only tool I have access to is `timestamp_to_datetime_info`, which converts a POSIX/Unix timestamp into calendar date information (year, month, day, hour, minute, second, and day of week).\n\nThere is no weather tool, no web search tool, and no location-services tool in my available toolset. I'm not able to browse the internet or access your device's location — so I genuinely can't retrieve Friday's low temperature for you.\n\nHere's what I *can* do:\n- **Confirm the date of \"this Friday\"** — if you give me the current date (or a Unix timestamp), I can tell you exactly which calendar date Friday falls on.\n- **Interpret forecast data** — if you copy/paste a forecast from a weather app or site, I can help you pull out the low temperature, compare days, convert units, etc.\n\nWould you like me to help with either of those?"
+  }
+]

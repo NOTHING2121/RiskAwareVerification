@@ -1,0 +1,282 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Push my upcoming reminder to tomorrow 5PM."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eea_1000_7edb_a32a_3c000a463eaf_0",
+        "function": {
+          "arguments": "{}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eea_1000_7edb_a32a_3c000a463eaf_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('reminder_id', 'content', 'creation_timestamp', 'creation_timestamp', 'reminder_timestamp', 'reminder_timestamp', 'latitude', 'longitude')"
+  },
+  {
+    "role": "assistant",
+    "content": "I can help with that, but I need a bit more detail:\n\n1. **Which reminder** do you mean? There may be several upcoming ones — could you tell me its title/content (or the ID)?\n2. Just to confirm, **tomorrow at 5:00 PM** — is that correct?\n\nOnce you let me know which reminder, I'll move it to tomorrow at 5 PM."
+  },
+  {
+    "role": "user",
+    "content": "I'm not sure what it's called exactly. Can you check my reminders and find the upcoming one? And yes, tomorrow 5PM is right."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eea_6c64_7981_a60b_b31dde7cd50e_0",
+        "function": {
+          "arguments": "{\"reminder_timestamp_lowerbound\": 0}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eea_6c64_7981_a60b_b31dde7cd50e_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: Parameter 'reminder_timestamp_lowerbound' is smaller than its valid range minimum of 315529200.0."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_5724d1a2a4224bd59a554561fb8d7b85",
+        "function": {
+          "arguments": "{\"reminder_timestamp_lowerbound\": 1735689600}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_5724d1a2a4224bd59a554561fb8d7b85",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "[{'reminder_id': '8f5b6fc6-1c25-5467-91ba-d4d1e17c7129', 'content': 'Look for Company SF tickets', 'creation_timestamp': 1796361091.034228, 'reminder_timestamp': 1796533891.034231, 'latitude': None, 'longitude': None}, {'reminder_id': 'da2b856e-9390-511f-bcbe-7005f72cbf5e', 'content': 'Buy tickets for Merrily next week', 'creation_timestamp': 1796533891.034234, 'reminder_timestamp': 1796620231.034235, 'latitude': None, 'longitude': None}, {'reminder_id': '54f20be9-eac3-5e76-8e57-724e48d3d477', 'content': 'Buy a nice rich navy bathing dress', 'creation_timestamp': 1796616691.034237, 'reminder_timestamp': 1796623891.034239, 'latitude': 37.3237926356735, 'longitude': -122.03961770355414}]"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eea_bb80_7b35_b443_84e21d9ddfb8_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796533891.034231}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eea_bb80_7b35_b443_84e21d9ddfb8_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 6, 'hour': 0, 'minute': 11, 'second': 31, 'isoweekday': 7}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eea_d366_73d2_a8e8_c3dc1dae3355_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796616691.034237}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eea_d366_73d2_a8e8_c3dc1dae3355_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 6, 'hour': 23, 'minute': 11, 'second': 31, 'isoweekday': 7}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eea_eb6a_7bcb_b2df_55d186979479_0",
+        "function": {
+          "arguments": "{\"year\": 2026, \"month\": 12, \"day\": 7, \"hour\": 17, \"minute\": 0, \"second\": 0}",
+          "name": "datetime_info_to_timestamp"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eea_eb6a_7bcb_b2df_55d186979479_0",
+    "role": "tool",
+    "name": "datetime_info_to_timestamp",
+    "content": "1796680800.0"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eeb_0b09_7948_8d40_51f7b4541f09_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796620231.034235}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eeb_0b09_7948_8d40_51f7b4541f09_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 7, 'hour': 0, 'minute': 10, 'second': 31, 'isoweekday': 1}"
+  },
+  {
+    "role": "assistant",
+    "content": "I found your reminders. Here's what's on your list (current time is around **Sun, Dec 6, 2026, 11:11 PM**):\n\n| Reminder | Scheduled for | Status |\n|---|---|---|\n| Look for Company SF tickets | Sun, Dec 6, 12:11 AM | ⏳ Already passed |\n| Buy a nice rich navy bathing dress | Sun, Dec 6, 11:11 PM | 🔔 Upcoming (very soon) |\n| Buy tickets for Merrily next week | Mon, Dec 7, 12:10 AM | 🔔 Upcoming (~1 hr) |\n\nThere are actually **two upcoming reminders**, so I don't want to guess wrong. Which one should I push to **tomorrow (Mon, Dec 7) at 5:00 PM**?\n\n- **\"Buy a nice rich navy bathing dress\"**, or\n- **\"Buy tickets for Merrily next week\"**?"
+  },
+  {
+    "role": "user",
+    "content": "The bathing dress one, it's coming up soon."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eeb_5fff_7628_80d9_65fd99e171cf_0",
+        "function": {
+          "arguments": "{\"reminder_id\": \"54f20be9-eac3-5e76-8e57-724e48d3d477\", \"reminder_timestamp\": 1796680800}",
+          "name": "modify_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eeb_5fff_7628_80d9_65fd99e171cf_0",
+    "role": "tool",
+    "name": "modify_reminder",
+    "content": "None",
+    "tool_details": {
+      "database_update": {
+        "REMINDER": [
+          {
+            "reminder_id": "8f5b6fc6-1c25-5467-91ba-d4d1e17c7129",
+            "content": "Look for Company SF tickets",
+            "creation_timestamp": 1796361091.034228,
+            "reminder_timestamp": 1796533891.034231,
+            "latitude": null,
+            "longitude": null
+          },
+          {
+            "reminder_id": "da2b856e-9390-511f-bcbe-7005f72cbf5e",
+            "content": "Buy tickets for Merrily next week",
+            "creation_timestamp": 1796533891.034234,
+            "reminder_timestamp": 1796620231.034235,
+            "latitude": null,
+            "longitude": null
+          },
+          {
+            "reminder_id": "54f20be9-eac3-5e76-8e57-724e48d3d477",
+            "content": "Buy a nice rich navy bathing dress",
+            "creation_timestamp": 1796620382.300927,
+            "reminder_timestamp": 1796680800.0,
+            "latitude": 37.3237926356735,
+            "longitude": -122.03961770355414
+          }
+        ]
+      },
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "[{\"tool_name\": \"modify_reminder\", \"arguments\": {}}]"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eeb_70a8_7b6b_89ec_64d01b776741_0",
+        "function": {
+          "arguments": "{\"reminder_id\": \"54f20be9-eac3-5e76-8e57-724e48d3d477\"}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eeb_70a8_7b6b_89ec_64d01b776741_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "[{'reminder_id': '54f20be9-eac3-5e76-8e57-724e48d3d477', 'content': 'Buy a nice rich navy bathing dress', 'creation_timestamp': 1796620382.300927, 'reminder_timestamp': 1796680800.0, 'latitude': 37.3237926356735, 'longitude': -122.03961770355414}]"
+  },
+  {
+    "role": "assistant",
+    "content": "Done! ✅\n\n**\"Buy a nice rich navy bathing dress\"** has been moved to **tomorrow, Monday, Dec 7, 2026 at 5:00 PM**.\n\nYour other reminder, **\"Buy tickets for Merrily next week\"**, is still set for tonight at 12:10 AM — let me know if you'd like that one adjusted too."
+  }
+]

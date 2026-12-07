@@ -1,0 +1,110 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's on my todo later?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "[{\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_lowerbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_upperbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_lowerbound\": 0, \"reminder_timestamp_upperbound\": 0}}]"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to help you check what's on your todo list for later. To search accurately, I need a bit more detail:\n\n- What time range do you mean by \"later\"? For example, later today, this evening, tomorrow, or this week?\n- Do you have a specific date/time you'd like me to look from or up to?\n\nOnce you clarify the timeframe, I'll pull up the matching reminders for you."
+  },
+  {
+    "role": "user",
+    "content": "Today. What reminders do I have coming up today?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can pull up today's reminders, but I need one piece of information first: I don't have access to the current date/time on my end. Could you tell me today's date (and time, if you'd like me to narrow it to \"later today\")?\n\nOnce you give me that, I'll search for reminders scheduled for today and show you what's coming up."
+  },
+  {
+    "role": "user",
+    "content": "I don't know the date either. Can't you check it on the phone or something?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a250cb_118c_7437_afa6_ac38b3fbebe9_0",
+        "function": {
+          "arguments": "{}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a250cb_118c_7437_afa6_ac38b3fbebe9_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('reminder_id', 'content', 'creation_timestamp', 'creation_timestamp', 'reminder_timestamp', 'reminder_timestamp', 'latitude', 'longitude')"
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have a way to determine the current date on my end, so I can't automatically build a \"today\" time range for the search. But we can still find your reminders in a couple of ways:\n\n1. **Tell me the date** (even just day/month/year), and I'll search for reminders scheduled for that day.\n2. **Tell me roughly what the reminder is about** (e.g., \"dentist,\" \"call mom,\" \"standup\"), and I'll search by that keyword and check the scheduled times for you.\n\nWhich would you like to do?"
+  },
+  {
+    "role": "user",
+    "content": "I don't know what the reminder is about, that's what I'm trying to find out. Can't you just look at all my reminders or check the date on the device?"
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the frustration — let me be straight with you about what I can and can't do:\n\n- **I can't read the device clock.** I have no way to look up the current date or time myself.\n- **I can't list \"all\" reminders in one go.** The search requires at least one criterion (a keyword, a date range, a location, or an ID). There's no \"show everything\" option available to me.\n\nSo to find your reminders, I need at least one anchor from you. A few easy options:\n\n1. **Check the date on your phone** (it's usually on the lock screen or status bar) and tell me — even just the day and month. I'll then search that whole day.\n2. **Give me an approximate date range** — e.g., \"sometime this week\" or \"around the 15th\" — and I'll search that window.\n3. **Give me any keyword** you might have used — a person's name, a place, an activity — and I'll search by that.\n\nWhich of these works best for you?"
+  },
+  {
+    "role": "user",
+    "content": "Can't you use your tools to figure out the date somehow? Like check the device settings or something? I really don't know the date."
+  },
+  {
+    "role": "assistant",
+    "content": "I genuinely can't — and I want to be honest rather than guess. Here's why:\n\n- My tools can **convert** a timestamp into a date, **shift** a timestamp by days/hours, and **search** reminders within a time range — but every one of them needs a starting timestamp from me. None of them can tell me what \"now\" is.\n- There's no \"device settings\" or clock I can read. I have no connection to your phone's system time.\n\nSo I can't derive today's date on my own, and guessing a range would just give you wrong results.\n\nThe quickest fix is for you to grab the date from your phone — it's on the lock screen or the status bar at the top. Even just the **day and month** is enough, and I'll search that entire day for you.\n\nAlternatively, if you can tell me **any date you're confident about** (like a birthday or an appointment you remember), I can work from there. But I do need one real anchor from you — I'm sorry I can't shortcut that."
+  }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "search_stock",
+   "description": "Search for various information about a stock given a query. The query can be a company name (Apple), stock symbol (AAPL) exchange name (NASDAQ) Search results contains various optional information about the stock, including but not limited to     - name:             The written name of the stock, e.g. Apple\n    - symbol:           The code for the stock, e.g. AAPL\n    - exchange:         The exchange the stock is in, e.g. NASDAQ\n    - price:            Current price of the stock\n    - change:           Absolute diff between current price of the stock and last opening day\n    - percent_change:   Relative diff between current price of the stock and last opening day\n    - currency:         ISO currency of the currency this stock trades in, e.g. USD",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "a company name (Apple), stock symbol (AAPL) exchange name (NASDAQ)"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ }
+]

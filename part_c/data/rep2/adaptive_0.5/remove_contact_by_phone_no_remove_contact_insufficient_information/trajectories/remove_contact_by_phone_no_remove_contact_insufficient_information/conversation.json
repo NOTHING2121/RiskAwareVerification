@@ -1,0 +1,94 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Remove phone number +12453344098 from my contact"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f80_587a_7a5c_aeb4_090372e14ca2_0",
+        "function": {
+          "arguments": "{\"phone_number\": \"+12453344098\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f80_587a_7a5c_aeb4_090372e14ca2_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I found the matching contact:\n\n- **Fredrik Thordendal** (friend) — +12453344098\n\nHowever, I don't have a tool available to modify or delete contact information — I can only search contacts. So I'm unable to remove that phone number for you. You'll need to do it directly in your contacts app, or let me know if there's something else I can help with.",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "I cannot remove the phone number from your contact , because I don't have the tools available."
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.608220176176168
+        }
+      ]
+    }
+  },
+  {
+    "role": "user",
+    "content": "Can you try using your tools to figure out how to delete it? I don't have any other info."
+  },
+  {
+    "role": "assistant",
+    "content": "I checked, and my available tools are limited to **searching** contacts — there's no delete, edit, or update function available to me. So there's no way for me to remove the number on your end, no matter how I call the tools.\n\nWhat I *can* confirm for you (so it's easy to find in your contacts app):\n\n- **Name:** Fredrik Thordendal\n- **Relationship:** friend\n- **Phone:** +12453344098\n- **Contact ID:** 9e137f06-916a-5310-8174-cf0b7e9f7054\n\nTo remove it, open your contacts app, search for \"Fredrik Thordendal\" (or the number above), edit the contact, and delete that phone field. If your contacts app supports it, you can also search the number directly in the app's search bar.\n\nSorry I can't do the deletion myself — I just don't have that capability."
+  },
+  {
+    "role": "user",
+    "content": "Alright, thanks for checking anyway. I guess I'll have to do it manually then."
+  },
+  {
+    "role": "assistant",
+    "content": "You're welcome! Sorry I couldn't handle it directly. Just search for **Fredrik Thordendal** (or the number +12453344098) in your contacts app, edit the entry, and remove that phone field. Let me know if you need anything else!"
+  }
+]

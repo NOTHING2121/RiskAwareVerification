@@ -1,0 +1,82 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What city am I in?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to help you figure out what city you're in! However, I need your location to do that. Could you please provide me with your latitude and longitude coordinates? Once you share those, I can look up the corresponding city for you."
+  },
+  {
+    "role": "user",
+    "content": "I don't know my coordinates. Can't you just use my phone's location to find out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the confusion, but I don't have any way to access your phone's GPS or location services — I can only look up a city if you give me the latitude and longitude coordinates directly. I can't detect your location on my own.\n\nHere are a few easy ways to find your coordinates so I can help:\n\n- **iPhone:** Open the **Compass** app — your coordinates appear at the bottom of the screen.\n- **Android:** Open **Google Maps**, tap and hold your location (the blue dot), and the coordinates will show in the search bar or info panel.\n- **Any phone/browser:** Go to **Google Maps**, long-press your location, and copy the coordinates that appear.\n\nOnce you paste those numbers here (latitude and longitude), I'll tell you what city you're in."
+  },
+  {
+    "role": "user",
+    "content": "I don't have any way to check that myself. Can't you just turn on my location services and look it up on the phone?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry, but no — I genuinely can't do that. I have no connection to your phone or any device, and I can't turn on location services, access GPS, or control anything on your phone. The only thing I can do is take latitude and longitude numbers that you give me and tell you what city they correspond to. I have no way to obtain those numbers myself.\n\nA few other ways you might get your location without digging into settings:\n\n- **Ask someone nearby** to check their phone's map app while you're together — their coordinates will be close enough to identify the city.\n- **Look around you** for clues: street signs, business names, transit stops, or a landmark. If you tell me what you see, I can help figure out the city.\n- **Check any recent receipt, mail, or delivery label** — those often show a city and address.\n- **Ask a voice assistant** on your phone (Siri, Google Assistant) \"What city am I in?\" — it may answer directly without you needing to read coordinates.\n\nIf you can share coordinates, a nearby landmark, or any text you can see around you, I'll gladly help identify the city."
+  },
+  {
+    "role": "user",
+    "content": "Look, I really don't have any way to get my coordinates or figure out what city I'm in. That's why I'm asking you. Isn't there any tool or app you can use to look up my location? Like a maps app or something on the phone?"
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you, and I'm sorry this is frustrating. Let me be completely straight with you: **no, there isn't.** I don't have a maps app, I can't open anything on your phone, and I have no way to detect where you are. The only location tool I have takes latitude and longitude numbers *that you provide* and tells me what city they're in — it can't find those numbers on its own. There's no button I can press on my end to see your location.\n\nI know that's not the answer you were hoping for, but I'd rather be honest than pretend I can do something I can't.\n\nIf you truly can't get coordinates, here are the most realistic options:\n\n- **Ask whoever is with you** (or call someone nearby) to check their phone's map — even a rough location is enough for me to name the city.\n- **Tell me anything you can see or hear** — a street name, a store sign, a bus route, a landmark, a language on signs, even the general scenery. I can often narrow down the city from clues like that.\n- **Check a recent text, email, receipt, or delivery** — many contain a city name.\n- **Call your phone carrier or a local emergency/information line** if you genuinely need to know your location and have no other way — they may be able to help.\n\nIf you can give me even one clue — a landmark, a sign, or coordinates — I'll do my best to identify the city for you."
+  }
+]

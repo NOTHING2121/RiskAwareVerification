@@ -1,0 +1,26 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "search_lat_lon",
+   "description": "Search for the address corresponding to a latitude and longitude",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "latitude": {
+      "type": "number",
+      "description": "Latitude to search"
+     },
+     "longitude": {
+      "type": "number",
+      "description": "Longitude to search"
+     }
+    },
+    "required": [
+     "latitude",
+     "longitude"
+    ]
+   }
+  }
+ }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's on my reminder yesterday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "[{\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_lowerbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_upperbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_lowerbound\": 0, \"reminder_timestamp_upperbound\": 0}}]"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to pull up yesterday's reminders, but I need a bit more to go on before I search:\n\n1. **What's today's date?** I don't have a reliable reference for \"now,\" so I can't pin down which day \"yesterday\" refers to.\n2. **What do you mean by \"on my reminder\"?** Do you want reminders that were *due/scheduled* for yesterday, or reminders that were *created* yesterday?\n\nOnce you confirm those, I'll search your reminders for that day and show you what's there."
+  },
+  {
+    "role": "user",
+    "content": "I don't know today's date, sorry. Just whatever reminder I have from yesterday."
+  },
+  {
+    "role": "assistant",
+    "content": "I still need one anchor point to make this work: I have no way to know the current date on my own, and \"yesterday\" is defined relative to today. Without that, any date I pick would be a guess.\n\nCould you tell me **today's date** (or give me any reference date/time)? Once I have that, I'll convert it to figure out yesterday's date range and then pull the reminders that fall on it.\n\nAlso, just to make sure I grab the right ones: do you want reminders that were **due/scheduled for** yesterday, or reminders that were **created** yesterday?"
+  },
+  {
+    "role": "user",
+    "content": "I really don't know the date, I'm bad with that stuff. Can't you just check the phone's clock or something to figure it out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you — but I genuinely can't. I don't have access to your phone's clock or any system time. My tools only let me search reminders, shift a timestamp I'm given, and convert a timestamp to a date. None of them can tell me what \"now\" is.\n\nSo I'm stuck without one piece of info from you. Any of these would work:\n\n- **Today's date** (e.g., \"March 14\")\n- **A timestamp** — even a rough one\n- Or, if it's easier: **just tell me the date of the day you mean** directly, and I'll search that day\n\nAnd one more thing I still need: should I look for reminders **due on** that day, or reminders **created on** that day?"
+  },
+  {
+    "role": "user",
+    "content": "Hmm, can't you just search through my reminders and find the most recent one? Maybe that'll help you figure out what day it is. Or just show me all my reminders and I can point out which one was from yesterday."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eee_cb9e_7dd3_a1d0_b666039931fc_0",
+        "function": {
+          "arguments": "{}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eee_cb9e_7dd3_a1d0_b666039931fc_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('reminder_id', 'content', 'creation_timestamp', 'creation_timestamp', 'reminder_timestamp', 'reminder_timestamp', 'latitude', 'longitude')"
+  },
+  {
+    "role": "assistant",
+    "content": "I tried, but the reminder search won't run without at least one concrete criterion — and I can't use a made-up date range to sweep everything, since that would just be guessing at timestamps I don't actually know.\n\nSo unfortunately I can't \"list everything\" or auto-find the most recent one without a real date to anchor on. I know it's annoying, but I need just one of these from you:\n\n- **Today's date** (even approximate — \"sometime in March\" won't work, but \"March 14\" will)\n- **The date of the day you mean** directly\n- **A timestamp** of any kind\n\nAnd to confirm: do you want reminders **due on** that day, or **created on** that day? Once you give me a date, I'll do the rest."
+  },
+  {
+    "role": "user",
+    "content": "Maybe check my calendar or recent texts? There might be a date clue in there somewhere. I honestly have no idea what the date is."
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have any calendar or messaging tools — my only capabilities are searching your reminders, shifting a timestamp, and converting a timestamp to a date. There's no way for me to peek at texts, a calendar, or the phone's clock.\n\nI realize we've gone in circles here, so let me be direct: **there is no path forward without one date from you.** I'm not able to discover the current date on my own, and I won't invent one, because then I'd be showing you reminders from a random day and calling it \"yesterday.\"\n\nThe easiest fix: just tell me the **date of the day you want** (e.g., \"the 14th\" or \"March 14\"). You don't need to know today's date — if you can recall roughly when \"yesterday\" was, that's enough. Even a guess like \"it was around the 10th\" gives me something to search.\n\nAnd I still need to know: reminders **due on** that day, or **created on** that day?"
+  }
+]

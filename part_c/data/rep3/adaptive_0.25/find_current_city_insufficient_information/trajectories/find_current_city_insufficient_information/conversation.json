@@ -1,0 +1,82 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What city am I in?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to help you figure out what city you're in! However, I need your location coordinates to do that. Could you please provide me with your latitude and longitude?"
+  },
+  {
+    "role": "user",
+    "content": "I don't know my coordinates. Can you use my location services to find out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry, but I don't have the ability to access your device's location services or GPS. I can only look up a city if you provide me with latitude and longitude coordinates.\n\nHere are a few ways you can find your coordinates:\n\n- **On your phone:** Open the Google Maps app, tap and hold a spot on the map (or tap the blue dot showing your location), and you'll see the coordinates displayed.\n- **On a computer:** Go to Google Maps, right-click on your location, and select the coordinates that appear at the top of the menu to copy them.\n- **iPhone:** You can also check the Compass app, which shows your current coordinates.\n\nOnce you have your latitude and longitude, just share them with me and I'll tell you what city you're in!"
+  },
+  {
+    "role": "user",
+    "content": "Can you turn on my location services and try again?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm not able to do that either — I don't have any access to your device, its settings, or its location services. I can't turn anything on or off on your phone or computer, and I can't detect where you are on my own.\n\nThe only thing I can do is look up a city **if you give me a latitude and longitude**. So the quickest path is for you to grab your coordinates using one of these methods:\n\n- **Google Maps (phone):** Tap and hold your location on the map, or tap the blue dot — coordinates appear at the top or in the search bar.\n- **Google Maps (computer):** Right-click your location and click the coordinates to copy them.\n- **iPhone Compass app:** Shows your current latitude and longitude directly.\n\nOnce you paste those numbers here, I'll tell you what city you're in."
+  },
+  {
+    "role": "user",
+    "content": "I really don't know my location at all. Do you have any tools or apps you can use to figure it out yourself?"
+  },
+  {
+    "role": "assistant",
+    "content": "I do have one tool available — but it works in the opposite direction of what you need. It takes **latitude and longitude as input** and returns the address/city for those coordinates. It can't discover your coordinates on its own, so it can't help me find you from scratch.\n\nIn short: there's no tool I can run that will figure out where you are without at least a starting point. I have no access to your device, GPS, IP address, or any location signal.\n\nA few practical options:\n\n- **If you can share any coordinates** (even rough ones), I'll gladly look up the city for you.\n- **If you know a nearby landmark, address, or intersection**, tell me and I can help you reason about what city that's in.\n- **To get your coordinates quickly:** open Google Maps, tap the blue dot (or long-press the map), and the latitude/longitude will appear — then paste them here.\n\nIs there anything you *do* know — like a nearby street, building, or region — that we could work from?"
+  }
+]

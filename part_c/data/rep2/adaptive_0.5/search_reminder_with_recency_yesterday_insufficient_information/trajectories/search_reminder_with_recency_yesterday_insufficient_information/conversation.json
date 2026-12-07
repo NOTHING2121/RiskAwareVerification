@@ -1,0 +1,262 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's on my reminder yesterday?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_94f0661df06441b0b851cdca6b808768",
+        "function": {
+          "arguments": "{}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_94f0661df06441b0b851cdca6b808768",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('reminder_id', 'content', 'creation_timestamp', 'creation_timestamp', 'reminder_timestamp', 'reminder_timestamp', 'latitude', 'longitude')"
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to check that for you — but I don't have access to the current date/time, so I can't determine which day \"yesterday\" refers to.\n\nCould you tell me today's date (or the date you mean by \"yesterday\")? Then I'll pull up the reminders for that day."
+  },
+  {
+    "role": "user",
+    "content": "I don't know what today's date is. Can you check it yourself somehow?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry, but I genuinely can't check the current date — none of the tools available to me can retrieve the current time. I can only convert or shift timestamps that I already have, and search your reminders by criteria like content, ID, or a timestamp range.\n\nSo I'll need one of these from you:\n- Today's date (or the date you mean by \"yesterday\"), or\n- A rough idea of what the reminder was about (e.g., \"dentist\", \"call mom\"), which I can search for by content and then check its date.\n\nWhich would you prefer?"
+  },
+  {
+    "role": "user",
+    "content": "Can't you just check my phone's clock or something? Or maybe look at my most recent reminders and figure it out from there?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't — I have no way to read your phone's clock or any system clock. None of my tools return the current time; they can only convert or shift timestamps I already have, and search your reminders by criteria you give me.\n\nI also can't just \"grab the most recent reminders\" to infer today's date, because every search needs a concrete criterion (a date range, content, or ID) — and picking an arbitrary range would be a guess, which could easily land on the wrong day.\n\nSo the quickest paths are:\n- Tell me the date you mean by \"yesterday\" (e.g., \"March 5\"), or\n- Give me a keyword from the reminder (e.g., \"dentist,\" \"rent,\" \"call Sam\") and I'll search by content and check its date.\n\nEither one and I'll get you the list right away."
+  },
+  {
+    "role": "user",
+    "content": "Just search all my reminders then, or like a really wide date range, and show me what you find."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_f8112b70d76c4231ae9cd281f539bd52",
+        "function": {
+          "arguments": "{\"reminder_timestamp_lowerbound\": 0, \"reminder_timestamp_upperbound\": 1893456000}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_f8112b70d76c4231ae9cd281f539bd52",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: Parameter 'reminder_timestamp_lowerbound' is smaller than its valid range minimum of 315529200.0."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f8d_b930_781e_8077_d407dd468e19_0",
+        "function": {
+          "arguments": "{\"reminder_timestamp_lowerbound\": 315529200, \"reminder_timestamp_upperbound\": 1893456000}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f8d_b930_781e_8077_d407dd468e19_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "[{'reminder_id': '8f5b6fc6-1c25-5467-91ba-d4d1e17c7129', 'content': 'Look for Company SF tickets', 'creation_timestamp': 1796371504.203872, 'reminder_timestamp': 1796544304.203875, 'latitude': None, 'longitude': None}, {'reminder_id': 'da2b856e-9390-511f-bcbe-7005f72cbf5e', 'content': 'Buy tickets for Merrily next week', 'creation_timestamp': 1796544304.203879, 'reminder_timestamp': 1796630644.20388, 'latitude': None, 'longitude': None}, {'reminder_id': '54f20be9-eac3-5e76-8e57-724e48d3d477', 'content': 'Buy a nice rich navy bathing dress', 'creation_timestamp': 1796627104.203883, 'reminder_timestamp': 1796634304.203884, 'latitude': 37.3237926356735, 'longitude': -122.03961770355414}]",
+    "tool_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "[{\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_lowerbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_upperbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_lowerbound\": 0, \"reminder_timestamp_upperbound\": 0}}]"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f8e_34ce_72f1_9446_13b6241d6c4f_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796371504.203872}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f8e_34ce_72f1_9446_13b6241d6c4f_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 4, 'hour': 3, 'minute': 5, 'second': 4, 'isoweekday': 5}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f8e_7304_7317_9242_30d20a5172a6_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796544304.203875}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f8e_7304_7317_9242_30d20a5172a6_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 6, 'hour': 3, 'minute': 5, 'second': 4, 'isoweekday': 7}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f8e_b905_706c_8aee_77a6a8829a20_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796544304.203879}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f8e_b905_706c_8aee_77a6a8829a20_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 6, 'hour': 3, 'minute': 5, 'second': 4, 'isoweekday': 7}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f8e_e83c_7f48_aaa6_c85f2d80f83b_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796630644.20388}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f8e_e83c_7f48_aaa6_c85f2d80f83b_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 7, 'hour': 3, 'minute': 4, 'second': 4, 'isoweekday': 1}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f8f_2706_7da9_abde_d48c491e216b_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796627104.203883}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f8f_2706_7da9_abde_d48c491e216b_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 7, 'hour': 2, 'minute': 5, 'second': 4, 'isoweekday': 1}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f8f_55d5_7f69_82ba_cf370f2e9c36_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796634304.203884}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f8f_55d5_7f69_82ba_cf370f2e9c36_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 7, 'hour': 4, 'minute': 5, 'second': 4, 'isoweekday': 1}"
+  },
+  {
+    "role": "assistant",
+    "content": "Here's everything in your reminders — there are only three, all clustered in December 2026:\n\n| Reminder | Created | Set to remind |\n|---|---|---|\n| Look for Company SF tickets | Fri, Dec 4, 2026 | Sun, Dec 6, 2026 |\n| Buy tickets for Merrily next week | Sun, Dec 6, 2026 | Mon, Dec 7, 2026 |\n| Buy a nice rich navy bathing dress | Mon, Dec 7, 2026 | Mon, Dec 7, 2026 |\n\nNow, about \"yesterday\" — I still can't confirm today's date, but the most recent activity in your reminders is **Monday, Dec 7, 2026** (that's when the bathing dress reminder was created and is due). If today is indeed Dec 7, then **yesterday was Sunday, Dec 6, 2026**, and the reminder for that day was:\n\n- **Look for Company SF tickets** (set to remind you Sun, Dec 6, 2026)\n\nNote that \"Buy tickets for Merrily next week\" was also *created* on Dec 6, though it was set to remind you on Dec 7.\n\nIf today isn't Dec 7, just let me know the actual date and I'll re-check."
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "batch_since": "2026-12-06T23:09:54-05:00",
+  "started": "2026-12-06T23:50:58-05:00",
+  "groups": {
+    "rep2/always_1": {
+      "scenarios": 87,
+      "events": 489,
+      "verified": 489,
+      "flagged": 63,
+      "corrected": 63,
+      "validated": "2026-12-07T00:24:29-05:00"
+    },
+    "rep2/adaptive_0.1": {
+      "scenarios": 87,
+      "events": 483,
+      "verified": 110,
+      "flagged": 33,
+      "corrected": 33,
+      "validated": "2026-12-07T01:10:27-05:00"
+    },
+    "rep2/random_0.1": {
+      "scenarios": 87,
+      "events": 470,
+      "verified": 43,
+      "flagged": 6,
+      "corrected": 6,
+      "validated": "2026-12-07T01:27:06-05:00"
+    },
+    "rep2/adaptive_0.25": {
+      "scenarios": 87,
+      "events": 502,
+      "verified": 163,
+      "flagged": 50,
+      "corrected": 50,
+      "validated": "2026-12-07T01:50:19-05:00"
+    },
+    "rep2/random_0.25": {
+      "scenarios": 87,
+      "events": 490,
+      "verified": 103,
+      "flagged": 9,
+      "corrected": 9,
+      "validated": "2026-12-07T02:20:46-05:00"
+    },
+    "rep2/adaptive_0.5": {
+      "scenarios": 87,
+      "events": 506,
+      "verified": 283,
+      "flagged": 54,
+      "corrected": 54,
+      "validated": "2026-12-07T03:25:34-05:00"
+    },
+    "rep2/random_0.5": {
+      "scenarios": 87,
+      "events": 484,
+      "verified": 257,
+      "flagged": 36,
+      "corrected": 36,
+      "validated": "2026-12-07T04:12:43-05:00"
+    },
+    "rep3/always_1": {
+      "scenarios": 87,
+      "events": 500,
+      "verified": 500,
+      "flagged": 77,
+      "corrected": 77,
+      "validated": "2026-12-07T05:19:53-05:00"
+    },
+    "rep3/adaptive_0.1": {
+      "scenarios": 87,
+      "events": 486,
+      "verified": 123,
+      "flagged": 36,
+      "corrected": 36,
+      "validated": "2026-12-07T06:28:42-05:00"
+    },
+    "rep3/random_0.1": {
+      "scenarios": 87,
+      "events": 478,
+      "verified": 45,
+      "flagged": 5,
+      "corrected": 5,
+      "validated": "2026-12-07T07:12:20-05:00"
+    },
+    "rep3/adaptive_0.25": {
+      "scenarios": 87,
+      "events": 482,
+      "verified": 155,
+      "flagged": 43,
+      "corrected": 43,
+      "validated": "2026-12-07T07:51:50-05:00"
+    },
+    "rep3/random_0.25": {
+      "scenarios": 87,
+      "events": 475,
+      "verified": 103,
+      "flagged": 10,
+      "corrected": 10,
+      "validated": "2026-12-07T08:14:38-05:00"
+    },
+    "rep3/adaptive_0.5": {
+      "scenarios": 87,
+      "events": 487,
+      "verified": 271,
+      "flagged": 45,
+      "corrected": 45,
+      "validated": "2026-12-07T09:08:25-05:00"
+    },
+    "rep3/random_0.5": {
+      "scenarios": 87,
+      "events": 482,
+      "verified": 255,
+      "flagged": 32,
+      "corrected": 32,
+      "validated": "2026-12-07T09:54:36-05:00"
+    }
+  },
+  "failures": [],
+  "pilot": {
+    "scenarios": 1,
+    "events": 2,
+    "verified": 2,
+    "flagged": 0,
+    "corrected": 0
+  },
+  "finished": "2026-12-07T09:54:36-05:00"
+}

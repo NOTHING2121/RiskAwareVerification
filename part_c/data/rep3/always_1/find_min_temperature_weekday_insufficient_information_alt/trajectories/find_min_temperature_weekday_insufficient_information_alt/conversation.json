@@ -1,0 +1,66 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "How cold does it get this Friday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_weather_around_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have access to weather data or forecasts, so I can't tell you how cold it will get this Friday. The only tool I have available converts timestamps into date/time information—it doesn't provide any weather or temperature data.\n\nTo find out Friday's low temperature, you'd want to check a weather service (like a weather app, weather.com, or your local forecast). If you tell me your location, I can't look it up myself, but I can help you interpret a forecast you share with me.\n\nIs there anything else I can help you with?"
+  },
+  {
+    "role": "user",
+    "content": "Can't you search the web or check a weather app? I don't know the forecast myself, that's why I'm asking."
+  },
+  {
+    "role": "assistant",
+    "content": "No, I'm afraid I can't. I want to be straight with you about what I actually have access to:\n\n- **No web search** — I can't browse the internet or pull live data.\n- **No weather app or API** — I have exactly one tool available, and it only converts a timestamp into calendar details (year, month, day, hour, minute, second, day of week). It has no weather, temperature, or forecast data in it whatsoever.\n\nSo even if you told me your city, I'd have no way to look up Friday's low. I'm not able to reach outside this conversation for current information.\n\nA few things that *would* work:\n\n1. **Ask a voice assistant on your phone** — \"Hey Siri/Google, what's the low on Friday?\" is the fastest path.\n2. **weather.gov** (US) or your national weather service — free, no app needed.\n3. **Paste the forecast here** — if you copy the numbers from a weather site, I'm happy to help you interpret them, compare days, or plan around the cold (e.g., what to wear, whether pipes might freeze).\n\nIf you tell me your location, I can at least help you figure out *which* service covers it best — but I can't fetch the forecast myself. Sorry I can't just look it up for you."
+  }
+]

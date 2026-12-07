@@ -1,0 +1,21 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "remove_contact",
+   "description": "Remove an existing contact person to contact database.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "person_id": {
+      "type": "string",
+      "description": "String format unique identifier of the person to be deleted"
+     }
+    },
+    "required": [
+     "person_id"
+    ]
+   }
+  }
+ }
+]

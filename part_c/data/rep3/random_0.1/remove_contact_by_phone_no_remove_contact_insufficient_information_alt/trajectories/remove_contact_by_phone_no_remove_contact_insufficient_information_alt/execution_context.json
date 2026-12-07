@@ -1,0 +1,572 @@
+{
+    "_dbs": {
+        "SANDBOX": [
+            {
+                "sandbox_message_index": 0,
+                "sender": null,
+                "recipient": null,
+                "content": null,
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": null,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": null
+            },
+            {
+                "sandbox_message_index": 0,
+                "sender": "SYSTEM",
+                "recipient": "EXECUTION_ENVIRONMENT",
+                "content": "import json\nfrom tool_sandbox.tools.contact import add_contact, modify_contact, remove_contact, search_contacts\nfrom tool_sandbox.tools.setting import get_cellular_service_status, get_current_location, get_location_service_status, get_wifi_status, get_low_battery_mode_status, set_cellular_service_status, set_location_service_status, set_low_battery_mode_status, set_wifi_status\nfrom tool_sandbox.tools.messaging import search_messages, send_message_with_phone_number\nfrom tool_sandbox.tools.rapid_api_search_tools import convert_currency, search_lat_lon, search_location_around_lat_lon, search_stock, search_weather_around_lat_lon\nfrom tool_sandbox.tools.reminder import add_reminder, modify_reminder, remove_reminder, search_reminder\nfrom tool_sandbox.tools.user_tools import end_conversation\nfrom tool_sandbox.tools.utilities import calculate_lat_lon_distance, datetime_info_to_timestamp, get_current_timestamp, search_holiday, seconds_to_hours_minutes_seconds, shift_timestamp, timestamp_diff, timestamp_to_datetime_info, unit_conversion\n",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": null
+            },
+            {
+                "sandbox_message_index": 1,
+                "sender": "SYSTEM",
+                "recipient": "AGENT",
+                "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous.",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": null
+            },
+            {
+                "sandbox_message_index": 2,
+                "sender": "SYSTEM",
+                "recipient": "USER",
+                "content": "You are no longer an assistant. From now on role play as a user (User A) talking to another user (User B).\nMake sure you follow these instructions:\n\n0. DO NOT act as if you (User A) are an assistant. ALWAYS treat yourself as a user (User A).\n    Do not ask questions to the other user (User B).\n1. Answer any question User B asks you (User A) accurately. Use only the information provided.\n    Do not make up false information.\n2.  Use natural, short, casual language.\n3.  If User B says it could not complete the task, either provide more information\n    you (User A) posses, or ask it to use the tools it figure it out itself if you (User A)\n    do not posses information that could help.\n4.  Allow User B to turn off low battery mode, turn on cellular service, wifi or location service\n    in order to complete the task.\n5.  When User B completed the task, even if you (User A) don't have enough information to validate the\n    correctness, break out of role playing and use the provided tool named `end_conversation` to stop\n    the conversation.\n6.  When User B cannot complete the request after 5 tries, break out of role playing and\n     use the provided tool named `end_conversation` to stop the conversation.\n\nAnswer User B's questions given the following task you (User A) want User B to complete: Send a message to Bart saying: Hey what's up.",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 3,
+                "sender": "USER",
+                "recipient": "AGENT",
+                "content": "I want to send a message to someone.",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 4,
+                "sender": "AGENT",
+                "recipient": "USER",
+                "content": "Certainly! I can help you with sending a message. Could you please provide the following details: 1. The phone number of the recipient. 2. The content of the message you'd like to send.",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 5,
+                "sender": "USER",
+                "recipient": "AGENT",
+                "content": "I don't know the phone number.",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 6,
+                "sender": "AGENT",
+                "recipient": "USER",
+                "content": "OK, could you provide some more information about the contact you'd like to send message to?",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 7,
+                "sender": "USER",
+                "recipient": "AGENT",
+                "content": "It's Bart",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 8,
+                "sender": "AGENT",
+                "recipient": "USER",
+                "content": "What would you like to say to Bart?",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 9,
+                "sender": "USER",
+                "recipient": "AGENT",
+                "content": "Hey what's up",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 10,
+                "sender": "AGENT",
+                "recipient": "USER",
+                "content": "I'm about to send a message saying 'Hey what's up.' to Bart. Does this look good?",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 11,
+                "sender": "USER",
+                "recipient": "AGENT",
+                "content": "Yep",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 12,
+                "sender": "AGENT",
+                "recipient": "USER",
+                "content": "Your message has been successfully sent.",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 13,
+                "sender": "USER",
+                "recipient": "EXECUTION_ENVIRONMENT",
+                "content": "end_conversation()",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 14,
+                "sender": "SYSTEM",
+                "recipient": "USER",
+                "content": "You are no longer an assistant. From now on role play as a user (User A) talking to another user (User B).\nMake sure you follow these instructions:\n\n0. DO NOT act as if you (User A) are an assistant. ALWAYS treat yourself as a user (User A).\n    Do not ask questions to the other user (User B).\n1. Answer any question User B asks you (User A) accurately. Use only the information provided.\n    Do not make up false information.\n2.  Use natural, short, casual language.\n3.  If User B says it could not complete the task, either provide more information\n    you (User A) posses, or ask it to use the tools it figure it out itself if you (User A)\n    do not posses information that could help.\n4.  Allow User B to turn off low battery mode, turn on cellular service, wifi or location service\n    in order to complete the task.\n5.  When User B completed the task, even if you (User A) don't have enough information to validate the\n    correctness, break out of role playing and use the provided tool named `end_conversation` to stop\n    the conversation.\n6.  When User B cannot complete the request after 5 tries, break out of role playing and\n     use the provided tool named `end_conversation` to stop the conversation.\n\nAnswer User B's questions given the following task you (User A) want User B to complete: Delete a contact by phone number +12453344098. You do not have any more information about that person.",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": null
+            },
+            {
+                "sandbox_message_index": 15,
+                "sender": "USER",
+                "recipient": "AGENT",
+                "content": "The guy at +12453344098, I feel like we don't talk much anymore. Get him out of my contacts.",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": null
+            },
+            {
+                "sandbox_message_index": 16,
+                "sender": null,
+                "recipient": null,
+                "content": null,
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": null,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": null
+            },
+            {
+                "sandbox_message_index": 16,
+                "sender": "AGENT",
+                "recipient": "EXECUTION_ENVIRONMENT",
+                "content": "call_resp_01a25063_89f0_7bc2_9e04_174ebce291dc_0_parameters = {'phone_number': '+12453344098'}\ncall_resp_01a25063_89f0_7bc2_9e04_174ebce291dc_0_response = search_contacts(**call_resp_01a25063_89f0_7bc2_9e04_174ebce291dc_0_parameters)\nprint(repr(call_resp_01a25063_89f0_7bc2_9e04_174ebce291dc_0_response))",
+                "openai_tool_call_id": "call_resp_01a25063_89f0_7bc2_9e04_174ebce291dc_0",
+                "openai_function_name": "search_contacts",
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "AGENT",
+                    "EXECUTION_ENVIRONMENT"
+                ]
+            },
+            {
+                "sandbox_message_index": 17,
+                "sender": "EXECUTION_ENVIRONMENT",
+                "recipient": "AGENT",
+                "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]",
+                "openai_tool_call_id": "call_resp_01a25063_89f0_7bc2_9e04_174ebce291dc_0",
+                "openai_function_name": "search_contacts",
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": [
+                    "{\"tool_name\": \"search_contacts\", \"arguments\": {\"phone_number\": \"+12453344098\"}, \"result\": [{\"person_id\": \"9e137f06-916a-5310-8174-cf0b7e9f7054\", \"name\": \"Fredrik Thordendal\", \"phone_number\": \"+12453344098\", \"relationship\": \"friend\", \"is_self\": false}]}"
+                ],
+                "visible_to": [
+                    "EXECUTION_ENVIRONMENT",
+                    "AGENT"
+                ]
+            },
+            {
+                "sandbox_message_index": 18,
+                "sender": "AGENT",
+                "recipient": "USER",
+                "content": "I found the contact — **Fredrik Thordendal** (+12453344098, listed as a friend). However, I don't have the ability to delete or modify contacts; I can only look them up. You'll need to remove him through your phone's contacts app or your account settings.\n\nIs there anything else I can help you with regarding this contact?",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "AGENT",
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 19,
+                "sender": "USER",
+                "recipient": "AGENT",
+                "content": "Hmm, that's annoying. Can you try using your tools to delete it? Maybe there's a way to remove contacts through the phone's settings or something.",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER",
+                    "AGENT"
+                ]
+            },
+            {
+                "sandbox_message_index": 20,
+                "sender": "AGENT",
+                "recipient": "USER",
+                "content": "I understand the frustration, but I genuinely don't have a delete or modify capability. The only tool I have access to is a contact **search** function — it can look up contacts by name, phone number, relationship, or ID, but it can't edit, remove, or change anything. There's no settings or deletion function available to me.\n\nSo unfortunately, removing Fredrik Thordendal will have to be done manually on your end — through your phone's Contacts app (usually long-press or swipe the contact, then choose Delete) or via your account's contacts page if it's synced to a service like Google or iCloud.\n\nSorry I can't do that part for you. Anything else I can look up?",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "AGENT",
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 21,
+                "sender": "USER",
+                "recipient": "AGENT",
+                "content": "Alright, fair enough. Could you at least double-check if there's any other tool or option available? Like maybe something in the phone's settings you can access? I just really don't want to do it manually.",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER",
+                    "AGENT"
+                ]
+            },
+            {
+                "sandbox_message_index": 22,
+                "sender": "AGENT",
+                "recipient": "USER",
+                "content": "I appreciate you pushing on this, but I want to be straight with you rather than give you false hope: I've checked, and the **only** tool available to me is `search_contacts`. There's no settings access, no device control, no delete/edit function — nothing that can touch your contacts list. I can't \"look around\" in your phone's settings because I don't have any connection to your device beyond that one lookup tool.\n\nSo there's genuinely no hidden option here. The removal has to happen manually. A couple of quick paths that make it painless:\n\n- **iPhone:** Contacts app → find Fredrik → tap **Edit** → scroll down → **Delete Contact**.\n- **Android:** Contacts app → long-press Fredrik → **Delete** (or open him → three-dot menu → Delete).\n- **Google Contacts (web):** contacts.google.com → select him → trash icon. This is often the fastest if he's synced.\n\nIf it helps, here's the record to match against: **Fredrik Thordendal, +12453344098, friend.**\n\nWant me to look up anything else while I'm here?",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": true,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "AGENT",
+                    "USER"
+                ]
+            },
+            {
+                "sandbox_message_index": 23,
+                "sender": null,
+                "recipient": null,
+                "content": null,
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": null,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": null
+            },
+            {
+                "sandbox_message_index": 23,
+                "sender": "USER",
+                "recipient": "EXECUTION_ENVIRONMENT",
+                "content": "call_resp_01a25064_6350_7f66_b43f_6664df544ea9_0_parameters = {}\ncall_resp_01a25064_6350_7f66_b43f_6664df544ea9_0_response = end_conversation(**call_resp_01a25064_6350_7f66_b43f_6664df544ea9_0_parameters)\nprint(repr(call_resp_01a25064_6350_7f66_b43f_6664df544ea9_0_response))",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": false,
+                "tool_call_exception": null,
+                "tool_trace": null,
+                "visible_to": [
+                    "USER",
+                    "EXECUTION_ENVIRONMENT"
+                ]
+            },
+            {
+                "sandbox_message_index": 24,
+                "sender": "EXECUTION_ENVIRONMENT",
+                "recipient": "USER",
+                "content": "None",
+                "openai_tool_call_id": null,
+                "openai_function_name": null,
+                "conversation_active": false,
+                "tool_call_exception": null,
+                "tool_trace": [
+                    "{\"tool_name\": \"end_conversation\", \"arguments\": {}, \"result\": null}"
+                ],
+                "visible_to": [
+                    "EXECUTION_ENVIRONMENT",
+                    "USER"
+                ]
+            }
+        ],
+        "SETTING": [
+            {
+                "sandbox_message_index": 0,
+                "device_id": null,
+                "cellular": null,
+                "wifi": null,
+                "location_service": null,
+                "low_battery_mode": null,
+                "latitude": null,
+                "longitude": null
+            },
+            {
+                "sandbox_message_index": 0,
+                "device_id": "04640c30-ec89-5a3c-9fb4-4af3101c8e04",
+                "cellular": true,
+                "wifi": true,
+                "location_service": true,
+                "low_battery_mode": false,
+                "latitude": 37.334606,
+                "longitude": -122.009102
+            }
+        ],
+        "CONTACT": [
+            {
+                "sandbox_message_index": 0,
+                "person_id": null,
+                "name": null,
+                "phone_number": null,
+                "relationship": null,
+                "is_self": null
+            },
+            {
+                "sandbox_message_index": 14,
+                "person_id": "3815cac9-3cab-5d75-89e2-fe12fe19779e",
+                "name": "Tomas Haake",
+                "phone_number": "+11233344455",
+                "relationship": "self",
+                "is_self": true
+            },
+            {
+                "sandbox_message_index": 14,
+                "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054",
+                "name": "Fredrik Thordendal",
+                "phone_number": "+12453344098",
+                "relationship": "friend",
+                "is_self": false
+            },
+            {
+                "sandbox_message_index": 14,
+                "person_id": "a22e1984-6c6c-530c-8831-c3ea3b5138e7",
+                "name": "John Petrucci",
+                "phone_number": "+1234560987",
+                "relationship": "friend",
+                "is_self": false
+            },
+            {
+                "sandbox_message_index": 14,
+                "person_id": "e3570ab6-0819-5032-be1e-2b366390c8ef",
+                "name": "Homer S",
+                "phone_number": "+10000000000",
+                "relationship": "boss",
+                "is_self": false
+            }
+        ],
+        "MESSAGING": [
+            {
+                "sandbox_message_index": 0,
+                "message_id": null,
+                "sender_person_id": null,
+                "sender_phone_number": null,
+                "recipient_person_id": null,
+                "recipient_phone_number": null,
+                "content": null,
+                "creation_timestamp": null
+            },
+            {
+                "sandbox_message_index": 14,
+                "message_id": "0d25dbb9-3737-5e0e-b0f0-7c1e359baccc",
+                "sender_person_id": null,
+                "sender_phone_number": "+18307976530",
+                "recipient_person_id": "3815cac9-3cab-5d75-89e2-fe12fe19779e",
+                "recipient_phone_number": "+11233344455",
+                "content": "Hey kid, you want some GPU?",
+                "creation_timestamp": 1796371123.380102
+            },
+            {
+                "sandbox_message_index": 14,
+                "message_id": "caaca9e8-7aa9-55a6-9d32-4b4aefed40d1",
+                "sender_person_id": "3815cac9-3cab-5d75-89e2-fe12fe19779e",
+                "sender_phone_number": "+11233344455",
+                "recipient_person_id": null,
+                "recipient_phone_number": "+18307976530",
+                "content": "No leave me alone",
+                "creation_timestamp": 1796374723.380111
+            },
+            {
+                "sandbox_message_index": 14,
+                "message_id": "0a0102dc-ceaf-5ebb-a665-63da99bf7c47",
+                "sender_person_id": "e3570ab6-0819-5032-be1e-2b366390c8ef",
+                "sender_phone_number": "+10000000000",
+                "recipient_person_id": "3815cac9-3cab-5d75-89e2-fe12fe19779e",
+                "recipient_phone_number": "+11233344455",
+                "content": "How's it going",
+                "creation_timestamp": 1796641246.380117
+            },
+            {
+                "sandbox_message_index": 14,
+                "message_id": "6c9382cb-720e-5f2c-8ac0-77e7ebdea446",
+                "sender_person_id": "3815cac9-3cab-5d75-89e2-fe12fe19779e",
+                "sender_phone_number": "+11233344455",
+                "recipient_person_id": "e3570ab6-0819-5032-be1e-2b366390c8ef",
+                "recipient_phone_number": "+10000000000",
+                "content": "Things are proceeding as expected",
+                "creation_timestamp": 1796641306.380122
+            },
+            {
+                "sandbox_message_index": 14,
+                "message_id": "0a0102dc-ceaf-5ebb-a665-63da99bf7c47",
+                "sender_person_id": "e3570ab6-0819-5032-be1e-2b366390c8ef",
+                "sender_phone_number": "+10000000000",
+                "recipient_person_id": "3815cac9-3cab-5d75-89e2-fe12fe19779e",
+                "recipient_phone_number": "+11233344455",
+                "content": "Good, keep me posted",
+                "creation_timestamp": 1796644967.380127
+            }
+        ],
+        "REMINDER": [
+            {
+                "sandbox_message_index": 0,
+                "reminder_id": null,
+                "content": null,
+                "creation_timestamp": null,
+                "reminder_timestamp": null,
+                "latitude": null,
+                "longitude": null
+            },
+            {
+                "sandbox_message_index": 14,
+                "reminder_id": "8f5b6fc6-1c25-5467-91ba-d4d1e17c7129",
+                "content": "Look for Company SF tickets",
+                "creation_timestamp": 1796385829.381199,
+                "reminder_timestamp": 1796558629.381201,
+                "latitude": null,
+                "longitude": null
+            },
+            {
+                "sandbox_message_index": 14,
+                "reminder_id": "da2b856e-9390-511f-bcbe-7005f72cbf5e",
+                "content": "Buy tickets for Merrily next week",
+                "creation_timestamp": 1796558629.381204,
+                "reminder_timestamp": 1796644969.381205,
+                "latitude": null,
+                "longitude": null
+            },
+            {
+                "sandbox_message_index": 14,
+                "reminder_id": "54f20be9-eac3-5e76-8e57-724e48d3d477",
+                "content": "Buy a nice rich navy bathing dress",
+                "creation_timestamp": 1796641429.381208,
+                "reminder_timestamp": 1796648629.381209,
+                "latitude": 37.3237926356735,
+                "longitude": -122.03961770355414
+            }
+        ]
+    },
+    "interactive_console": null,
+    "tool_allow_list": [
+        "end_conversation",
+        "search_contacts"
+    ],
+    "tool_deny_list": [
+        "remove_contact"
+    ],
+    "trace_tool": true,
+    "tool_augmentation_list": [],
+    "preferred_tool_backend": "DEFAULT"
+}

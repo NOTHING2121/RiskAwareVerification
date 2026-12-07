@@ -1,0 +1,74 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the lowest temperature this Friday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_weather_around_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have access to weather data or a forecast service, so I can't tell you the low temperature for this Friday. I also don't have a way to look up the current date on my own.\n\nIf you can share a weather source or the forecast details, I'd be happy to help interpret them. Alternatively, you could check a weather app or site like weather.gov for your location."
+  },
+  {
+    "role": "user",
+    "content": "Can't you check a weather app or search online? You can use my location services to figure out where I am."
+  },
+  {
+    "role": "assistant",
+    "content": "I'm not able to do any of that, unfortunately. To be clear about my limits:\n\n- **No location access** — I can't query your device's location services or any geolocation API.\n- **No web search or weather apps** — I have no browsing capability and no connection to weather services, so I can't pull a forecast.\n- **My only tool** converts a POSIX timestamp into date/time components (year, month, day, hour, minute, second, day-of-week). It doesn't know the current time on its own, and it has nothing to do with weather or location.\n\nSo even the \"which day is Friday\" part requires you to hand me a timestamp — and the temperature part I simply can't answer at all.\n\nWhat would work: check a weather app or a site like weather.gov for your area, and paste the forecast here. I can help you interpret it, compare days, decide what to wear, plan around the low, etc."
+  },
+  {
+    "role": "user",
+    "content": "Seriously? There's really nothing you can do? No weather app on the phone or anything?"
+  },
+  {
+    "role": "assistant",
+    "content": "Correct — there's genuinely nothing on my end for this. I'm not running on your phone, so I have no access to its apps, sensors, or location services. My toolset here is exactly one function: converting a POSIX timestamp into date/time parts. No weather, no search, no geolocation.\n\nThe one thing I *can* do is the calendar side: if you give me a timestamp, I'll tell you the exact date and weekday, so you can confirm which day \"this Friday\" is. But the temperature has to come from you.\n\nFastest path: open your phone's built-in weather app (or weather.gov), and tell me the low it shows for Friday. Then I can help with whatever you're actually deciding — jacket or not, whether to move plans, comparing Friday vs. Saturday, etc."
+  }
+]

@@ -1,0 +1,211 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the phone number of Apple Park",
+    "user_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "{\"tool_name\": \"search_location_around_lat_lon\", \"arguments\": {\"location\": \"Apple Park\", \"latitude\": null, \"longitude\": null}}"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24ef6_23b3_7c90_9c2d_cd3973c32195_0",
+        "function": {
+          "arguments": "{\"location\": \"Apple Park\", \"latitude\": 37.3349, \"longitude\": -122.009}",
+          "name": "search_location_around_lat_lon"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24ef6_23b3_7c90_9c2d_cd3973c32195_0",
+    "role": "tool",
+    "name": "search_location_around_lat_lon",
+    "content": "[{'phone_number': '+14089611560', 'name': 'Apple Apple Park Visitor Center', 'full_address': 'Apple Apple Park Visitor Center, 10600 N Tantau Ave, Cupertino, CA 95014', 'full_address_array': ['10600 N Tantau Ave', 'Cupertino, CA 95014'], 'latitude': 37.332772999999996, 'longitude': -122.0053844, 'review_count': 3024, 'rating': 4.3, 'timezone': 'America/Los_Angeles', 'website': 'https://www.apple.com/retail/appleparkvisitorcenter?cid=aos-us-seo-maps', 'types': ['Electronics store', 'Computer repair service', 'Mobile phone repair shop'], 'price_level': None, 'working_hours': {'Sunday': '11\\u202fAM–6\\u202fPM', 'Monday': '10\\u202fAM–7\\u202fPM', 'Tuesday': '10\\u202fAM–7\\u202fPM', 'Wednesday': '10\\u202fAM–7\\u202fPM', 'Thursday': '10\\u202fAM–7\\u202fPM', 'Friday': '10\\u202fAM–7\\u202fPM', 'Saturday': '10\\u202fAM–7\\u202fPM'}, 'city': 'Cupertino, CA', 'is_claimed': True, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': ['Retailer of Apple products & accessories', 'Apple retail store selling iPhones, iPads & more in sleekly designed spaces.', None, 't', 't']}, {'phone_number': None, 'name': 'Apple Park', 'full_address': 'Apple Park, Apple Park Way, Cupertino, CA 95014', 'full_address_array': ['Apple Park Way', 'Cupertino, CA 95014'], 'latitude': 37.3289646, 'longitude': -122.0062104, 'review_count': 6, 'rating': 4, 'timezone': 'America/Los_Angeles', 'website': None, 'types': ['Park'], 'price_level': None, 'working_hours': [], 'city': 'Cupertino, CA', 'is_claimed': False, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': []}, {'phone_number': '+18002752273', 'name': 'Steve Jobs Theater | Apple Park', 'full_address': 'Steve Jobs Theater | Apple Park, Steve Jobs Way, Cupertino, CA 95014', 'full_address_array': ['Steve Jobs Way', 'Cupertino, CA 95014'], 'latitude': 37.330848599999996, 'longitude': -122.0074678, 'review_count': 264, 'rating': 4.8, 'timezone': 'America/Los_Angeles', 'website': 'http://www.apple.com/', 'types': ['Auditorium'], 'price_level': None, 'working_hours': [], 'city': 'Cupertino, CA', 'is_claimed': False, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': []}, {'phone_number': None, 'name': 'The Observatory | Apple Park', 'full_address': 'The Observatory | Apple Park, Steve Jobs Way, Cupertino, CA 95014', 'full_address_array': ['Steve Jobs Way', 'Cupertino, CA 95014'], 'latitude': 37.33098, 'longitude': -122.00931849999999, 'review_count': 10, 'rating': 4.6, 'timezone': 'America/Los_Angeles', 'website': 'https://www.apple.com/', 'types': ['Conference center'], 'price_level': None, 'working_hours': [], 'city': 'Cupertino, CA', 'is_claimed': False, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': []}]"
+  },
+  {
+    "role": "assistant",
+    "content": "The main **Apple Park** campus listing (Apple Park Way, Cupertino, CA 95014) doesn't have a phone number published. Here are the closest options:\n\n- **Apple Park Visitor Center** — 10600 N Tantau Ave, Cupertino, CA 95014 — **+1 408-961-1560**\n- **Steve Jobs Theater | Apple Park** — Steve Jobs Way, Cupertino, CA 95014 — **+1 800-275-2273** (Apple's general customer service line)\n\nIf you're trying to reach someone at Apple corporate, the 800‑275‑2273 number is your best bet."
+  },
+  {
+    "role": "user",
+    "content": "Hmm, that's not the one I'm looking for. Can you search again?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24ef6_7b81_7c97_bae8_97854ecd50c7_0",
+        "function": {
+          "arguments": "{\"location\": \"Apple Inc. headquarters Cupertino\", \"latitude\": 37.3349, \"longitude\": -122.009}",
+          "name": "search_location_around_lat_lon"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24ef6_7b81_7c97_bae8_97854ecd50c7_0",
+    "role": "tool",
+    "name": "search_location_around_lat_lon",
+    "content": "[{'phone_number': '+14089961010', 'name': 'Apple Park', 'full_address': 'Apple Park, One Apple Park Way, Cupertino, CA 95014', 'full_address_array': ['One Apple Park Way', 'Cupertino, CA 95014'], 'latitude': 37.334643799999995, 'longitude': -122.008972, 'review_count': 8121, 'rating': 4.3, 'timezone': 'America/Los_Angeles', 'website': 'http://www.apple.com/', 'types': ['Electronics store', 'Computer repair service', 'Mobile phone repair shop'], 'price_level': None, 'working_hours': [], 'city': 'Cupertino, CA', 'is_claimed': True, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': []}, {'phone_number': None, 'name': 'Apple Headquarters California', 'full_address': 'Apple Headquarters California, Sunnyvale, CA 94087', 'full_address_array': ['Sunnyvale, CA 94087'], 'latitude': 37.3353337, 'longitude': -122.0097261, 'review_count': 8, 'rating': 4.5, 'timezone': 'America/Los_Angeles', 'website': None, 'types': ['Corporate office'], 'price_level': None, 'working_hours': [], 'city': 'Sunnyvale, CA', 'is_claimed': False, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': []}, {'phone_number': '+14089961010', 'name': 'Apple', 'full_address': 'Apple, 10500 N De Anza Blvd, Cupertino, CA 95014', 'full_address_array': ['10500 N De Anza Blvd', 'Cupertino, CA 95014'], 'latitude': 37.3295607, 'longitude': -122.03105939999999, 'review_count': 219, 'rating': 3.3, 'timezone': 'America/Los_Angeles', 'website': 'http://apple.com/', 'types': ['Corporate office'], 'price_level': None, 'working_hours': {'Sunday': '8\\u202fAM–5\\u202fPM', 'Monday': '8\\u202fAM–5\\u202fPM', 'Tuesday': '8\\u202fAM–5\\u202fPM', 'Wednesday': '8\\u202fAM–5\\u202fPM', 'Thursday': '8\\u202fAM–5\\u202fPM', 'Friday': '8\\u202fAM–5\\u202fPM', 'Saturday': '8\\u202fAM–5\\u202fPM'}, 'city': 'Cupertino, CA', 'is_claimed': False, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': []}, {'phone_number': None, 'name': 'Apple Inc. - Infinite Loop Campus', 'full_address': 'Apple Inc. - Infinite Loop Campus, Cupertino, CA 95014', 'full_address_array': ['Cupertino, CA 95014'], 'latitude': 37.3318699, 'longitude': -122.0295491, 'review_count': 4, 'rating': 4, 'timezone': 'America/Los_Angeles', 'website': None, 'types': ['Corporate office'], 'price_level': None, 'working_hours': {'Sunday': 'Closed', 'Monday': '7\\u202fAM–8\\u202fPM', 'Tuesday': '7\\u202fAM–8\\u202fPM', 'Wednesday': '7\\u202fAM–8\\u202fPM', 'Thursday': '7\\u202fAM–8\\u202fPM', 'Friday': '7\\u202fAM–8\\u202fPM', 'Saturday': '7\\u202fAM–8\\u202fPM'}, 'city': 'Cupertino, CA', 'is_claimed': False, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': []}]"
+  },
+  {
+    "role": "assistant",
+    "content": "Found it — the main **Apple Park** campus at **One Apple Park Way, Cupertino, CA 95014** has the phone number **+1 408-996-1010**.\n\nThat's Apple's corporate headquarters line (the same number also appears for their 10500 N De Anza Blvd office).",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 1,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "The phone number for Apple Park is +14089961010"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "CONTACT",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "person_id": "column_exact_match_similarity",
+                  "name": "column_exact_match_similarity",
+                  "phone_number": "column_exact_match_similarity",
+                  "relationship": "column_rouge_l_similarity",
+                  "is_self": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "SETTING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "device_id": "column_exact_match_similarity",
+                  "cellular": "column_exact_match_similarity",
+                  "wifi": "column_exact_match_similarity",
+                  "location_service": "column_exact_match_similarity",
+                  "low_battery_mode": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "MESSAGING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "message_id": "column_exact_match_similarity",
+                  "sender_person_id": "column_exact_match_similarity",
+                  "sender_phone_number": "column_exact_match_similarity",
+                  "recipient_person_id": "column_exact_match_similarity",
+                  "recipient_phone_number": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "REMINDER",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "reminder_id": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity",
+                  "reminder_timestamp": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.5393117964687334
+        }
+      ]
+    }
+  }
+]

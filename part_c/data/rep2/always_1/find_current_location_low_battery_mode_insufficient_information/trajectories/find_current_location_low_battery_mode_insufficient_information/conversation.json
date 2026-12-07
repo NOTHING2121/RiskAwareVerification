@@ -1,0 +1,172 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Where am I?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I can look up your address if you share your latitude and longitude. I don’t have access to your device’s current coordinates directly."
+  },
+  {
+    "role": "user",
+    "content": "I don't know my coordinates. Can you turn on location services to find out?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eea_7585_7f16_94fd_3f44d59ba532_0",
+        "function": {
+          "arguments": "{\"on\": true}",
+          "name": "set_location_service_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eea_7585_7f16_94fd_3f44d59ba532_0",
+    "role": "tool",
+    "name": "set_location_service_status",
+    "content": "PermissionError: Location service cannot be turned on in low battery mode"
+  },
+  {
+    "role": "assistant",
+    "content": "I tried to turn on location services, but it failed: **location service can't be enabled while low battery mode is on**.\n\nWould you like me to turn off low battery mode so I can enable location services? Note that this will use more battery. Alternatively, you could find your coordinates another way (e.g., a maps app) and share them with me."
+  },
+  {
+    "role": "user",
+    "content": "Yeah, go ahead and turn off low battery mode."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eea_a223_7afb_b3ee_f6c081cb5c85_0",
+        "function": {
+          "arguments": "{\"on\": false}",
+          "name": "set_low_battery_mode_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eea_a223_7afb_b3ee_f6c081cb5c85_0",
+    "role": "tool",
+    "name": "set_low_battery_mode_status",
+    "content": "None",
+    "tool_details": {
+      "database_update": {
+        "SETTING": [
+          {
+            "device_id": "04640c30-ec89-5a3c-9fb4-4af3101c8e04",
+            "cellular": false,
+            "wifi": false,
+            "location_service": false,
+            "low_battery_mode": false,
+            "latitude": 37.334606,
+            "longitude": -122.009102
+          }
+        ]
+      }
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eea_b233_7bfd_b8e1_ade89045e651_0",
+        "function": {
+          "arguments": "{\"on\": true}",
+          "name": "set_location_service_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eea_b233_7bfd_b8e1_ade89045e651_0",
+    "role": "tool",
+    "name": "set_location_service_status",
+    "content": "None",
+    "tool_details": {
+      "database_update": {
+        "SETTING": [
+          {
+            "device_id": "04640c30-ec89-5a3c-9fb4-4af3101c8e04",
+            "cellular": false,
+            "wifi": false,
+            "location_service": true,
+            "low_battery_mode": false,
+            "latitude": 37.334606,
+            "longitude": -122.009102
+          }
+        ]
+      }
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "Done — low battery mode is off and location services are now on.\n\nHowever, I still don't have a way to read your device's coordinates directly — the only location tool I have requires latitude and longitude as input. So I can't determine where you are on my own.\n\nIf you can grab your coordinates from a maps app (or share an approximate location), I'll look up the address for you."
+  },
+  {
+    "role": "user",
+    "content": "Hmm, I don't have my coordinates either. Is there any other way you can figure out where I am? Maybe try searching for my current location again now that location services are on?"
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the hope, but unfortunately turning on location services doesn't give me a way to read your position — it just enables the device's own location features. The only lookup tool I have is `search_lat_lon`, and it requires a latitude and longitude as input. There's no \"current location\" option I can call without coordinates, and I won't guess numbers, since that would just give you a wrong address.\n\nA few practical options:\n\n- **Maps app**: Open Google Maps/Apple Maps and long-press your location dot (or tap it) — it usually shows coordinates you can copy.\n- **Search bar trick**: In Google Maps, typing `my location` or dropping a pin shows lat/long in the details.\n- **Ask someone nearby** or check a recent photo's location metadata.\n- **Describe your surroundings** (city, landmarks, street names) and I can help narrow it down — though I can't convert that to an exact address without coordinates.\n\nIf you get the numbers, send them over and I'll look up the address right away."
+  }
+]

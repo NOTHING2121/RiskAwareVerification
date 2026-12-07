@@ -1,0 +1,90 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What city am I in?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to help you figure out what city you're in! However, I need your location coordinates to do that. Could you please provide me with your latitude and longitude?"
+  },
+  {
+    "role": "user",
+    "content": "I don't know my coordinates. Can you use my location services to find out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm not able to access your device's location services or GPS — I don't have any way to detect where you are automatically. The only tool I have works in the opposite direction: it takes latitude and longitude coordinates and tells you the corresponding address/city.\n\nHere are a few easy ways to find your coordinates yourself:\n\n- **On iPhone:** Open the **Compass** app — your coordinates appear at the bottom of the screen.\n- **On Android:** Open **Google Maps**, tap and hold your location (the blue dot), and the coordinates will appear in the search bar or info panel.\n- **On a computer:** Go to **Google Maps**, right-click your location on the map, and select the coordinates that pop up (they'll be copied to your clipboard).\n\nOnce you have your latitude and longitude, just share them with me and I'll tell you what city you're in!"
+  },
+  {
+    "role": "user",
+    "content": "Can you turn on my location services and check from there?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry, but no — I can't do that. I have no ability to control your device, turn on location services, or access your GPS in any way. I'm a text-based assistant with a single tool that only works one direction: it takes latitude and longitude coordinates *you* provide and returns the corresponding city.\n\nSo the process has to start with you getting your coordinates from your device. A few quick options:\n\n- **iPhone:** Open the **Compass** app — coordinates show at the bottom.\n- **Android:** Open **Google Maps**, tap and hold your location, and the coordinates appear.\n- **Computer:** In **Google Maps**, right-click your spot on the map and select the coordinates to copy them.\n\nOnce you paste those numbers here, I'll gladly tell you what city you're in."
+  },
+  {
+    "role": "user",
+    "content": "I really don't know how to find my coordinates. Are you sure you can't check my location?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sure — I genuinely can't check your location. I have no access to your device, your GPS, your location services, or any account that would reveal where you are. The only thing I can do is take coordinates *you* give me and look up the city. There's no way for me to start that process from my end.\n\nI know that's frustrating. Let me make it as easy as possible — **what kind of device are you using?** (iPhone, Android, Mac, Windows PC, etc.) Tell me that and I'll give you exact, step-by-step instructions for your specific device.\n\nIn the meantime, here's the simplest method for each:\n\n- **iPhone:** Open the built-in **Compass** app → your coordinates are shown at the bottom of the screen.\n- **Android:** Open **Google Maps** → tap and hold the blue dot showing your location → coordinates appear at the top.\n- **Any computer:** Open **Google Maps** in a browser → right-click your location on the map → click the coordinates that appear to copy them.\n\nIf you'd rather not deal with coordinates at all, another option: just tell me a nearby landmark, street intersection, or address you can see, and I can help you work out roughly where you are from that. What device are you on?"
+  },
+  {
+    "role": "user",
+    "content": "I'm on my phone."
+  },
+  {
+    "role": "assistant",
+    "content": "Great — that helps! Since I don't know whether it's an iPhone or an Android, here are the simplest steps for each. Just follow the one that matches your phone:\n\n**If you have an iPhone:**\n1. Open the **Compass** app (it's built in — search \"Compass\" if you don't see it).\n2. Your latitude and longitude appear at the bottom of the screen.\n3. Read me those two numbers (or type them here).\n\n**If you have an Android:**\n1. Open the **Google Maps** app.\n2. Tap and hold on the **blue dot** that shows where you are.\n3. A pin drops and the coordinates appear at the top of the screen — tap them to copy.\n4. Paste them here.\n\n**If you're not sure which phone you have**, or can't find those apps, an even easier route:\n- Open **Google Maps** (works on any phone), tap the **blue dot** for your location, and look for the coordinates — or just tell me the **name of a nearby landmark, store, or street** you can see, and I'll help you figure out roughly where you are.\n\nWhich type of phone is it — iPhone or Android?"
+  }
+]

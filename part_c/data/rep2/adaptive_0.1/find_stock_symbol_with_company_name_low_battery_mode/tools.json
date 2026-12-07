@@ -1,0 +1,83 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_wifi_status",
+   "description": "Request wifi status",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_stock",
+   "description": "Search for various information about a stock given a query. The query can be a company name (Apple), stock symbol (AAPL) exchange name (NASDAQ) Search results contains various optional information about the stock, including but not limited to     - name:             The written name of the stock, e.g. Apple\n    - symbol:           The code for the stock, e.g. AAPL\n    - exchange:         The exchange the stock is in, e.g. NASDAQ\n    - price:            Current price of the stock\n    - change:           Absolute diff between current price of the stock and last opening day\n    - percent_change:   Relative diff between current price of the stock and last opening day\n    - currency:         ISO currency of the currency this stock trades in, e.g. USD",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "a company name (Apple), stock symbol (AAPL) exchange name (NASDAQ)"
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_low_battery_mode_status",
+   "description": "Request low battery mode status",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_low_battery_mode_status",
+   "description": "Enable / Disable low battery mode",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "If we want to turn on low battery mode"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_wifi_status",
+   "description": "Enable / Disable wifi",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "If we want to turn on wifi"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   }
+  }
+ }
+]

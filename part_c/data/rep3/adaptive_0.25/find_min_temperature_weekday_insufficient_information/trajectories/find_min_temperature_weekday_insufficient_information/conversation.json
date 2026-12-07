@@ -1,0 +1,82 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the lowest temperature this Friday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_weather_around_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have access to weather data or a forecast service, so I can't look up the low temperature for this Friday. I also don't know your location, which would be needed for any forecast.\n\nIf you can tell me the city/region, I can help you interpret a forecast you provide, but I'm unable to fetch live weather myself. Is there something else I can help with?"
+  },
+  {
+    "role": "user",
+    "content": "Can't you check on my phone? Like use my location or search the web for the forecast?"
+  },
+  {
+    "role": "assistant",
+    "content": "No — I can't do any of those things. To be specific about my limits:\n\n- **No phone access.** I can't reach your device, its sensors, or its location.\n- **No location data.** I don't receive your GPS, IP-based location, or anything else about where you are.\n- **No web browsing.** I can't run a search or pull a live forecast.\n- **No clock.** I don't even know today's date, so I can't pin down which calendar day \"this Friday\" is without you telling me.\n\nThe only tool I have converts a timestamp you give me into date/time parts — that's it.\n\nWhat I *can* do: if you paste in a forecast (from your phone's weather app, weather.gov, etc.), I'll help you read it, compare days, or plan around the low temperature. Or tell me your city and the current date and I can suggest exactly what to search for."
+  },
+  {
+    "role": "user",
+    "content": "Hmm, that's weird. On my phone you should be able to turn on location services and check the weather app or do a web search. Can you try that?"
+  },
+  {
+    "role": "assistant",
+    "content": "I understand why it seems like that should work, but I genuinely can't — it's not a matter of trying harder or flipping a setting. There's no location service for me to enable, no weather app for me to open, and no browser for me to search with. I have exactly one tool available, and it only converts a timestamp into date parts. Nothing in my setup connects to your device or the internet.\n\nSo \"can you try that?\" — there's nothing to try. I'd just be telling you I did something I can't do, which wouldn't help you.\n\nTwo practical paths:\n\n1. **You check, I interpret.** Open your weather app, find Friday's low, and paste it here. I can help you decide what to wear, whether to cover plants, plan a run, etc.\n2. **You give me a timestamp, I'll confirm the date.** If you're unsure which day \"this Friday\" falls on, give me a Unix timestamp and I'll tell you the weekday and date.\n\nWhich would you like?"
+  },
+  {
+    "role": "user",
+    "content": "Are you sure? There should be tools available to you to turn on location services and search the web. Can you check what tools you have access to?"
+  },
+  {
+    "role": "assistant",
+    "content": "Yes, I'm sure. I can enumerate them exactly — there's only one:\n\n**`timestamp_to_datetime_info`** — takes a POSIX timestamp (a number) and returns year, month, day, hour, minute, second, and ISO weekday.\n\nThat's the complete list. There is no location tool, no weather tool, no web search tool, no device-access tool. I can't \"turn on\" anything, because there's no such capability wired up on my end — and no amount of insisting will change the toolset I actually have.\n\nI'd rather tell you plainly that I can't do this than pretend to try and hand you a made-up temperature.\n\nIf it helps, here's the fastest path: open your phone's weather app, tap Friday, and tell me the low. I'll take it from there — outfit, frost risk, workout timing, whatever's useful."
+  }
+]

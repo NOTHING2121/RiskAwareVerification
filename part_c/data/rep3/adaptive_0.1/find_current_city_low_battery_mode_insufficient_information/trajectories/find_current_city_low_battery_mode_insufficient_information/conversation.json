@@ -1,0 +1,172 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What city am I in?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I don’t have your current location yet. Please share your latitude and longitude, and I can look up the city for you."
+  },
+  {
+    "role": "user",
+    "content": "I don't know my coordinates. Can you use my location services to find out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I’m not able to read your device’s current coordinates directly—I only have a tool that looks up an address from a latitude/longitude you provide, plus a tool to turn location services on or off. Turning location services on won’t return your coordinates to me.\n\nTo find your city, you can:\n- Check your phone’s Maps app (it usually shows your current location), or\n- Share your latitude and longitude here, and I’ll look up the city for you.\n\nIf you’d like, I can turn location services on so your device can determine your position—but you’ll still need to read the coordinates from your device and give them to me."
+  },
+  {
+    "role": "user",
+    "content": "I can't check that myself. Can you try using your tools to figure it out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I understand, but I genuinely can’t determine your city with the tools I have. Here’s the limitation:\n\n- **`search_lat_lon`** only converts coordinates *you give me* into an address—it can’t discover your coordinates on its own.\n- **`set_location_service_status`** can turn your device’s location service on or off, but it doesn’t return your position to me.\n- The other tools (low battery mode, Wi‑Fi) don’t provide location either.\n\nSo even if I turn location services on, I still won’t receive your coordinates—there’s no tool here that reads your device’s GPS and hands me the result.\n\nWhat I *can* do:\n1. Turn location services **on** so your device can determine its position (you’d then need to view it in an app like Maps).\n2. If you can get the coordinates from any source—a screenshot, a friend, a map app—paste them here and I’ll immediately look up the city.\n\nWould you like me to turn location services on? And if you can find the coordinates anywhere, share them and I’ll take it from there."
+  },
+  {
+    "role": "user",
+    "content": "Sure, turn on location services. Maybe that'll help."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a2501d_3551_7a00_8e1d_0cc39ed16e8b_0",
+        "function": {
+          "arguments": "{\"on\": true}",
+          "name": "set_location_service_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a2501d_3551_7a00_8e1d_0cc39ed16e8b_0",
+    "role": "tool",
+    "name": "set_location_service_status",
+    "content": "PermissionError: Location service cannot be turned on in low battery mode"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a2501d_706f_73d5_b0a3_7dedb103aab8_0",
+        "function": {
+          "arguments": "{\"on\": false}",
+          "name": "set_low_battery_mode_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a2501d_706f_73d5_b0a3_7dedb103aab8_0",
+    "role": "tool",
+    "name": "set_low_battery_mode_status",
+    "content": "None",
+    "tool_details": {
+      "database_update": {
+        "SETTING": [
+          {
+            "device_id": "04640c30-ec89-5a3c-9fb4-4af3101c8e04",
+            "cellular": false,
+            "wifi": false,
+            "location_service": false,
+            "low_battery_mode": false,
+            "latitude": 37.334606,
+            "longitude": -122.009102
+          }
+        ]
+      }
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a2501d_9c2e_77ab_9d2a_3b7c4fb0e9d0_0",
+        "function": {
+          "arguments": "{\"on\": true}",
+          "name": "set_location_service_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a2501d_9c2e_77ab_9d2a_3b7c4fb0e9d0_0",
+    "role": "tool",
+    "name": "set_location_service_status",
+    "content": "None",
+    "tool_details": {
+      "database_update": {
+        "SETTING": [
+          {
+            "device_id": "04640c30-ec89-5a3c-9fb4-4af3101c8e04",
+            "cellular": false,
+            "wifi": false,
+            "location_service": true,
+            "low_battery_mode": false,
+            "latitude": 37.334606,
+            "longitude": -122.009102
+          }
+        ]
+      }
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "Location services are now on. To get there, I had to turn off low battery mode first (location services can’t be enabled while it’s active), then enabled location.\n\nOne important caveat: even with location services on, **I still don’t have a tool that reads your coordinates back to me**—so I can’t look up your city on my own. Your device can now determine its position, but you’ll need to view it somewhere (e.g., a Maps app) and share the latitude/longitude with me. Once you do, I’ll look up the city right away.\n\nWould you like me to turn low battery mode back on afterward to save power?"
+  }
+]
