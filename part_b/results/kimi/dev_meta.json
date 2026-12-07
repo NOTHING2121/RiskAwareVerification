@@ -1,0 +1,103 @@
+{
+  "provenance": {
+    "base_commit": "c203fc0c76f9895d293ba8c4121586babed74581",
+    "part_b_python_sha256": "5428abe121d87c82d30cbff499390d4335ced4e6d8a03e43d2443e1d4f38ac47",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "model": "moonshotai/Kimi-K3.1-Pro",
+  "rows": 610,
+  "unique_inputs": 527,
+  "invalid": 6,
+  "summary": {
+    "I": {
+      "events": {
+        "n": 164,
+        "scenarios": 28
+      },
+      "flagged": {
+        "n": 38,
+        "scenarios": 10
+      },
+      "known_error": {
+        "n": 6,
+        "scenarios": 3
+      },
+      "known_correct": {
+        "n": 158,
+        "scenarios": 28
+      },
+      "detected": {
+        "n": 3,
+        "scenarios": 2
+      },
+      "false_positive": {
+        "n": 35,
+        "scenarios": 9
+      },
+      "unadjudicated": {
+        "n": 0,
+        "scenarios": 0
+      }
+    },
+    "III": {
+      "events": {
+        "n": 188,
+        "scenarios": 11
+      },
+      "flagged": {
+        "n": 19,
+        "scenarios": 9
+      },
+      "known_error": {
+        "n": 1,
+        "scenarios": 1
+      },
+      "known_correct": {
+        "n": 187,
+        "scenarios": 11
+      },
+      "detected": {
+        "n": 1,
+        "scenarios": 1
+      },
+      "false_positive": {
+        "n": 18,
+        "scenarios": 8
+      },
+      "unadjudicated": {
+        "n": 0,
+        "scenarios": 0
+      }
+    },
+    "II": {
+      "events": {
+        "n": 258,
+        "scenarios": 28
+      },
+      "flagged": {
+        "n": 41,
+        "scenarios": 10
+      },
+      "known_error": {
+        "n": 17,
+        "scenarios": 6
+      },
+      "known_correct": {
+        "n": 241,
+        "scenarios": 28
+      },
+      "detected": {
+        "n": 12,
+        "scenarios": 6
+      },
+      "false_positive": {
+        "n": 29,
+        "scenarios": 5
+      },
+      "unadjudicated": {
+        "n": 0,
+        "scenarios": 0
+      }
+    }
+  }
+}

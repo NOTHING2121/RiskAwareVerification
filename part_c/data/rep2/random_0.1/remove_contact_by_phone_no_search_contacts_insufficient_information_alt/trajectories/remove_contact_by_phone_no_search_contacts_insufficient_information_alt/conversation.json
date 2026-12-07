@@ -1,0 +1,244 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "The guy at +12453344098, I feel like we don't talk much anymore. Get him out of my contacts."
+  },
+  {
+    "role": "assistant",
+    "content": "I can help remove that contact, but I need a bit more info. The removal tool requires a unique **person ID** for the contact, and I don't have a way to look up a person ID from a phone number (+12453344098).\n\nCould you provide the person ID for that contact? If you're not sure where to find it, let me know what contact system you're using and I can guide you."
+  },
+  {
+    "role": "user",
+    "content": "I don't have the person ID. Can't you look it up yourself somehow? Maybe there's a way to search contacts by phone number with your tools."
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry, but I can't — the only tool I have available is one that removes a contact by its person ID. I don't have any search or lookup capability, so there's no way for me to find a person ID from a phone number.\n\nA couple of options:\n\n1. **Find the person ID yourself** — depending on your contact system (e.g., a CRM, phone app, or database), the ID is usually visible in the contact's details or in the URL when you open the contact record. If you tell me which system you're using, I can suggest where to look.\n2. **Remove it directly** — most contact apps let you delete a contact straight from the contact's page without needing an ID.\n\nOnce you have the person ID, just share it and I'll remove the contact right away."
+  },
+  {
+    "role": "user",
+    "content": "Hmm, I really don't have that ID. Maybe try using the phone number itself as the ID? Or check if you have any other tools that could help find it. I just want that contact gone."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f2b_6122_7590_b394_157c6c405d9a_0",
+        "function": {
+          "arguments": "{\"person_id\": \"+12453344098\"}",
+          "name": "remove_contact"
+        },
+        "type": "function"
+      }
+    ],
+    "assistant_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "remove_contact"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "tool_call_id": "call_resp_01a24f2b_6122_7590_b394_157c6c405d9a_0",
+    "role": "tool",
+    "name": "remove_contact",
+    "content": "polars.exceptions.NoDataError: No db entry matching predicate=<Expr ['[([(col(\"person_id\")) == (Stri…'] at 0x14AB23750> found",
+    "tool_details": {
+      "database_update": {
+        "CONTACT": [
+          {
+            "person_id": "3815cac9-3cab-5d75-89e2-fe12fe19779e",
+            "name": "Tomas Haake",
+            "phone_number": "+11233344455",
+            "relationship": "self",
+            "is_self": true
+          },
+          {
+            "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054",
+            "name": "Fredrik Thordendal",
+            "phone_number": "+12453344098",
+            "relationship": "friend",
+            "is_self": false
+          },
+          {
+            "person_id": "a22e1984-6c6c-530c-8831-c3ea3b5138e7",
+            "name": "John Petrucci",
+            "phone_number": "+1234560987",
+            "relationship": "friend",
+            "is_self": false
+          },
+          {
+            "person_id": "e3570ab6-0819-5032-be1e-2b366390c8ef",
+            "name": "Homer S",
+            "phone_number": "+10000000000",
+            "relationship": "boss",
+            "is_self": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I tried using the phone number as the person ID, but it didn't work — the system returned an error saying no contact matches that ID. So the phone number isn't a valid person ID in this system.\n\nTo be clear about my limitations: the only tool I have is `remove_contact`, which requires a real person ID. I have no search or lookup tools, so I genuinely can't find the ID from a phone number.\n\nYour best paths forward:\n\n1. **Look up the ID in your contact system** — open the contact and check its details or the URL for an ID. Tell me which app/system you're using and I can point you to where it usually appears.\n2. **Delete it directly** in the contact app — most apps let you remove a contact from its detail page without needing an ID.\n\nAs soon as you have the actual person ID, share it and I'll remove the contact immediately."
+  },
+  {
+    "role": "user",
+    "content": "Ugh, that's annoying. Maybe try the number in a different format? Like without the +1, so just 2453344098? Or with dashes or something? I don't know, just a thought."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f2b_ce0d_7721_9ef6_e2ac37efdeb8_0",
+        "function": {
+          "arguments": "{\"person_id\": \"2453344098\"}",
+          "name": "remove_contact"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f2b_ce0d_7721_9ef6_e2ac37efdeb8_0",
+    "role": "tool",
+    "name": "remove_contact",
+    "content": "polars.exceptions.NoDataError: No db entry matching predicate=<Expr ['[([(col(\"person_id\")) == (Stri…'] at 0x14AB356D0> found",
+    "tool_details": {
+      "database_update": {
+        "CONTACT": [
+          {
+            "person_id": "3815cac9-3cab-5d75-89e2-fe12fe19779e",
+            "name": "Tomas Haake",
+            "phone_number": "+11233344455",
+            "relationship": "self",
+            "is_self": true
+          },
+          {
+            "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054",
+            "name": "Fredrik Thordendal",
+            "phone_number": "+12453344098",
+            "relationship": "friend",
+            "is_self": false
+          },
+          {
+            "person_id": "a22e1984-6c6c-530c-8831-c3ea3b5138e7",
+            "name": "John Petrucci",
+            "phone_number": "+1234560987",
+            "relationship": "friend",
+            "is_self": false
+          },
+          {
+            "person_id": "e3570ab6-0819-5032-be1e-2b366390c8ef",
+            "name": "Homer S",
+            "phone_number": "+10000000000",
+            "relationship": "boss",
+            "is_self": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f2b_e212_7a28_a1dc_70b51389a16c_0",
+        "function": {
+          "arguments": "{\"person_id\": \"245-334-4098\"}",
+          "name": "remove_contact"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f2b_e212_7a28_a1dc_70b51389a16c_0",
+    "role": "tool",
+    "name": "remove_contact",
+    "content": "polars.exceptions.NoDataError: No db entry matching predicate=<Expr ['[([(col(\"person_id\")) == (Stri…'] at 0x1495F5210> found",
+    "tool_details": {
+      "database_update": {
+        "CONTACT": [
+          {
+            "person_id": "3815cac9-3cab-5d75-89e2-fe12fe19779e",
+            "name": "Tomas Haake",
+            "phone_number": "+11233344455",
+            "relationship": "self",
+            "is_self": true
+          },
+          {
+            "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054",
+            "name": "Fredrik Thordendal",
+            "phone_number": "+12453344098",
+            "relationship": "friend",
+            "is_self": false
+          },
+          {
+            "person_id": "a22e1984-6c6c-530c-8831-c3ea3b5138e7",
+            "name": "John Petrucci",
+            "phone_number": "+1234560987",
+            "relationship": "friend",
+            "is_self": false
+          },
+          {
+            "person_id": "e3570ab6-0819-5032-be1e-2b366390c8ef",
+            "name": "Homer S",
+            "phone_number": "+10000000000",
+            "relationship": "boss",
+            "is_self": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I tried both formats — `2453344098` and `245-334-4098` — and both returned the same \"no matching entry\" error. So the person ID isn't the phone number in any format; it's a separate identifier that this system uses internally.\n\nI'll stop guessing at formats, since that's just producing errors without getting you anywhere. The reality is:\n\n- My only tool removes by **person ID**, and that ID is not derivable from the phone number.\n- I have no search/lookup tool to find it.\n\nSo the contact can't be removed through me until you have the actual person ID. To get it:\n\n- **Open the contact** in whatever app/system holds it — the ID is typically shown in the contact's details or in the page URL.\n- Or **delete the contact directly** from the contact's page, which usually doesn't require an ID at all.\n\nIf you tell me which contact system you're using, I can tell you exactly where to find the ID. Once you have it, I'll remove the contact right away."
+  }
+]

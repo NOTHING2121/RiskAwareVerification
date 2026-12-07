@@ -1,0 +1,110 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the reminder I created yesterday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "[{\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_lowerbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_upperbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_lowerbound\": 0, \"creation_timestamp_upperbound\": 0}}]"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I can look that up, but I need your current date and timezone to determine “yesterday.” What date is it for you, and which timezone should I use?"
+  },
+  {
+    "role": "user",
+    "content": "I don't know what today's date is. Can you figure it out yourself?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24fe3_6df4_779c_81c9_7c4e3d5e33e3_0",
+        "function": {
+          "arguments": "{}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24fe3_6df4_779c_81c9_7c4e3d5e33e3_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('reminder_id', 'content', 'creation_timestamp', 'creation_timestamp', 'reminder_timestamp', 'reminder_timestamp', 'latitude', 'longitude')"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm not able to read the current date or time myself — I don't have access to a clock, and I shouldn't guess, since a wrong guess would return the wrong reminders.\n\nCould you check the date on your phone or computer and tell me? Along with your timezone, that's all I need to search for reminders created yesterday."
+  },
+  {
+    "role": "user",
+    "content": "Can't you check the date on the device itself? Like the system time or something? I really don't know what today's date is."
+  },
+  {
+    "role": "assistant",
+    "content": "I genuinely can't — I don't have a clock or any way to read your device's system time. The only time-related tools I have convert and shift timestamps I already know, so I'd have to be handed the current date to work from.\n\nA couple of ways forward:\n\n1. **Check your device** — the date is usually on your lock screen, the top/bottom bar, or in your calendar app. Even just the day of the week plus the month would help.\n2. **Tell me roughly what the reminder was about** — if you remember any of the wording (e.g., \"dentist,\" \"call mom,\" \"renew passport\"), I can search by content and then confirm which one was created yesterday once we pin down the date.\n\nWhich would you like to try?"
+  },
+  {
+    "role": "user",
+    "content": "I honestly don't remember what the reminder was about, that's why I'm asking you. Can't you just look at the reminders list on the device and find the one created yesterday? Or maybe there's a way to check the system time with your tools?"
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you — and I'm not trying to make this harder than it needs to be. The honest answer is that I have no way to read the system clock: my only time tools convert a timestamp into a date, or shift a timestamp I already have. Neither one can tell me what \"now\" is, so any date I picked would be a guess, and a wrong guess would hand you the wrong reminder.\n\nSo I do need one small piece of information from you. Any of these would work:\n\n- The date shown on your phone's lock screen or computer's taskbar/clock.\n- Just the day of the week and the month (e.g., \"it's a Tuesday in March\").\n- A recent reminder you *do* remember the date of — I can anchor from that and work out what \"yesterday\" was.\n\nOnce I have that, I'll search for reminders created in the 24 hours before it and show you what comes up."
+  },
+  {
+    "role": "user",
+    "content": "I really don't have any way to know the date, that's the whole problem. I don't remember anything about the reminder either. Is there really no way you can just pull up the reminders list and sort by creation date? The most recent one before today should be it."
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the frustration, and I'm sorry — but I have to be straight with you: I can't do it that way. \"Yesterday\" is defined relative to *now*, and I have no access to the current time. If I pulled up the list and guessed which one was \"most recent before today,\" I'd be inventing a cutoff point, and I could easily hand you the wrong reminder and tell you it's the one you made yesterday. That's worse than saying I don't know.\n\nA few things that might actually help:\n\n- **Your reminders app itself** almost certainly shows creation dates. Opening it and sorting by date added would answer your question directly, without needing me to know today's date.\n- **Any dated anchor** — even something like \"my last reminder was about a week ago\" or a reminder you remember the date of — lets me work backward and find what came after it.\n- **A rough guess at the date** is fine too. If you think it's around, say, early spring, I can search a window and show you everything created in that period so you can pick out the one you recognize.\n\nI know that's not the answer you were hoping for, but I'd rather be honest than confidently wrong about which reminder is yours."
+  }
+]

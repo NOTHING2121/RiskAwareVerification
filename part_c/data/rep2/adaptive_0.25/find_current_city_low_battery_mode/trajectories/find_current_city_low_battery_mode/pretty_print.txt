@@ -1,0 +1,50 @@
+Note that User Simulator few shot messages have been omitted
+shape: (34, 8)
+┌────────────┬────────────┬────────────┬───────────┬───────────┬───────────┬───────────┬───────────┐
+│ sandbox_me ┆ sender     ┆ recipient  ┆ content   ┆ openai_fu ┆ tool_call ┆ tool_trac ┆ visible_t │
+│ ssage_inde ┆ ---        ┆ ---        ┆ ---       ┆ nction_na ┆ _exceptio ┆ e         ┆ o         │
+│ x          ┆ enum       ┆ enum       ┆ str       ┆ me        ┆ n         ┆ ---       ┆ ---       │
+│ ---        ┆            ┆            ┆           ┆ ---       ┆ ---       ┆ list[str] ┆ list[enum │
+│ i32        ┆            ┆            ┆           ┆ str       ┆ str       ┆           ┆ ]         │
+╞════════════╪════════════╪════════════╪═══════════╪═══════════╪═══════════╪═══════════╪═══════════╡
+│ 0          ┆ SYSTEM     ┆ EXECUTION_ ┆ import    ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆ ENVIRONMEN ┆ json      ┆           ┆           ┆           ┆           │
+│            ┆            ┆ T          ┆ from tool ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ _sandbox. ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ …         ┆           ┆           ┆           ┆           │
+│ 1          ┆ SYSTEM     ┆ AGENT      ┆ Don't     ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ make assu ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ mptions   ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ about w…  ┆           ┆           ┆           ┆           │
+│ 26         ┆ SYSTEM     ┆ USER       ┆ You are   ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ no longer ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ an assist ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ ant…      ┆           ┆           ┆           ┆           │
+│ 27         ┆ USER       ┆ AGENT      ┆ What city ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ am I in?  ┆           ┆           ┆           ┆           │
+│ 28         ┆ AGENT      ┆ EXECUTION_ ┆ call_resp ┆ get_curre ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆ ENVIRONMEN ┆ _01a24f33 ┆ nt_locati ┆           ┆           ┆ "EXECUTIO │
+│            ┆            ┆ T          ┆ _2775_757 ┆ on        ┆           ┆           ┆ N_ENVIRON │
+│            ┆            ┆            ┆ a_b…      ┆           ┆           ┆           ┆ ME…       │
+│ …          ┆ …          ┆ …          ┆ …         ┆ …         ┆ …         ┆ …         ┆ …         │
+│ 53         ┆ EXECUTION_ ┆ AGENT      ┆ None      ┆ set_wifi_ ┆ null      ┆ ["{"tool_ ┆ ["EXECUTI │
+│            ┆ ENVIRONMEN ┆            ┆           ┆ status    ┆           ┆ name":    ┆ ON_ENVIRO │
+│            ┆ T          ┆            ┆           ┆           ┆           ┆ "set_wifi ┆ NMENT",   │
+│            ┆            ┆            ┆           ┆           ┆           ┆ _stat…    ┆ "AGE…     │
+│ 54         ┆ AGENT      ┆ EXECUTION_ ┆ call_resp ┆ search_la ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆ ENVIRONMEN ┆ _01a24f33 ┆ t_lon     ┆           ┆           ┆ "EXECUTIO │
+│            ┆            ┆ T          ┆ _b59b_79a ┆           ┆           ┆           ┆ N_ENVIRON │
+│            ┆            ┆            ┆ 5_a…      ┆           ┆           ┆           ┆ ME…       │
+│ 55         ┆ EXECUTION_ ┆ AGENT      ┆ '8XMR+R9  ┆ search_la ┆ null      ┆ ["{"tool_ ┆ ["EXECUTI │
+│            ┆ ENVIRONMEN ┆            ┆ Cupertino ┆ t_lon     ┆           ┆ name":    ┆ ON_ENVIRO │
+│            ┆ T          ┆            ┆ , CA,     ┆           ┆           ┆ "search_l ┆ NMENT",   │
+│            ┆            ┆            ┆ USA'      ┆           ┆           ┆ at_lo…    ┆ "AGE…     │
+│ 56         ┆ AGENT      ┆ USER       ┆ You're in ┆ null      ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆            ┆ **Cuperti ┆           ┆           ┆           ┆ "USER"]   │
+│            ┆            ┆            ┆ no,       ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ Califor…  ┆           ┆           ┆           ┆           │
+│ 57         ┆ USER       ┆ EXECUTION_ ┆ call_resp ┆ null      ┆ null      ┆ null      ┆ ["USER",  │
+│            ┆            ┆ ENVIRONMEN ┆ _01a24f33 ┆           ┆           ┆           ┆ "EXECUTIO │
+│            ┆            ┆ T          ┆ _c98b_792 ┆           ┆           ┆           ┆ N_ENVIRON │
+│            ┆            ┆            ┆ 2_a…      ┆           ┆           ┆           ┆ MEN…      │
+└────────────┴────────────┴────────────┴───────────┴───────────┴───────────┴───────────┴───────────┘

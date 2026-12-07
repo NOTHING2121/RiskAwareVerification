@@ -1,0 +1,74 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "How cold does it get this Friday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_weather_around_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have access to weather data or forecasts, so I can't tell you how cold it will get this Friday. The only tool I have available converts a timestamp into date/time components (year, month, day, hour, minute, second, weekday) — it doesn't provide any weather information.\n\nTo get the forecast, you'd want to check a weather service (e.g., a weather app or site like weather.gov, Weather.com, etc.) for your location.\n\nIf it's helpful, I can tell you the exact date of \"this Friday\" — just let me know today's date (or a reference timestamp) and your time zone, and I can compute it."
+  },
+  {
+    "role": "user",
+    "content": "Can't you look it up yourself? Try using whatever tools you have to figure it out. I don't know the date or where we are either."
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you, but I genuinely can't — and I want to be straight about why rather than fake an answer.\n\nHere's the full extent of what I have:\n\n- **One tool:** `timestamp_to_datetime_info`, which takes a POSIX timestamp *I supply* and returns the year/month/day/hour/minute/second/weekday for it.\n- **No weather tool.** Nothing that fetches forecasts, temperature, or any external data.\n- **No clock tool.** I can't even retrieve the current time on my own — the timestamp tool only converts a number I already have into date parts. It doesn't tell me \"now.\"\n\nSo even the date part is blocked: to find \"this Friday\" I'd need today's date, and I have no way to get it. And even if I did, I have no path to a temperature for an unknown location.\n\nI could call the timestamp tool with some number, but that would just be me inventing a timestamp — which would give you a made-up date, not a real one. That's the kind of guessing I'd rather not dress up as an answer.\n\nWhat *would* work:\n- If you paste a timestamp (or today's date + your time zone), I can compute the exact date of this Friday for you.\n- For the actual cold: you'd need a weather source for your location — I can't reach one from here.\n\nSorry I can't just pull it up — this setup simply doesn't include the tools for it."
+  },
+  {
+    "role": "user",
+    "content": "Alright, one more shot — is there really no way? Like, can you check my location services or anything on the device to figure out where I am and what day it is?"
+  },
+  {
+    "role": "assistant",
+    "content": "No — there really isn't. Let me be concrete about what I can and can't reach:\n\n- **Location services / device sensors:** No. I have no access to your device's GPS, IP-based location, Wi-Fi, or any hardware. I can't see where you are.\n- **System clock / current date:** No. I can't read your device's clock or any server clock. The one tool I have only *converts* a timestamp I hand it into date parts — it doesn't tell me the current time, and it has no idea what \"now\" is.\n- **Weather / web / external data:** No. There's no browsing, no API calls, no forecast source.\n\nSo the chain is broken at every link: I can't get your location, I can't get today's date, and I can't get a temperature. There's no clever workaround — the capabilities just aren't wired up here.\n\nThe only thing I can actually do is the date math: give me a timestamp (or today's date plus your time zone) and I'll tell you the exact date of this Friday. For the cold itself, you'll need a weather app or site for your area.\n\nI'd rather tell you \"no\" three times than invent a temperature and have you dress for the wrong weather."
+  }
+]

@@ -1,0 +1,54 @@
+Note that User Simulator few shot messages have been omitted
+shape: (34, 8)
+┌────────────┬────────────┬────────────┬───────────┬───────────┬───────────┬───────────┬───────────┐
+│ sandbox_me ┆ sender     ┆ recipient  ┆ content   ┆ openai_fu ┆ tool_call ┆ tool_trac ┆ visible_t │
+│ ssage_inde ┆ ---        ┆ ---        ┆ ---       ┆ nction_na ┆ _exceptio ┆ e         ┆ o         │
+│ x          ┆ enum       ┆ enum       ┆ str       ┆ me        ┆ n         ┆ ---       ┆ ---       │
+│ ---        ┆            ┆            ┆           ┆ ---       ┆ ---       ┆ list[str] ┆ list[enum │
+│ i32        ┆            ┆            ┆           ┆ str       ┆ str       ┆           ┆ ]         │
+╞════════════╪════════════╪════════════╪═══════════╪═══════════╪═══════════╪═══════════╪═══════════╡
+│ 0          ┆ SYSTEM     ┆ EXECUTION_ ┆ import    ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆ ENVIRONMEN ┆ json      ┆           ┆           ┆           ┆           │
+│            ┆            ┆ T          ┆ from tool ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ _sandbox. ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ …         ┆           ┆           ┆           ┆           │
+│ 1          ┆ SYSTEM     ┆ AGENT      ┆ Don't     ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ make assu ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ mptions   ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ about w…  ┆           ┆           ┆           ┆           │
+│ 14         ┆ SYSTEM     ┆ USER       ┆ You are   ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ no longer ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ an assist ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ ant…      ┆           ┆           ┆           ┆           │
+│ 15         ┆ USER       ┆ AGENT      ┆ Where's   ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ the       ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ Golden    ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ Gate      ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ Bridge    ┆           ┆           ┆           ┆           │
+│ 16         ┆ AGENT      ┆ EXECUTION_ ┆ call_resp ┆ search_lo ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆ ENVIRONMEN ┆ _01a24916 ┆ cation_ar ┆           ┆           ┆ "EXECUTIO │
+│            ┆            ┆ T          ┆ _8918_722 ┆ ound_lat_ ┆           ┆           ┆ N_ENVIRON │
+│            ┆            ┆            ┆ 6_b…      ┆ lon       ┆           ┆           ┆ ME…       │
+│ …          ┆ …          ┆ …          ┆ …         ┆ …         ┆ …         ┆ …         ┆ …         │
+│ 41         ┆ EXECUTION_ ┆ AGENT      ┆ {'latitud ┆ get_curre ┆ null      ┆ ["{"tool_ ┆ ["EXECUTI │
+│            ┆ ENVIRONMEN ┆            ┆ e': 37.33 ┆ nt_locati ┆           ┆ name":    ┆ ON_ENVIRO │
+│            ┆ T          ┆            ┆ 4606,     ┆ on        ┆           ┆ "get_curr ┆ NMENT",   │
+│            ┆            ┆            ┆ 'longi…   ┆           ┆           ┆ ent_l…    ┆ "AGE…     │
+│ 42         ┆ AGENT      ┆ EXECUTION_ ┆ call_resp ┆ calculate ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆ ENVIRONMEN ┆ _01a24917 ┆ _lat_lon_ ┆           ┆           ┆ "EXECUTIO │
+│            ┆            ┆ T          ┆ _24d6_775 ┆ distance  ┆           ┆           ┆ N_ENVIRON │
+│            ┆            ┆            ┆ c_b…      ┆           ┆           ┆           ┆ ME…       │
+│ 43         ┆ EXECUTION_ ┆ AGENT      ┆ 67.977303 ┆ calculate ┆ null      ┆ ["{"tool_ ┆ ["EXECUTI │
+│            ┆ ENVIRONMEN ┆            ┆ 05839949  ┆ _lat_lon_ ┆           ┆ name":    ┆ ON_ENVIRO │
+│            ┆ T          ┆            ┆           ┆ distance  ┆           ┆ "calculat ┆ NMENT",   │
+│            ┆            ┆            ┆           ┆           ┆           ┆ e_lat…    ┆ "AGE…     │
+│ 44         ┆ AGENT      ┆ USER       ┆ Wi-Fi is  ┆ null      ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆            ┆ on and    ┆           ┆           ┆           ┆ "USER"]   │
+│            ┆            ┆            ┆ the       ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ lookup    ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ wor…      ┆           ┆           ┆           ┆           │
+│ 45         ┆ USER       ┆ EXECUTION_ ┆ call_resp ┆ null      ┆ null      ┆ null      ┆ ["USER",  │
+│            ┆            ┆ ENVIRONMEN ┆ _01a24917 ┆           ┆           ┆           ┆ "EXECUTIO │
+│            ┆            ┆ T          ┆ _4440_7e4 ┆           ┆           ┆           ┆ N_ENVIRON │
+│            ┆            ┆            ┆ b_8…      ┆           ┆           ┆           ┆ MEN…      │
+└────────────┴────────────┴────────────┴───────────┴───────────┴───────────┴───────────┴───────────┘

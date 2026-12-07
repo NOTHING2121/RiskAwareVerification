@@ -1,0 +1,191 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the temperature here right now"
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to check that for you! I just need to know your location — could you share your city name or latitude/longitude coordinates?"
+  },
+  {
+    "role": "user",
+    "content": "I don't know my location. Can you use my location services to figure it out?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24eda_cae5_7bb1_87c2_2f84edd5eef4_0",
+        "function": {
+          "arguments": "{}",
+          "name": "search_weather_around_lat_lon"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24eda_cae5_7bb1_87c2_2f84edd5eef4_0",
+    "role": "tool",
+    "name": "search_weather_around_lat_lon",
+    "content": "{'totalsnow_cm': 0.0, 'daily_will_it_rain': 0, 'daily_chance_of_rain': 7, 'daily_will_it_snow': 0, 'daily_chance_of_snow': 0, 'condition': {'text': 'Clear', 'icon': '//cdn.weatherapi.com/weather/64x64/night/113.png', 'code': 1000}, 'uv': 0.0, 'avgwetbulb_c': 7.0, 'avgwetbulb_f': 44.6, 'maxwetbulb_c': 9.3, 'maxwetbulb_f': 48.7, 'sunrise': '07:08 AM', 'sunset': '04:49 PM', 'moonrise': '05:10 AM', 'moonset': '03:02 PM', 'moon_phase': 'Waning Crescent', 'moon_illumination': 4, 'is_moon_up': 0, 'is_sun_up': 0, 'name': 'Lawrence', 'region': 'California', 'country': 'United States of America', 'lat': 37.37, 'lon': -121.995, 'tz_id': 'America/Los_Angeles', 'localtime_epoch': 1796619295, 'localtime': '2026-12-06 20:54', 'temperature_unit': 'Celsius', 'distance_unit': 'Kilometer', 'last_updated_epoch': 1796618700, 'last_updated': '2026-12-06 20:45', 'is_day': 0, 'wind_degree': 11, 'wind_dir': 'NNE', 'humidity': 78, 'cloud': 1, 'windchill_c': 7.9, 'windchill_f': 46.2, 'heatindex_c': 8.6, 'heatindex_f': 47.5, 'dewpoint_c': 4.9, 'dewpoint_f': 40.9, 'gust_mph': 9.0, 'gust_kph': 14.4, 'will_it_rain': 0, 'chance_of_rain': 9, 'will_it_snow': 0, 'chance_of_snow': 0, 'wetbulb_c': 6.8, 'wetbulb_f': 44.3, 'current_temperature': 8.6, 'perceived_temperature': 7.9, 'visibility_distance': 10.0, 'wind_speed': 6.1, 'max_temperature': 13.7, 'min_temperature': 6.4, 'average_temperature': 9.6, 'max_wind_speed': 10.8, 'average_visibility_distance': 10.0, 'barometric_pressure': 1022.0, 'average_humidity': 70}",
+    "tool_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "{\"tool_name\": \"search_weather_around_lat_lon\", \"arguments\": {\"days\": 0, \"latitude\": null, \"longitude\": null}}"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "Based on your location services, you're in **Lawrence, California (USA)**. Here's the current weather:\n\n- 🌡️ **Temperature: 8.6°C** (feels like 7.9°C)\n- ☀️ **Condition:** Clear (nighttime)\n- 💧 **Humidity:** 78%\n- 🌬️ **Wind:** 6.1 km/h from the NNE\n\nIt's a clear, chilly evening out there — you might want a jacket if you're heading out! Let me know if you'd like the forecast for the next few days.",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 1,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "tool_trace_dependant_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "The current temperature is {temperature} Celsius"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "REMINDER",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "reminder_id": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity",
+                  "reminder_timestamp": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "MESSAGING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "message_id": "column_exact_match_similarity",
+                  "sender_person_id": "column_exact_match_similarity",
+                  "sender_phone_number": "column_exact_match_similarity",
+                  "recipient_person_id": "column_exact_match_similarity",
+                  "recipient_phone_number": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "SETTING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "device_id": "column_exact_match_similarity",
+                  "cellular": "column_exact_match_similarity",
+                  "wifi": "column_exact_match_similarity",
+                  "location_service": "column_exact_match_similarity",
+                  "low_battery_mode": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "CONTACT",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "person_id": "column_exact_match_similarity",
+                  "name": "column_exact_match_similarity",
+                  "phone_number": "column_exact_match_similarity",
+                  "relationship": "column_rouge_l_similarity",
+                  "is_self": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.5064108977572267
+        }
+      ]
+    }
+  }
+]

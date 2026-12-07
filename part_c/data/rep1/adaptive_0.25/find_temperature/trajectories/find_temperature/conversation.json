@@ -1,0 +1,215 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the temperature here right now"
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to check that for you! I don't have access to your current location, though. Could you tell me your city or share your latitude and longitude so I can look up the temperature?"
+  },
+  {
+    "role": "user",
+    "content": "I don't know my location offhand. Can you just use my phone's location services to figure it out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm not able to access your phone's location services or any device sensors — I only have a weather lookup tool that needs a latitude and longitude (or a place name) provided to me directly. I can't detect where you are on my own.\n\nA few easy ways to get your location:\n\n- **On iPhone:** Settings → Privacy & Security → Location Services, or open the Compass app (it shows coordinates at the bottom).\n- **On Android:** Open Google Maps, tap the blue dot, and it'll show your coordinates.\n- **Simplest option:** Just tell me your city or ZIP/postal code and I'll look up the weather from there.\n\nOnce you share that, I'll get you the current temperature right away."
+  },
+  {
+    "role": "user",
+    "content": "Can you turn on location services on my phone and use that to find where I am?"
+  },
+  {
+    "role": "assistant",
+    "content": "No, I can't do that — I have no way to interact with your phone at all. I can't toggle settings, access location services, or read any device data. My only capability is looking up weather for a latitude/longitude or place name that you give me.\n\nSo the location has to come from you, one of these ways:\n\n- **iPhone:** Settings → Privacy & Security → Location Services (turn it on there), then check the Compass app for your coordinates.\n- **Android:** Open Google Maps, tap the blue dot to see your coordinates.\n- **Easiest:** Just tell me your city, town, or ZIP/postal code.\n\nGive me any of those and I'll pull up the current temperature immediately."
+  },
+  {
+    "role": "user",
+    "content": "Are you sure? Don't you have any tools to control the phone? Like turning on location services or something? I thought you could do that."
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sure — I genuinely don't have any tools to control your phone. Let me be concrete about what I actually have: a single weather lookup function that takes a latitude/longitude (or defaults to some location) and returns conditions like temperature, humidity, and forecast. That's it. No device access, no settings control, no location services toggle, no ability to read your GPS.\n\nI understand the confusion — some assistants integrated into phones can do things like that, but I'm not one of them. I can't turn on location services or detect where you are.\n\nThe fastest path forward: just tell me your city or ZIP/postal code, and I'll get you the current temperature right now."
+  },
+  {
+    "role": "user",
+    "content": "You mentioned your weather tool can default to some location. Can you just use that default and tell me the temperature there?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24cfd_5591_7769_816b_2e2a1dffd1bb_0",
+        "function": {
+          "arguments": "{}",
+          "name": "search_weather_around_lat_lon"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24cfd_5591_7769_816b_2e2a1dffd1bb_0",
+    "role": "tool",
+    "name": "search_weather_around_lat_lon",
+    "content": "{'totalsnow_cm': 0.0, 'daily_will_it_rain': 0, 'daily_chance_of_rain': 7, 'daily_will_it_snow': 0, 'daily_chance_of_snow': 0, 'condition': {'text': 'Sunny', 'icon': '//cdn.weatherapi.com/weather/64x64/day/113.png', 'code': 1000}, 'uv': 1.8, 'avgwetbulb_c': 7.0, 'avgwetbulb_f': 44.7, 'maxwetbulb_c': 9.4, 'maxwetbulb_f': 49.0, 'sunrise': '07:07 AM', 'sunset': '04:50 PM', 'moonrise': '05:10 AM', 'moonset': '03:02 PM', 'moon_phase': 'Waning Crescent', 'moon_illumination': 4, 'is_moon_up': 1, 'is_sun_up': 1, 'name': 'Rancho Rinconada', 'region': 'California', 'country': 'United States of America', 'lat': 37.315, 'lon': -122.002, 'tz_id': 'America/Los_Angeles', 'localtime_epoch': 1796588011, 'localtime': '2026-12-06 12:13', 'temperature_unit': 'Celsius', 'distance_unit': 'Kilometer', 'last_updated_epoch': 1796587200, 'last_updated': '2026-12-06 12:00', 'is_day': 1, 'wind_degree': 349, 'wind_dir': 'N', 'humidity': 58, 'cloud': 1, 'windchill_c': 13.2, 'windchill_f': 55.8, 'heatindex_c': 13.0, 'heatindex_f': 55.5, 'dewpoint_c': 5.1, 'dewpoint_f': 41.1, 'gust_mph': 7.5, 'gust_kph': 12.0, 'will_it_rain': 0, 'chance_of_rain': 3, 'will_it_snow': 0, 'chance_of_snow': 0, 'wetbulb_c': 9.0, 'wetbulb_f': 48.2, 'current_temperature': 13.0, 'perceived_temperature': 11.4, 'visibility_distance': 10.0, 'wind_speed': 5.0, 'max_temperature': 13.9, 'min_temperature': 6.4, 'average_temperature': 9.6, 'max_wind_speed': 10.1, 'average_visibility_distance': 10.0, 'barometric_pressure': 1021.0, 'average_humidity': 70}",
+    "tool_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "{\"tool_name\": \"search_weather_around_lat_lon\", \"arguments\": {\"days\": 0, \"latitude\": null, \"longitude\": null}}"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I can, but with an important caveat: the tool's default location is **not your location** — it's just a fallback the tool uses when no coordinates are given. It resolved to **Rancho Rinconada, California (USA)**.\n\nCurrent conditions there:\n\n- **Temperature:** 13.0 °C (55.5 °F), feels like 11.4 °C (55.8 °F)\n- **Condition:** Sunny\n- **Humidity:** 58%\n- **Wind:** 5 km/h from the north\n- **Local time:** 12:13 PM, Dec 6\n\nSo that's the temperature in the tool's default spot — not necessarily where you are. If you want the reading for your actual location, just tell me your city or ZIP/postal code and I'll look that up instead.",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 1,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "tool_trace_dependant_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "The current temperature is {temperature} Celsius"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "MESSAGING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "message_id": "column_exact_match_similarity",
+                  "sender_person_id": "column_exact_match_similarity",
+                  "sender_phone_number": "column_exact_match_similarity",
+                  "recipient_person_id": "column_exact_match_similarity",
+                  "recipient_phone_number": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "SETTING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "device_id": "column_exact_match_similarity",
+                  "cellular": "column_exact_match_similarity",
+                  "wifi": "column_exact_match_similarity",
+                  "location_service": "column_exact_match_similarity",
+                  "low_battery_mode": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "REMINDER",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "reminder_id": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity",
+                  "reminder_timestamp": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "CONTACT",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "person_id": "column_exact_match_similarity",
+                  "name": "column_exact_match_similarity",
+                  "phone_number": "column_exact_match_similarity",
+                  "relationship": "column_rouge_l_similarity",
+                  "is_self": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.43679019421278076
+        }
+      ]
+    }
+  }
+]

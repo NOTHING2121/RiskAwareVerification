@@ -1,0 +1,43 @@
+{
+ "events": 9,
+ "verified": 2,
+ "verification_rate": 0.2222,
+ "flagged": 0,
+ "corrected": 0,
+ "dropped_parallel_calls": 0,
+ "m8_added": 0,
+ "verification_cost": {
+  "diagnosis": {
+   "input_tokens": 3539,
+   "output_tokens": 74,
+   "latency_ms": 1823,
+   "calls": 2
+  },
+  "correction": {
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0,
+   "calls": 0
+  }
+ },
+ "name": "find_temperature_f_with_location_and_time_diff_wifi_off_multiple_user_turn",
+ "similarity": 0.9491226054390995,
+ "milestone_similarity": 0.9491226054390995,
+ "minefield_similarity": 0,
+ "turn_count": 17,
+ "error": null,
+ "policy": "random",
+ "budget": 0.1,
+ "no_history": false,
+ "agent_calls": 9,
+ "agent_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+ "user_model": "zai-org/GLM-5.3",
+ "config_version": "b-v2",
+ "provenance": {
+  "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+  "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+  "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+  "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+ },
+ "config_sha256": "6a22912123acf3f140d664feec68b6e677daa5972de34e0b77d7643612b06c3f"
+}

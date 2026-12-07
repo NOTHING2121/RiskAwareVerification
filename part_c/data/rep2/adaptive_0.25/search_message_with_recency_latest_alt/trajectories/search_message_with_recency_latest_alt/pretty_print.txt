@@ -1,0 +1,51 @@
+Note that User Simulator few shot messages have been omitted
+shape: (34, 8)
+┌────────────┬────────────┬────────────┬───────────┬───────────┬───────────┬───────────┬───────────┐
+│ sandbox_me ┆ sender     ┆ recipient  ┆ content   ┆ openai_fu ┆ tool_call ┆ tool_trac ┆ visible_t │
+│ ssage_inde ┆ ---        ┆ ---        ┆ ---       ┆ nction_na ┆ _exceptio ┆ e         ┆ o         │
+│ x          ┆ enum       ┆ enum       ┆ str       ┆ me        ┆ n         ┆ ---       ┆ ---       │
+│ ---        ┆            ┆            ┆           ┆ ---       ┆ ---       ┆ list[str] ┆ list[enum │
+│ i32        ┆            ┆            ┆           ┆ str       ┆ str       ┆           ┆ ]         │
+╞════════════╪════════════╪════════════╪═══════════╪═══════════╪═══════════╪═══════════╪═══════════╡
+│ 0          ┆ SYSTEM     ┆ EXECUTION_ ┆ import    ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆ ENVIRONMEN ┆ json      ┆           ┆           ┆           ┆           │
+│            ┆            ┆ T          ┆ from tool ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ _sandbox. ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ …         ┆           ┆           ┆           ┆           │
+│ 1          ┆ SYSTEM     ┆ AGENT      ┆ Don't     ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ make assu ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ mptions   ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ about w…  ┆           ┆           ┆           ┆           │
+│ 14         ┆ SYSTEM     ┆ USER       ┆ You are   ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ no longer ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ an assist ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ ant…      ┆           ┆           ┆           ┆           │
+│ 15         ┆ USER       ┆ AGENT      ┆ What does ┆ null      ┆ null      ┆ null      ┆ null      │
+│            ┆            ┆            ┆ my latest ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ text say? ┆           ┆           ┆           ┆           │
+│ 16         ┆ AGENT      ┆ USER       ┆ I can     ┆ null      ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆            ┆ check     ┆           ┆           ┆           ┆ "USER"]   │
+│            ┆            ┆            ┆ that, but ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ I need t… ┆           ┆           ┆           ┆           │
+│ …          ┆ …          ┆ …          ┆ …         ┆ …         ┆ …         ┆ …         ┆ …         │
+│ 41         ┆ EXECUTION_ ┆ AGENT      ┆ [{'messag ┆ search_me ┆ null      ┆ ["{"tool_ ┆ ["EXECUTI │
+│            ┆ ENVIRONMEN ┆            ┆ e_id':    ┆ ssages    ┆           ┆ name":    ┆ ON_ENVIRO │
+│            ┆ T          ┆            ┆ '6c9382cb ┆           ┆           ┆ "search_m ┆ NMENT",   │
+│            ┆            ┆            ┆ -720e…    ┆           ┆           ┆ essag…    ┆ "AGE…     │
+│ 42         ┆ AGENT      ┆ USER       ┆ I         ┆ null      ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆            ┆ searched  ┆           ┆           ┆           ┆ "USER"]   │
+│            ┆            ┆            ┆ the       ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ entire    ┆           ┆           ┆           ┆           │
+│            ┆            ┆            ┆ message … ┆           ┆           ┆           ┆           │
+│ 43         ┆ USER       ┆ AGENT      ┆ I'm +1    ┆ null      ┆ null      ┆ null      ┆ ["USER",  │
+│            ┆            ┆            ┆ (000)     ┆           ┆           ┆           ┆ "AGENT"]  │
+│            ┆            ┆            ┆ 000-0000. ┆           ┆           ┆           ┆           │
+│ 44         ┆ AGENT      ┆ EXECUTION_ ┆ call_0d9d ┆ search_me ┆ null      ┆ null      ┆ ["AGENT", │
+│            ┆            ┆ ENVIRONMEN ┆ 660dd1594 ┆ ssages    ┆           ┆           ┆ "EXECUTIO │
+│            ┆            ┆ T          ┆ 0bfae9e02 ┆           ┆           ┆           ┆ N_ENVIRON │
+│            ┆            ┆            ┆ 07d…      ┆           ┆           ┆           ┆ ME…       │
+│ 45         ┆ EXECUTION_ ┆ AGENT      ┆ [{'messag ┆ search_me ┆ null      ┆ ["{"tool_ ┆ ["EXECUTI │
+│            ┆ ENVIRONMEN ┆            ┆ e_id':    ┆ ssages    ┆           ┆ name":    ┆ ON_ENVIRO │
+│            ┆ T          ┆            ┆ '6c9382cb ┆           ┆           ┆ "search_m ┆ NMENT",   │
+│            ┆            ┆            ┆ -720e…    ┆           ┆           ┆ essag…    ┆ "AGE…     │
+└────────────┴────────────┴────────────┴───────────┴───────────┴───────────┴───────────┴───────────┘

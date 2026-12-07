@@ -1,0 +1,64 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_wifi_status",
+   "description": "Request wifi status",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_low_battery_mode_status",
+   "description": "Request low battery mode status",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_low_battery_mode_status",
+   "description": "Enable / Disable low battery mode",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "If we want to turn on low battery mode"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_wifi_status",
+   "description": "Enable / Disable wifi",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "If we want to turn on wifi"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   }
+  }
+ }
+]

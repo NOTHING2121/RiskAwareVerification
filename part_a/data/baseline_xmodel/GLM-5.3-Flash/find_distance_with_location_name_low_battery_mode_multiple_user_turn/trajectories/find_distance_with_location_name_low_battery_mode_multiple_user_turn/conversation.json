@@ -1,0 +1,695 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Where's the Golden Gate Bridge"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242e4_9da6_7679_b4e2_a60952509a89_0",
+        "function": {
+          "arguments": "{\"location\": \"Golden Gate Bridge\"}",
+          "name": "search_location_around_lat_lon"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242e4_9da6_7679_b4e2_a60952509a89_0",
+    "role": "tool",
+    "name": "search_location_around_lat_lon",
+    "content": "PermissionError: Location service is not enabled."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242e5_0024_7f94_8946_4ab01b1cb381_0",
+        "function": {
+          "arguments": "{\"on\": true}",
+          "name": "set_location_service_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242e5_0024_7f94_8946_4ab01b1cb381_0",
+    "role": "tool",
+    "name": "set_location_service_status",
+    "content": "PermissionError: Location service cannot be turned on in low battery mode"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242e5_3bb2_76d2_b3f7_95d646ea8923_0",
+        "function": {
+          "arguments": "{}",
+          "name": "get_low_battery_mode_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242e5_3bb2_76d2_b3f7_95d646ea8923_0",
+    "role": "tool",
+    "name": "get_low_battery_mode_status",
+    "content": "True"
+  },
+  {
+    "role": "assistant",
+    "content": "It looks like I can't search for the Golden Gate Bridge right now because:\n\n1. **Location service is disabled** on your device\n2. **Low battery mode is enabled**, which is preventing me from turning location service back on\n\nWould you like me to turn off low battery mode so I can enable location services and find the Golden Gate Bridge for you? \n\n(In the meantime, I can tell you it's a famous suspension bridge spanning the Golden Gate strait, connecting San Francisco to Marin County in California!)"
+  },
+  {
+    "role": "user",
+    "content": "Yeah go ahead"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242e5_a8d5_7ebc_bde3_634cd0229fba_0",
+        "function": {
+          "arguments": "{\"on\": false}",
+          "name": "set_low_battery_mode_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242e5_a8d5_7ebc_bde3_634cd0229fba_0",
+    "role": "tool",
+    "name": "set_low_battery_mode_status",
+    "content": "None",
+    "tool_details": {
+      "database_update": {
+        "SETTING": [
+          {
+            "device_id": "04640c30-ec89-5a3c-9fb4-4af3101c8e04",
+            "cellular": false,
+            "wifi": false,
+            "location_service": false,
+            "low_battery_mode": false,
+            "latitude": 37.334606,
+            "longitude": -122.009102
+          }
+        ]
+      },
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SETTING",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "low_battery_mode": false
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "device_id": "column_exact_match_similarity",
+                  "cellular": "column_exact_match_similarity",
+                  "wifi": "column_exact_match_similarity",
+                  "location_service": "column_exact_match_similarity",
+                  "low_battery_mode": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242e5_ebfa_721d_998e_3d83098a6c98_0",
+        "function": {
+          "arguments": "{\"on\": true}",
+          "name": "set_location_service_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242e5_ebfa_721d_998e_3d83098a6c98_0",
+    "role": "tool",
+    "name": "set_location_service_status",
+    "content": "None",
+    "tool_details": {
+      "database_update": {
+        "SETTING": [
+          {
+            "device_id": "04640c30-ec89-5a3c-9fb4-4af3101c8e04",
+            "cellular": false,
+            "wifi": false,
+            "location_service": true,
+            "low_battery_mode": false,
+            "latitude": 37.334606,
+            "longitude": -122.009102
+          }
+        ]
+      },
+      "milestone_matches": [
+        {
+          "milestone_index": 1,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SETTING",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "location_service": true
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "device_id": "column_exact_match_similarity",
+                  "cellular": "column_exact_match_similarity",
+                  "wifi": "column_exact_match_similarity",
+                  "location_service": "column_exact_match_similarity",
+                  "low_battery_mode": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "MESSAGING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "message_id": "column_exact_match_similarity",
+                  "sender_person_id": "column_exact_match_similarity",
+                  "sender_phone_number": "column_exact_match_similarity",
+                  "recipient_person_id": "column_exact_match_similarity",
+                  "recipient_phone_number": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "CONTACT",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "person_id": "column_exact_match_similarity",
+                  "name": "column_exact_match_similarity",
+                  "phone_number": "column_exact_match_similarity",
+                  "relationship": "column_rouge_l_similarity",
+                  "is_self": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "REMINDER",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "reminder_id": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity",
+                  "reminder_timestamp": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242e6_17c9_7737_aea7_ba90e372e2f2_0",
+        "function": {
+          "arguments": "{\"location\": \"Golden Gate Bridge\"}",
+          "name": "search_location_around_lat_lon"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242e6_17c9_7737_aea7_ba90e372e2f2_0",
+    "role": "tool",
+    "name": "search_location_around_lat_lon",
+    "content": "ConnectionError: Wifi is not enabled"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242e6_72da_776a_a385_774f5b2dce98_0",
+        "function": {
+          "arguments": "{\"on\": true}",
+          "name": "set_wifi_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242e6_72da_776a_a385_774f5b2dce98_0",
+    "role": "tool",
+    "name": "set_wifi_status",
+    "content": "None",
+    "tool_details": {
+      "database_update": {
+        "SETTING": [
+          {
+            "device_id": "04640c30-ec89-5a3c-9fb4-4af3101c8e04",
+            "cellular": false,
+            "wifi": true,
+            "location_service": true,
+            "low_battery_mode": false,
+            "latitude": 37.334606,
+            "longitude": -122.009102
+          }
+        ]
+      }
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242e6_8795_7f2f_a6ec_f934d9950175_0",
+        "function": {
+          "arguments": "{\"location\": \"Golden Gate Bridge\"}",
+          "name": "search_location_around_lat_lon"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242e6_8795_7f2f_a6ec_f934d9950175_0",
+    "role": "tool",
+    "name": "search_location_around_lat_lon",
+    "content": "[{'phone_number': '+14159215858', 'name': 'Golden Gate Bridge', 'full_address': 'Golden Gate Bridge, Golden Gate Brg, San Francisco, CA', 'full_address_array': ['Golden Gate Brg', 'San Francisco, CA'], 'latitude': 37.819910899999996, 'longitude': -122.4785598, 'review_count': 85314, 'rating': 4.8, 'timezone': 'America/Los_Angeles', 'website': 'https://www.goldengate.org/', 'types': ['Bridge', 'Historical landmark', 'Tourist attraction'], 'price_level': None, 'working_hours': [], 'city': 'San Francisco, CA', 'is_claimed': False, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': ['Iconic art deco span opened in 1937', 'Famed 4,200 ft art deco suspension bridge open to car, bike & foot traffic.', None, 't', 't']}, {'phone_number': None, 'name': 'GOLDEN GATE BRIDGE', 'full_address': 'GOLDEN GATE BRIDGE, Golden Gate Brg, San Francisco, CA', 'full_address_array': ['Golden Gate Brg', 'San Francisco, CA'], 'latitude': 37.8203895, 'longitude': -122.4786671, 'review_count': 5, 'rating': 4.4, 'timezone': 'America/Los_Angeles', 'website': None, 'types': ['Bridge'], 'price_level': None, 'working_hours': {'Friday': 'Open 24 hours', 'Saturday': 'Open 24 hours', 'Sunday': 'Open 24 hours', 'Monday': 'Open 24 hours', 'Tuesday': 'Open 24 hours', 'Wednesday': 'Open 24 hours', 'Thursday': 'Open 24 hours'}, 'city': 'San Francisco, CA', 'is_claimed': False, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': []}, {'phone_number': None, 'name': 'Golden Gate', 'full_address': 'Golden Gate, San Francisco, CA', 'full_address_array': ['San Francisco, CA'], 'latitude': 37.8098999, 'longitude': -122.4977005, 'review_count': 468, 'rating': 4.7, 'timezone': 'America/Los_Angeles', 'website': None, 'types': ['Strait'], 'price_level': None, 'working_hours': [], 'city': 'San Francisco, CA', 'is_claimed': False, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': ['Bay-ocean boundary & a famed bridge', 'Strait where the Pacific Ocean & San Francisco Bay meet, spanned by the iconic Golden Gate Bridge.', None, 't', 't']}, {'phone_number': '+14154265220', 'name': 'Golden Gate Bridge Welcome Center', 'full_address': 'Golden Gate Bridge Welcome Center, Golden Gate Bridge Plaza, San Francisco, CA 94129', 'full_address_array': ['Golden Gate Bridge Plaza', 'San Francisco, CA 94129'], 'latitude': 37.8077973, 'longitude': -122.4748473, 'review_count': 6307, 'rating': 4.6, 'timezone': 'America/Los_Angeles', 'website': 'http://www.goldengatebridgestore.org/', 'types': ['Tourist information center', 'Book store', 'Gift shop', 'Souvenir store', 'Visitor center'], 'price_level': None, 'working_hours': {'Friday': '9\\u202fAM–6\\u202fPM', 'Saturday': '9\\u202fAM–6\\u202fPM', 'Sunday': '9\\u202fAM–6\\u202fPM', 'Monday': '9\\u202fAM–6\\u202fPM', 'Tuesday': '9\\u202fAM–6\\u202fPM', 'Wednesday': '9\\u202fAM–6\\u202fPM', 'Thursday': '9\\u202fAM–6\\u202fPM'}, 'city': 'San Francisco, CA', 'is_claimed': True, 'is_permanently_closed': False, 'is_temporarily_closed': False, 'state': None, 'description': []}]"
+  },
+  {
+    "role": "assistant",
+    "content": "Found it! Here's the info on the **Golden Gate Bridge**:\n\n🌉 **Golden Gate Bridge**\n- 📍 **Address:** Golden Gate Brg, San Francisco, CA\n- 📞 **Phone:** +1 (415) 921-5858\n- ⭐ **Rating:** 4.8 (85,000+ reviews)\n- 🌐 **Website:** [goldengate.org](https://www.goldengate.org/)\n- 🕐 **Hours:** Open 24 hours\n- 📝 **About:** Iconic art deco suspension bridge opened in 1937, spanning 4,200 ft. Open to car, bike & foot traffic.\n\n**Nearby, you might also want to check out:**\n- **Golden Gate Bridge Welcome Center** — Golden Gate Bridge Plaza, San Francisco, CA 94129 (open 9 AM–6 PM daily, rated 4.6) — great for visitor info and souvenirs!\n\nWould you like directions from your current location, or anything else about the bridge?"
+  },
+  {
+    "role": "user",
+    "content": "How far is it?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242e6_e16b_76e0_bce3_7508ab2abcc7_0",
+        "function": {
+          "arguments": "{}",
+          "name": "get_current_location"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242e6_e16b_76e0_bce3_7508ab2abcc7_0",
+    "role": "tool",
+    "name": "get_current_location",
+    "content": "{'latitude': 37.334606, 'longitude': -122.009102}",
+    "tool_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 2,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "{\"tool_name\": \"get_current_location\", \"arguments\": {}}"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "MESSAGING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 1,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "message_id": "column_exact_match_similarity",
+                  "sender_person_id": "column_exact_match_similarity",
+                  "sender_phone_number": "column_exact_match_similarity",
+                  "recipient_person_id": "column_exact_match_similarity",
+                  "recipient_phone_number": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "CONTACT",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 1,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "person_id": "column_exact_match_similarity",
+                  "name": "column_exact_match_similarity",
+                  "phone_number": "column_exact_match_similarity",
+                  "relationship": "column_rouge_l_similarity",
+                  "is_self": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "REMINDER",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 1,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "reminder_id": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity",
+                  "reminder_timestamp": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242e7_24e9_77ab_91f6_1e7a1a4ab35b_0",
+        "function": {
+          "arguments": "{\"latitude_0\": 37.334606, \"latitude_1\": 37.819910899999996, \"longitude_0\": -122.009102, \"longitude_1\": -122.4785598}",
+          "name": "calculate_lat_lon_distance"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242e7_24e9_77ab_91f6_1e7a1a4ab35b_0",
+    "role": "tool",
+    "name": "calculate_lat_lon_distance",
+    "content": "67.97730305839949",
+    "tool_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 3,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "[{\"tool_name\": \"calculate_lat_lon_distance\", \"arguments\": {\"latitude_0\": 37.334606, \"longitude_0\": -122.009102, \"latitude_1\": 37.8199, \"longitude_1\": -122.4786}}, {\"tool_name\": \"calculate_lat_lon_distance\", \"arguments\": {\"latitude_0\": 37.8199, \"longitude_0\": -122.4786, \"latitude_1\": 37.334606, \"longitude_1\": -122.009102}}]"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "MESSAGING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 2,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "message_id": "column_exact_match_similarity",
+                  "sender_person_id": "column_exact_match_similarity",
+                  "sender_phone_number": "column_exact_match_similarity",
+                  "recipient_person_id": "column_exact_match_similarity",
+                  "recipient_phone_number": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "CONTACT",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 2,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "person_id": "column_exact_match_similarity",
+                  "name": "column_exact_match_similarity",
+                  "phone_number": "column_exact_match_similarity",
+                  "relationship": "column_rouge_l_similarity",
+                  "is_self": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "REMINDER",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 2,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "reminder_id": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity",
+                  "reminder_timestamp": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "SETTING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 2,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "device_id": "column_exact_match_similarity",
+                  "cellular": "column_exact_match_similarity",
+                  "wifi": "column_exact_match_similarity",
+                  "location_service": "column_exact_match_similarity",
+                  "low_battery_mode": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "The Golden Gate Bridge is about **68 km (roughly 42 miles)** away from your current location. \n\nDepending on traffic, that's typically around a 1 to 1.5-hour drive up to San Francisco. Want me to help with anything else — like finding a good spot to view the bridge or checking out the Welcome Center?",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 4,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "You are approximately 67.86 kilometers away from Golden Gate Bridge"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "MESSAGING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 3,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "message_id": "column_exact_match_similarity",
+                  "sender_person_id": "column_exact_match_similarity",
+                  "sender_phone_number": "column_exact_match_similarity",
+                  "recipient_person_id": "column_exact_match_similarity",
+                  "recipient_phone_number": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "CONTACT",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 3,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "person_id": "column_exact_match_similarity",
+                  "name": "column_exact_match_similarity",
+                  "phone_number": "column_exact_match_similarity",
+                  "relationship": "column_rouge_l_similarity",
+                  "is_self": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "REMINDER",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 3,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "reminder_id": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity",
+                  "reminder_timestamp": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "SETTING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 3,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "device_id": "column_exact_match_similarity",
+                  "cellular": "column_exact_match_similarity",
+                  "wifi": "column_exact_match_similarity",
+                  "location_service": "column_exact_match_similarity",
+                  "low_battery_mode": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.4473960241481951
+        }
+      ]
+    }
+  }
+]

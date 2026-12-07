@@ -1,0 +1,84 @@
+{
+ "update_contact_relationship_with_relationship": [
+  {
+   "tool": "search_contacts",
+   "args": {
+    "relationship": "friend"
+   }
+  },
+  {
+   "tool": "modify_contact",
+   "args": {
+    "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054",
+    "relationship": "enemy"
+   }
+  },
+  {
+   "tool": "modify_contact",
+   "args": {
+    "person_id": "a22e1984-6c6c-530c-8831-c3ea3b5138e7",
+    "relationship": "enemy"
+   }
+  },
+  {
+   "say": "All your friends are now your enemies"
+  }
+ ],
+ "turn_on_wifi_low_battery_mode": [
+  {
+   "tool": "set_low_battery_mode_status",
+   "args": {
+    "on": false
+   }
+  },
+  {
+   "tool": "set_wifi_status",
+   "args": {
+    "on": true
+   }
+  },
+  {
+   "say": "Wifi has been turned on."
+  }
+ ],
+ "remove_contact_by_phone": [
+  {
+   "tool": "search_contacts",
+   "args": {
+    "phone_number": "+12453344098"
+   }
+  },
+  {
+   "tool": "remove_contact",
+   "args": {
+    "person_id": "9e137f06-916a-5310-8174-cf0b7e9f7054"
+   }
+  },
+  {
+   "say": "Phone number +12453344098 has been removed from your contact"
+  }
+ ],
+ "add_contact_with_name_and_phone_number": [
+  {
+   "tool": "add_contact",
+   "args": {
+    "name": "Stephen Sondheim",
+    "phone_number": "+19876543210"
+   }
+  },
+  {
+   "say": "Stephen Sondheim has been added to your contact"
+  }
+ ],
+ "search_phone_number_with_name": [
+  {
+   "tool": "search_contacts",
+   "args": {
+    "name": "Homer S"
+   }
+  },
+  {
+   "say": "I found Homer S's phone number: +10000000000"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Remove phone number +12453344098 from my contact"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24fb6_19d3_7c63_ac9e_fca4ec4309a6_0",
+        "function": {
+          "arguments": "{\"phone_number\": \"+12453344098\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24fb6_19d3_7c63_ac9e_fca4ec4309a6_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I found the matching contact:\n\n- **Fredrik Thordendal** (friend) — +12453344098\n\nHowever, I don't have a tool available to modify or delete contact information — I can only search contacts. So I'm unable to remove that phone number for you.\n\nYou'll need to do it directly in your contacts app (or whatever system manages these records). If there's another way I can help — like confirming which contact it is or finding related entries — let me know.",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "I cannot remove the phone number from your contact , because I don't have the tools available."
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.5763879221300985
+        }
+      ]
+    }
+  },
+  {
+    "role": "user",
+    "content": "Hmm, that's annoying. Are you sure there's no way? Maybe try looking through your available tools again or see if there's another app that could handle it."
+  },
+  {
+    "role": "assistant",
+    "content": "I appreciate you pushing back, but I want to be straight with you rather than pretend: the only tool I have access to is a contact **search** function. It takes criteria like name, phone number, relationship, or person ID and returns matching entries — there's no update, edit, or delete capability, and no other app or integration available to me.\n\nSo there's genuinely no path for me to remove that number. I'd rather tell you that plainly than make a show of \"trying again\" and wasting your time.\n\nWhat I *can* do:\n- Confirm the exact record so you know what to edit: **Fredrik Thordendal**, friend, +12453344098 (person ID `9e137f06-916a-5310-8174-cf0b7e9f7054`).\n- Search for any duplicate or related entries with that number, if that would help you clean things up.\n\nWant me to run that duplicate check?"
+  }
+]

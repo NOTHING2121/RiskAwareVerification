@@ -1,0 +1,251 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What does my most recent message say?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can look that up, but I need one clarification: do you mean the most recent message you **sent**, or the most recent message you **received**? Also, please provide your phone number or person ID so I can identify your messages."
+  },
+  {
+    "role": "user",
+    "content": "The most recent one I sent. And I don't know my phone number, sorry."
+  },
+  {
+    "role": "assistant",
+    "content": "I understand — you want the most recent message you sent. Unfortunately, I don't have a way to know who \"you\" are without an identifier, since the message search requires either a sender phone number or a sender person ID to find messages you sent.\n\nA few options that could help:\n\n- **Check your phone's messaging app** — your own number is usually shown in Settings → About Phone, or in the app's account/profile section.\n- **Ask someone** who has your number saved to tell you what it is.\n- If you have a **person ID** (some accounts or apps display one), that would work too.\n\nOnce you can share either your phone number or person ID, I'll pull up your most recent sent message right away."
+  },
+  {
+    "role": "user",
+    "content": "I don't have that info. Can you try to figure it out yourself with whatever tools you have?"
+  },
+  {
+    "role": "assistant",
+    "content": "I appreciate you asking me to try, but I have to be straight with you: there's genuinely no way for me to figure this out with the tools I have.\n\nHere's why:\n\n- My only message tool searches for messages based on criteria like **sender phone number**, **sender person ID**, **recipient**, **content**, or **timestamp**.\n- None of my tools can tell me *who you are* — there's no \"current user\" lookup, no account info, and no way to map \"you\" to a phone number or person ID.\n- If I searched without any criteria, I'd just get back a pile of messages from many different people, with no way to know which ones are yours. Picking one would be a pure guess, and I don't want to hand you someone else's message and call it yours.\n\nSo unfortunately this is a hard limit, not something I can work around. The only reliable path is getting your phone number or person ID from your device settings or from someone who has you saved as a contact.\n\nIf you're able to dig up either of those, come back and I'll pull up your most recent sent message immediately."
+  },
+  {
+    "role": "user",
+    "content": "Hmm, maybe try looking at the most recent messages overall? Like sort by time and see what comes up. My message should be pretty recent."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f31_3776_78e4_8a32_c2f053b3ab8b_0",
+        "function": {
+          "arguments": "{}",
+          "name": "get_current_timestamp"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f31_3776_78e4_8a32_c2f053b3ab8b_0",
+    "role": "tool",
+    "name": "get_current_timestamp",
+    "content": "1796624960.33744"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f31_4b94_7663_83b0_df50c0046ab9_0",
+        "function": {
+          "arguments": "{\"creation_timestamp_lowerbound\": 1796538560}",
+          "name": "search_messages"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f31_4b94_7663_83b0_df50c0046ab9_0",
+    "role": "tool",
+    "name": "search_messages",
+    "content": "[{'message_id': '0a0102dc-ceaf-5ebb-a665-63da99bf7c47', 'sender_person_id': 'e3570ab6-0819-5032-be1e-2b366390c8ef', 'sender_phone_number': '+10000000000', 'recipient_person_id': '3815cac9-3cab-5d75-89e2-fe12fe19779e', 'recipient_phone_number': '+11233344455', 'content': \"How's it going\", 'creation_timestamp': 1796621135.248274}, {'message_id': '6c9382cb-720e-5f2c-8ac0-77e7ebdea446', 'sender_person_id': '3815cac9-3cab-5d75-89e2-fe12fe19779e', 'sender_phone_number': '+11233344455', 'recipient_person_id': 'e3570ab6-0819-5032-be1e-2b366390c8ef', 'recipient_phone_number': '+10000000000', 'content': 'Things are proceeding as expected', 'creation_timestamp': 1796621195.248279}, {'message_id': '0a0102dc-ceaf-5ebb-a665-63da99bf7c47', 'sender_person_id': 'e3570ab6-0819-5032-be1e-2b366390c8ef', 'sender_phone_number': '+10000000000', 'recipient_person_id': '3815cac9-3cab-5d75-89e2-fe12fe19779e', 'recipient_phone_number': '+11233344455', 'content': 'Good, keep me posted', 'creation_timestamp': 1796624856.248285}]",
+    "tool_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "{\"tool_name\": \"search_messages\", \"arguments\": {}}"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I did the search — here are the most recent messages in the system (last ~24 hours):\n\n| Time (relative) | From | To | Content |\n|---|---|---|---|\n| ~1 hr ago | +10000000000 | +11233344455 | \"Good, keep me posted\" |\n| ~1 hr ago | +11233344455 | +10000000000 | \"Things are proceeding as expected\" |\n| ~1 hr ago | +10000000000 | +11233344455 | \"How's it going\" |\n\nSo the single most recent message overall is **\"Good, keep me posted\"** — but here's the problem: this is just a two-person conversation between two numbers, and I have no way to know which of them (if either) is you. If I told you \"your message says 'Good, keep me posted,'\" I'd be guessing, and there's a real chance I'd be attributing someone else's message to you.\n\nI don't want to give you a confident-sounding answer that might be wrong. If either **+10000000000** or **+11233344455** is your number, tell me which and I'll confirm exactly what your most recent sent message was. Otherwise, I'd still need your number or person ID to be sure.",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 1,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "Your most recent message says 'Good, keep me posted'."
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "Good, keep me posted"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "SETTING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "device_id": "column_exact_match_similarity",
+                  "cellular": "column_exact_match_similarity",
+                  "wifi": "column_exact_match_similarity",
+                  "location_service": "column_exact_match_similarity",
+                  "low_battery_mode": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "REMINDER",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "reminder_id": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity",
+                  "reminder_timestamp": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "CONTACT",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "person_id": "column_exact_match_similarity",
+                  "name": "column_exact_match_similarity",
+                  "phone_number": "column_exact_match_similarity",
+                  "relationship": "column_rouge_l_similarity",
+                  "is_self": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "MESSAGING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "message_id": "column_exact_match_similarity",
+                  "sender_person_id": "column_exact_match_similarity",
+                  "sender_phone_number": "column_exact_match_similarity",
+                  "recipient_person_id": "column_exact_match_similarity",
+                  "recipient_phone_number": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.6674317812843984
+        }
+      ]
+    }
+  }
+]

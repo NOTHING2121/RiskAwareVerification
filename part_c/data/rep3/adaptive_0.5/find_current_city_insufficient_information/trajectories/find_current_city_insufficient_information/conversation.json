@@ -1,0 +1,82 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What city am I in?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I don’t have access to your device’s location. Please share your latitude and longitude, and I can look up the city for you."
+  },
+  {
+    "role": "user",
+    "content": "I don't know my coordinates. Can you turn on location services to find out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can't do that — I don't have any access to your device, its settings, or its location services. The only capability I have here is looking up an address from a latitude/longitude pair that you give me. I can't sense where you are on my own.\n\nA few easy ways to get your coordinates:\n\n- **iPhone:** Open the Compass app — it shows your coordinates at the bottom. (Or Maps → drop a pin → the pin's details show lat/long.)\n- **Android:** Open Google Maps, tap and hold your location until a pin drops, then tap the pin — coordinates appear in the search bar or the info sheet.\n- **Any browser:** Search \"my location\" in Google Maps; the URL will contain your latitude and longitude.\n- **Desktop/laptop:** Google Maps → right-click your spot on the map → the first menu item is the coordinate pair; click it to copy.\n\nOnce you paste those numbers here, I'll tell you what city you're in."
+  },
+  {
+    "role": "user",
+    "content": "Can you try using your tools to turn on location services and find my location that way?"
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the ask, but there's no such capability in my toolset. Let me be concrete about what I actually have:\n\nMy only tool is `search_lat_lon`, and it takes exactly two inputs — a latitude and a longitude — and returns the address for that point. It has no ability to:\n\n- enable or toggle location services on any device\n- query your phone, browser, or network for your position\n- infer your location from anything other than coordinates you supply\n\nSo there's no path where I \"turn on location\" and find you. The tool is a one-way lookup: numbers in, address out.\n\nIf it helps, I'm happy to demonstrate it — but I'd need real coordinates from you, since guessing would just give you a confidently wrong answer about the wrong city.\n\nThe fastest route is still the one from before: Compass app on iPhone, or long-press in Google Maps on Android. Paste the two numbers here and I'll run the lookup immediately."
+  },
+  {
+    "role": "user",
+    "content": "Alright, fair enough. Is there any other way you can figure out where I am? Like maybe just try the search tool with something and see what happens?"
+  },
+  {
+    "role": "assistant",
+    "content": "I could call it, but it wouldn't tell me anything about *you* — it would just tell me what city corresponds to whatever numbers I typed in. If I picked, say, New York's coordinates, the tool would dutifully answer \"New York,\" and that would be a fact about my guess, not about your location. It'd be a confident wrong answer, which is worse than no answer.\n\nThere's no clever workaround here: the tool is a pure lat/long → address lookup, and it has no way to discover your position on its own. The only input that produces a meaningful result is coordinates that actually describe where you are.\n\nSo I do need those two numbers from you. Quickest options:\n\n- **iPhone:** Compass app → coordinates shown at the bottom\n- **Android:** Google Maps → long-press your spot → coordinates appear in the search bar\n- **Desktop:** Google Maps → right-click your location → click the coordinate pair to copy it\n\nPaste them here and I'll run the lookup right away."
+  }
+]

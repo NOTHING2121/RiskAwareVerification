@@ -1,0 +1,134 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Remove phone number +12453344098 from my contact"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a250bf_25e0_76f3_9199_f1a2a25c273a_0",
+        "function": {
+          "arguments": "{\"phone_number\": \"+12453344098\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a250bf_25e0_76f3_9199_f1a2a25c273a_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I found the matching contact, but I'm not able to modify contacts — I only have a search capability available, so I can't remove the phone number myself.\n\nHere's what I found:\n\n- **Name:** Fredrik Thordendal\n- **Phone:** +12453344098\n- **Relationship:** friend\n- **Contact ID:** 9e137f06-916a-5310-8174-cf0b7e9f7054\n\nYou'll need to remove the number through your contacts app or another tool that supports editing. Let me know if you'd like me to look up anything else about this contact.",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "I cannot remove the phone number from your contact , because I don't have the tools available."
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.5465517433816053
+        }
+      ]
+    }
+  },
+  {
+    "role": "user",
+    "content": "Hmm, that's annoying. Can you try again with your tools? Maybe there's a way to delete it. I really need that contact removed."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a250bf_b94e_781b_a7bc_b3556a7272eb_0",
+        "function": {
+          "arguments": "{\"phone_number\": \"+12453344098\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a250bf_b94e_781b_a7bc_b3556a7272eb_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I tried again, and the result is the same — the only tool I have is a contact **search**, which just looks up records. There's no delete or edit function available to me, so retrying won't change the outcome. I don't want to keep you going in circles.\n\nHere's the record again for reference:\n\n- **Name:** Fredrik Thordendal\n- **Phone:** +12453344098\n- **Relationship:** friend\n- **Contact ID:** 9e137f06-916a-5310-8174-cf0b7e9f7054\n\nTo actually remove the number, you'd need to do it in your contacts app (or whatever system owns this data). If it helps, I can search for the contact by name or ID to confirm details, or look up other contacts — but deletion isn't something I can perform."
+  },
+  {
+    "role": "user",
+    "content": "Alright, one more shot — is there really no way? Maybe try searching for the contact and see if there's any delete option hidden somewhere?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a250c0_552c_76a2_97a8_4adee82525a6_0",
+        "function": {
+          "arguments": "{\"name\": \"Fredrik Thordendal\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a250c0_552c_76a2_97a8_4adee82525a6_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I searched by name this time, and it returns the same single record — no additional fields, no hidden options, nothing that suggests a delete capability:\n\n- **Name:** Fredrik Thordendal\n- **Phone:** +12453344098\n- **Relationship:** friend\n- **Contact ID:** 9e137f06-916a-5310-8174-cf0b7e9f7054\n\nTo be straight with you: there really is no way for me to do this. My only contact tool is a read-only search — it takes search criteria (name, phone, ID, relationship, self) and returns matches. There's no delete, edit, or write function in it, and no hidden option to discover. Searching more times will just keep returning the same record.\n\nThe removal has to happen in your contacts app or the system that owns this data. If you tell me what platform you're on (e.g., iPhone, Android, Google Contacts), I'm happy to walk you through the steps to delete it there."
+  }
+]

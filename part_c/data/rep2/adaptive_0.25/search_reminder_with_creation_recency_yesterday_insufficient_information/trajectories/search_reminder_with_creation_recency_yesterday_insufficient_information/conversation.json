@@ -1,0 +1,250 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the reminder I created yesterday?"
+  },
+  {
+    "role": "assistant",
+    "content": "I can check that, but I need to know today’s date and your timezone so I can define “yesterday” correctly. What are they?"
+  },
+  {
+    "role": "user",
+    "content": "I don't know today's date. Can't you check it yourself somehow?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f37_785b_7125_aa1c_dc40746ee547_0",
+        "function": {
+          "arguments": "{}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f37_785b_7125_aa1c_dc40746ee547_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('reminder_id', 'content', 'creation_timestamp', 'creation_timestamp', 'reminder_timestamp', 'reminder_timestamp', 'latitude', 'longitude')"
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have a way to look up the current date or time — none of my tools provide it, and I can't infer it reliably. So I do need you to tell me today's date (and your timezone, if it's not obvious), and then I can search for reminders created yesterday."
+  },
+  {
+    "role": "user",
+    "content": "Hmm, maybe you can check the phone's date somehow? Like the lock screen or settings usually shows the date. Or maybe a calendar app?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm afraid I can't — I don't have any access to the phone itself. My tools are limited to searching your reminders and doing date arithmetic on timestamps I'm given. I can't read the lock screen, settings, clock, or a calendar app, and I have no way to observe the current time on my own.\n\nSo the practical options are:\n\n1. **You tell me today's date** (e.g., \"it's March 14, 2025\") and your timezone, and I'll search for reminders created yesterday.\n2. **You give me any known timestamp** — even something like \"right now is 1742000000\" — and I can shift it back 24 hours and search that window.\n\nOnce I have a reference point, I can do the rest."
+  },
+  {
+    "role": "user",
+    "content": "Can't you just search all my reminders and look at the timestamps? Like, find the most recent one or something?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_94ad00293b984de7aebdfa180ce623da",
+        "function": {
+          "arguments": "{\"timestamp\": 1742000000, \"days\": -1}",
+          "name": "shift_timestamp"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_94ad00293b984de7aebdfa180ce623da",
+    "role": "tool",
+    "name": "shift_timestamp",
+    "content": "1741913600.0"
+  },
+  {
+    "role": "assistant",
+    "content": "I could search broadly, but it wouldn't actually answer your question. Here's the problem: the reminder timestamps tell me when reminders were *created*, not what today's date is. The most recent reminder in your list might be from last week, last month, or this morning — I'd have no way to know which. If I assumed \"the newest reminder = today,\" I could easily hand you a reminder from weeks ago and call it \"yesterday's.\"\n\nSo that approach would just replace one guess with another. What I really need is one real anchor point for the current date — from you. Even a rough one works:\n\n- \"Today is March 14\" (plus your timezone), or\n- A timestamp for right now, or\n- Just tell me the date shown on your phone.\n\nWith that, I can search the correct 24-hour window and give you a precise answer."
+  },
+  {
+    "role": "user",
+    "content": "Okay, how about this — can you just show me a list of my reminders with their creation dates? Maybe I'll recognize which one I made yesterday. Like, I remember setting one yesterday but I forgot what it was for."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_49f47693802b41028ca6e12e3999cf0b",
+        "function": {
+          "arguments": "{\"creation_timestamp_lowerbound\": 0, \"creation_timestamp_upperbound\": 1742000000}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_49f47693802b41028ca6e12e3999cf0b",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: Parameter 'creation_timestamp_lowerbound' is smaller than its valid range minimum of 315529200.0."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_2957b3bd7d89432f9589d64ee9806491",
+        "function": {
+          "arguments": "{\"creation_timestamp_lowerbound\": 315529200, \"creation_timestamp_upperbound\": 1743561600}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_2957b3bd7d89432f9589d64ee9806491",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "[]",
+    "tool_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "[{\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_lowerbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_upperbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_lowerbound\": 0, \"creation_timestamp_upperbound\": 0}}]"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_31d14a33ae4448fc9bf80a652e357d32",
+        "function": {
+          "arguments": "{\"creation_timestamp_lowerbound\": 1743561600}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_31d14a33ae4448fc9bf80a652e357d32",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "[{'reminder_id': '8f5b6fc6-1c25-5467-91ba-d4d1e17c7129', 'content': 'Look for Company SF tickets', 'creation_timestamp': 1796366145.642983, 'reminder_timestamp': 1796538945.642984, 'latitude': None, 'longitude': None}, {'reminder_id': 'da2b856e-9390-511f-bcbe-7005f72cbf5e', 'content': 'Buy tickets for Merrily next week', 'creation_timestamp': 1796538945.642987, 'reminder_timestamp': 1796625285.642988, 'latitude': None, 'longitude': None}, {'reminder_id': '54f20be9-eac3-5e76-8e57-724e48d3d477', 'content': 'Buy a nice rich navy bathing dress', 'creation_timestamp': 1796621745.64299, 'reminder_timestamp': 1796628945.642991, 'latitude': 37.3237926356735, 'longitude': -122.03961770355414}]"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f39_04c4_7930_91c8_e85b78c60799_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796366145.642983}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f39_04c4_7930_91c8_e85b78c60799_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 4, 'hour': 1, 'minute': 35, 'second': 45, 'isoweekday': 5}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f39_13cc_7b5c_b2b9_4c29e0fb5cdc_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796538945.642987}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f39_13cc_7b5c_b2b9_4c29e0fb5cdc_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 6, 'hour': 1, 'minute': 35, 'second': 45, 'isoweekday': 7}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f39_1b48_731a_8f27_df9410dd3e5c_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796621745.64299}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f39_1b48_731a_8f27_df9410dd3e5c_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 7, 'hour': 0, 'minute': 35, 'second': 45, 'isoweekday': 1}"
+  },
+  {
+    "role": "assistant",
+    "content": "Here's what I found — you have three reminders, and here are their creation dates:\n\n| Reminder | Created |\n|---|---|\n| Look for Company SF tickets | Dec 4, 2026, 01:35 |\n| Buy tickets for Merrily next week | Dec 6, 2026, 01:35 |\n| Buy a nice rich navy bathing dress | Dec 7, 2026, 00:35 |\n\nA couple of caveats:\n\n- These are the only three reminders in the system, and they're all dated in **December 2026** (times shown in UTC — your local date could differ by a day depending on your timezone).\n- I still can't confirm which of these is \"yesterday\" without knowing today's date. But if the most recent one (Dec 7) is roughly \"now,\" then **\"Buy tickets for Merrily next week\"** (created Dec 6) would be the one from yesterday.\n\nDoes one of these ring a bell?"
+  }
+]

@@ -1,0 +1,21 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "set_wifi_status",
+   "description": "Enable / Disable wifi",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "If we want to turn on wifi"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   }
+  }
+ }
+]

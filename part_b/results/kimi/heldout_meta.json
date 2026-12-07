@@ -1,0 +1,73 @@
+{
+  "provenance": {
+    "base_commit": "a4d05fa1cc0853fe7b896bfbace805ff2fefef95",
+    "part_b_python_sha256": "07019a1a41a89aff4d97b3cc7e6c0981cb63a4968b17460f2a52ab9cbc61aa77",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "model": "moonshotai/Kimi-K3.1-Pro",
+  "rows": 161,
+  "unique_inputs": 160,
+  "invalid": 0,
+  "summary": {
+    "heldout_natural": {
+      "events": {
+        "n": 62,
+        "scenarios": 11
+      },
+      "flagged": {
+        "n": 5,
+        "scenarios": 4
+      },
+      "known_error": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "known_correct": {
+        "n": 62,
+        "scenarios": 11
+      },
+      "detected": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "false_positive": {
+        "n": 5,
+        "scenarios": 4
+      },
+      "unadjudicated": {
+        "n": 0,
+        "scenarios": 0
+      }
+    },
+    "heldout_perturbed": {
+      "events": {
+        "n": 99,
+        "scenarios": 11
+      },
+      "flagged": {
+        "n": 97,
+        "scenarios": 11
+      },
+      "known_error": {
+        "n": 99,
+        "scenarios": 11
+      },
+      "known_correct": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "detected": {
+        "n": 97,
+        "scenarios": 11
+      },
+      "false_positive": {
+        "n": 0,
+        "scenarios": 0
+      },
+      "unadjudicated": {
+        "n": 0,
+        "scenarios": 0
+      }
+    }
+  }
+}

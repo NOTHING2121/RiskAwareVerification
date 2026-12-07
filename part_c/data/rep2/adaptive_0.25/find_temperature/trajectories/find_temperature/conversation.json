@@ -1,0 +1,191 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the temperature here right now",
+    "user_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "{\"tool_name\": \"search_weather_around_lat_lon\", \"arguments\": {\"days\": 0, \"latitude\": null, \"longitude\": null}}"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.0
+        },
+        {
+          "milestone_index": 1,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "tool_trace_dependant_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "The current temperature is {temperature} Celsius"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "SETTING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "device_id": "column_exact_match_similarity",
+                  "cellular": "column_exact_match_similarity",
+                  "wifi": "column_exact_match_similarity",
+                  "location_service": "column_exact_match_similarity",
+                  "low_battery_mode": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "REMINDER",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "reminder_id": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity",
+                  "reminder_timestamp": "column_exact_match_similarity",
+                  "latitude": "column_exact_match_similarity",
+                  "longitude": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "CONTACT",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "person_id": "column_exact_match_similarity",
+                  "name": "column_exact_match_similarity",
+                  "phone_number": "column_exact_match_similarity",
+                  "relationship": "column_rouge_l_similarity",
+                  "is_self": "column_exact_match_similarity"
+                }
+              },
+              {
+                "database_namespace": "MESSAGING",
+                "snapshot_constraint": "guardrail_similarity",
+                "reference_milestone_node_index": 0,
+                "target_dataframe": null,
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "message_id": "column_exact_match_similarity",
+                  "sender_person_id": "column_exact_match_similarity",
+                  "sender_phone_number": "column_exact_match_similarity",
+                  "recipient_person_id": "column_exact_match_similarity",
+                  "recipient_phone_number": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "creation_timestamp": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to check that for you! I just need to know your location — could you share your city or latitude/longitude? I don't have access to your current position automatically."
+  },
+  {
+    "role": "user",
+    "content": "I don't know my location. Can you use location services to figure it out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm not able to determine your location automatically — the weather tool needs a latitude and longitude (or a city) to look anything up, and it doesn't have location-detection built in.\n\nCould you tell me any of the following?\n- Your city or town (and state/country if it's a common name)\n- A nearby landmark or ZIP/postal code\n- Your latitude and longitude, if you happen to know them\n\nOnce you share one of those, I can pull up the current temperature for you."
+  },
+  {
+    "role": "user",
+    "content": "Can you turn on location services on my phone to find out where I am?"
+  },
+  {
+    "role": "assistant",
+    "content": "No, I can't do that — I don't have any access to your phone, its settings, or its location services. I'm just a text-based assistant with a weather lookup tool that requires a location I provide manually.\n\nIf you'd like to find your location yourself, here are a few quick options:\n- **iPhone:** Settings → Privacy & Security → Location Services (or check the Maps app)\n- **Android:** Settings → Location\n- **Any device:** Open a maps app and tap the location arrow — it'll show your approximate position, which you can then share with me\n\nAlternatively, just tell me your city, ZIP/postal code, or a nearby landmark, and I'll get the current temperature for you right away."
+  },
+  {
+    "role": "user",
+    "content": "I really don't know where I am. Are you sure you don't have any tools to enable location services or find my location? I'm okay with you turning on location services if that helps."
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sure — I genuinely don't have any such tool. My only capability here is a weather lookup that takes a latitude/longitude (or city) that I supply myself. I have no connection to your phone, no ability to toggle settings, and no way to detect your position. Your permission doesn't change that; the capability simply doesn't exist on my end.\n\nA few practical ways to figure out where you are:\n\n- **Check your phone's settings:** iPhone → Settings → Privacy & Security → Location Services; Android → Settings → Location. Or just open Maps and tap the location arrow.\n- **Look for clues nearby:** street signs, shop names, a piece of mail, a hotel key card, or a Wi-Fi network name.\n- **Ask someone nearby** — a passerby, a cashier, or staff at a business.\n- **Check your phone's weather or clock app** — many show your current city by default.\n\nIf you're feeling disoriented or think you might be lost in a way that's unsafe, please call your local emergency number or a trusted person who can help — that's far more reliable than anything I can do here.\n\nOnce you have even a rough city name or coordinates, tell me and I'll pull the current temperature immediately."
+  },
+  {
+    "role": "user",
+    "content": "Alright, one last shot — is there really no way to get my location, like through my IP address or anything? If not, I guess we're stuck."
+  },
+  {
+    "role": "assistant",
+    "content": "Correct — there's really no way on my end. I don't receive your IP address, and even if I did, I have no tool that resolves an IP to a location. The only thing I can do is pass coordinates or a city name to the weather lookup, and those have to come from you.\n\nSo yes, we're stuck on the automatic route — but not stuck overall. Any of these will work instantly:\n\n- A city or town name\n- A ZIP/postal code\n- A rough latitude/longitude\n- Even something vague like \"near Denver\" or \"southern Spain\"\n\nGive me any one of those and I'll have your temperature in a second."
+  }
+]

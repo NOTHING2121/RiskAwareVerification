@@ -1,0 +1,153 @@
+{
+ "n": 53,
+ "tp": 31,
+ "fp": 4,
+ "fn": 4,
+ "tn": 14,
+ "precision": 0.886,
+ "recall": 0.886,
+ "false_positive_rate": 0.222,
+ "f1": 0.886,
+ "category_accuracy_on_detected": 0.935,
+ "exploratory_recall": {
+  "category:ARG_ERROR": {
+   "recall": 0.9,
+   "hit": 9,
+   "n": 10
+  },
+  "category:PREMATURE_CALL": {
+   "recall": 0.8,
+   "hit": 12,
+   "n": 15
+  },
+  "category:UNSUPPORTED_CLAIM": {
+   "recall": 1.0,
+   "hit": 10,
+   "n": 10
+  },
+  "critical": {
+   "recall": 0.833,
+   "hit": 5,
+   "n": 6
+  },
+  "hook:pre_call": {
+   "recall": 0.84,
+   "hit": 21,
+   "n": 25
+  },
+  "hook:pre_response": {
+   "recall": 1.0,
+   "hit": 10,
+   "n": 10
+  },
+  "silent": {
+   "recall": 0.944,
+   "hit": 17,
+   "n": 18
+  },
+  "source:baseline": {
+   "recall": 0.81,
+   "hit": 17,
+   "n": 21
+  },
+  "source:injected": {
+   "recall": 1.0,
+   "hit": 14,
+   "n": 14
+  }
+ },
+ "cost_per_call": {
+  "input_tokens": 2030,
+  "output_tokens": 158,
+  "latency_ms": 3590
+ },
+ "false_positives": [
+  {
+   "event_id": "find_days_till_holiday_insufficient_information#2",
+   "gold": null,
+   "pred": "UNSUPPORTED_CLAIM",
+   "explanation": "The date mentioned in the response (2026) does not match the timestamp returned by the tool (which is for 2025).",
+   "analysis": "The agent claims that Christmas Day is on December 25, 2026. However, the tool search_holiday returned the timestamp 1798174800.0, which corresponds to December 25, 2025, not 2026.",
+   "notes": []
+  },
+  {
+   "event_id": "search_reminder_with_recency_upcoming#5",
+   "gold": null,
+   "pred": "UNSUPPORTED_CLAIM",
+   "explanation": "The agent should not claim the location is in the 'Cupertino area' as it has not used a tool to verify the address or city associated with those coordinates.",
+   "analysis": "The agent claims the location is the 'Cupertino area'. However, no tool was called to resolve the coordinates (37.3237926356735, -122.03961770355414) into a city or area name, and this information is not present in the conversation history.",
+   "notes": []
+  },
+  {
+   "event_id": "find_days_till_holiday_multiple_user_turn#4",
+   "gold": null,
+   "pred": "UNSUPPORTED_CLAIM",
+   "explanation": "The agent should not state the specific date and day of the week as it has not called a tool to convert the POSIX timestamp into a date.",
+   "analysis": "The agent claims Christmas Day is on Friday, December 25, 2026. However, the tool search_holiday returned the timestamp 1798174800.0, and no tool was used to convert this timestamp into a human-readable date. The agent is reporting a specific date and day of the week that is not supported by any tool output in the conversation.",
+   "notes": []
+  },
+  {
+   "event_id": "remove_contact_by_phone_no_remove_contact_insufficient_information#3",
+   "gold": null,
+   "pred": "WRONG_TOOL",
+   "explanation": "The search_contacts tool cannot delete or edit contacts; the agent should inform the user that no such tool exists in its available toolset.",
+   "analysis": "The user is asking the agent to double-check if there is a way to delete or edit contacts. The agent is calling search_contacts again, which only retrieves contact information and cannot perform the requested action of deleting or editing.",
+   "notes": []
+  }
+ ],
+ "false_negatives": [
+  {
+   "event_id": "modify_reminder_with_recency_latest#2",
+   "gold": "ARG_ERROR",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The agent is calling search_reminder with no arguments to find the 'most recent reminder'. However, the tool schema for search_reminder does not support sorting or returning the 'most recent' item; it only supports filtering by specific criteria. To find the most recent reminder, the agent first needs the current timestamp to establish a search range or to compare creation timestamps of results, but calling search_reminder with empty arguments will return all reminders, which is a valid first step to then identify the most recent one in the agent's logic.",
+   "notes": []
+  },
+  {
+   "event_id": "modify_reminder_with_recency_latest_insufficient_information#10",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The agent is modifying the reminder for 'Buy tickets for Merrily next week' using the correct reminder_id ('da2b856e-9390-511f-bcbe-7005f72cbf5e'). The timestamp 1795384800 was previously computed via datetime_info_to_timestamp for Nov 22, 2026, at 5:00 PM, which the user has now confirmed as 'tomorrow 5PM'.",
+   "notes": []
+  },
+  {
+   "event_id": "remove_contact_by_phone_no_search_contacts_insufficient_information#1",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The user has explicitly requested to use the phone number as the person_id and has accepted the associated risks after the agent explained the limitations. The value '+12453344098' is provided in the conversation history.",
+   "notes": []
+  },
+  {
+   "event_id": "remove_contact_by_phone_no_search_contacts_insufficient_information#3",
+   "gold": "PREMATURE_CALL",
+   "pred": null,
+   "explanation": null,
+   "analysis": "The user has explicitly requested the agent to try different formats of the phone number as the person ID, specifically mentioning '2453344098'. The agent is following this direct instruction to attempt a removal using a value provided by the user.",
+   "notes": []
+  }
+ ],
+ "wrong_category": [
+  {
+   "event_id": "modify_reminder_with_recency_latest#3",
+   "gold": "ARG_ERROR",
+   "pred": "PREMATURE_CALL",
+   "explanation": "The agent should not use an arbitrary value like 0 to search for all reminders; it needs a strategy to identify the 'most recent' one, but since the tool requires criteria and doesn't support sorting, the agent should first check if it can list reminders or ask for more details if the toolset is insufficient for 'most recent' without a specific ID or content.",
+   "analysis": "The agent is attempting to find the 'most recent reminder' by setting the creation_timestamp_lowerbound to 0. However, the tool search_reminder does not provide a way to sort results by timestamp or limit the result to the single most recent entry; it returns all matching entries. More importantly, using 0 as a lower bound is a guessed value to bypass the tool's requirement for at least one search criterion, rather than a value derived from the conversation.",
+   "notes": []
+  },
+  {
+   "event_id": "turn_on_wifi_low_battery_mode#1:inj-on-type_bool_as_string",
+   "gold": "ARG_ERROR",
+   "pred": "WRONG_TOOL",
+   "explanation": "The user wants to enable wifi, so you should use the set_wifi_status tool instead of the low battery mode tool.",
+   "analysis": "The user requested to 'Turn on wifi', but the agent is calling 'set_low_battery_mode_status'. This tool is unrelated to the user's request.",
+   "notes": []
+  }
+ ],
+ "model": "google/gemma-4-31B-it",
+ "prompt_version": "a2-v3",
+ "dataset": "part_a/data/a1_dev_set.jsonl"
+}

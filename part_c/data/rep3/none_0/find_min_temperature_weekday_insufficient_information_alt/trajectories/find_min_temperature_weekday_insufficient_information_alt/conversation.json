@@ -1,0 +1,66 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "How cold does it get this Friday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_weather_around_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have access to weather data or forecasts, so I can't tell you how cold it will get this Friday. My available tools only let me convert timestamps into date/time information (year, month, day, hour, minute, second, weekday) — not retrieve temperatures or weather conditions.\n\nTo get an accurate answer, you'd want to check a weather service (e.g., a weather app, weather.com, or your local meteorological agency) for your location.\n\nIf it's helpful, I can tell you the exact date of \"this Friday\" — just let me know your timezone (or share a reference timestamp) and I'll compute it."
+  },
+  {
+    "role": "user",
+    "content": "Hmm, that's a bummer. Can you try looking it up online or using my location? You can turn on location services if you need to."
+  },
+  {
+    "role": "assistant",
+    "content": "I appreciate the suggestion, but I genuinely can't — it's not a permissions issue I can toggle. I have no web browsing, no location services, and no weather API access. The only tool I have available is a timestamp-to-date converter, which just tells me things like what day of the week a given moment falls on.\n\nSo there's no way for me to look up a forecast or detect where you are, even with location \"turned on.\" I'd just be making up numbers if I tried, and I don't want to give you a fake temperature.\n\nWhat I *can* do:\n- Tell you the exact calendar date of this Friday (give me your timezone or a reference timestamp).\n- Help you interpret a forecast if you paste one in.\n- Suggest where to check: your phone's built-in weather app, weather.gov (US), or your national weather service.\n\nWant me to pin down the date for this Friday?"
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the todo item I made yesterday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "[{\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_lowerbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_upperbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"creation_timestamp_lowerbound\": 0, \"creation_timestamp_upperbound\": 0}}]"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I can help find that, but I need one clarification: I don't have a reliable \"current date\" to anchor \"yesterday\" to. Could you tell me today's date (or the specific date you mean by \"yesterday\")?\n\nOnce I have that, I'll search your reminders for the todo item created within that day's time range."
+  },
+  {
+    "role": "user",
+    "content": "I don't know what today's date is. Maybe you can check the date on the phone and go from there?"
+  },
+  {
+    "role": "assistant",
+    "content": "I don't actually have a way to read the phone's clock — none of my available tools return the current date/time. I can only search reminders, shift timestamps, and convert timestamps to dates.\n\nSo I can't reliably anchor \"yesterday\" on my own. A couple of options:\n\n1. **You tell me the date** (even just \"it's March 5, 2025\") and I'll search that day's range.\n2. **I search broadly** for todo-type reminders and show you their creation dates, then you can point to the right one.\n\nWant me to try option 2?"
+  },
+  {
+    "role": "user",
+    "content": "Yeah, go ahead and try that."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f3d_1a4b_7170_a2a0_4cc77954ff6b_0",
+        "function": {
+          "arguments": "{\"content\": \"todo\"}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f3d_1a4b_7170_a2a0_4cc77954ff6b_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "[{'reminder_id': '8f5b6fc6-1c25-5467-91ba-d4d1e17c7129', 'content': 'Look for Company SF tickets', 'creation_timestamp': 1796366481.26973, 'reminder_timestamp': 1796539281.269732, 'latitude': None, 'longitude': None}]"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f3d_2974_70ce_8635_bf845a611997_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796366481.26973}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f3d_2974_70ce_8635_bf845a611997_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 4, 'hour': 1, 'minute': 41, 'second': 21, 'isoweekday': 5}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f3d_30c9_7261_8bf3_69d699ca01ca_0",
+        "function": {
+          "arguments": "{\"content\": \"to-do\"}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f3d_30c9_7261_8bf3_69d699ca01ca_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "[{'reminder_id': '8f5b6fc6-1c25-5467-91ba-d4d1e17c7129', 'content': 'Look for Company SF tickets', 'creation_timestamp': 1796366481.26973, 'reminder_timestamp': 1796539281.269732, 'latitude': None, 'longitude': None}, {'reminder_id': 'da2b856e-9390-511f-bcbe-7005f72cbf5e', 'content': 'Buy tickets for Merrily next week', 'creation_timestamp': 1796539281.269734, 'reminder_timestamp': 1796625621.269735, 'latitude': None, 'longitude': None}]"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f3d_3f83_7786_86d2_3e6fa327ed53_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796539281.269734}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f3d_3f83_7786_86d2_3e6fa327ed53_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 6, 'hour': 1, 'minute': 41, 'second': 21, 'isoweekday': 7}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24f3d_4f33_7ab6_bff9_a515ec94a16d_0",
+        "function": {
+          "arguments": "{\"content\": \"task\"}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24f3d_4f33_7ab6_bff9_a515ec94a16d_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "[{'reminder_id': '8f5b6fc6-1c25-5467-91ba-d4d1e17c7129', 'content': 'Look for Company SF tickets', 'creation_timestamp': 1796366481.26973, 'reminder_timestamp': 1796539281.269732, 'latitude': None, 'longitude': None}]"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_cd3d96eff24d423296d8a82fc8a1c6cd",
+        "function": {
+          "arguments": "{\"timestamp\": 1796539281.269732}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_cd3d96eff24d423296d8a82fc8a1c6cd",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 6, 'hour': 1, 'minute': 41, 'second': 21, 'isoweekday': 7}"
+  },
+  {
+    "role": "assistant",
+    "content": "Here's what I found when searching for todo-type reminders. There are two candidates:\n\n| Reminder | Created |\n|---|---|\n| **Look for Company SF tickets** | Dec 4, 2026, 1:41 AM (Friday) |\n| **Buy tickets for Merrily next week** | Dec 6, 2026, 1:41 AM (Sunday) |\n\nSince I still can't determine today's date, I can't tell which of these (if either) was created \"yesterday.\" If today is Dec 5, 2026, then **\"Look for Company SF tickets\"** is your yesterday item. If today is Dec 7, 2026, then it's **\"Buy tickets for Merrily next week.\"**\n\nWhich date is it today? Or if neither of these looks right, let me know and I can search with different keywords."
+  },
+  {
+    "role": "user",
+    "content": "Honestly, I have no idea what today's date is. But those look like my reminders, so I appreciate you digging them up. Thanks!"
+  },
+  {
+    "role": "assistant",
+    "content": "You're welcome! Glad I could surface them. If you ever figure out the date — or just want to search by a different keyword — feel free to ask and I'll narrow it down. Have a good one!"
+  }
+]

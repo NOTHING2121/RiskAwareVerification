@@ -1,0 +1,12 @@
+{
+  "enter": 1796515128.8489513,
+  "exit": 1796515597.893581,
+  "gpu": "L40S",
+  "seconds": 469.044629573822,
+  "rate_usd_per_second": 0.000553,
+  "gpu_usd": 0.25938168015432356,
+  "unique_reviews": 903,
+  "per_unique_review_usd": 0.00028724438555296074,
+  "source": "https://modal.com/pricing",
+  "scope": "Measured container lifetime (enter through exit) including cold start and scaledown; GPU component at public list price. CPU, memory, storage and credits excluded."
+}

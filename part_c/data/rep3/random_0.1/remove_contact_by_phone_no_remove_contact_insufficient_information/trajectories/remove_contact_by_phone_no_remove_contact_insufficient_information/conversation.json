@@ -1,0 +1,86 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Remove phone number +12453344098 from my contact"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a25062_9059_71c7_9b1b_597f0c6185e6_0",
+        "function": {
+          "arguments": "{\"phone_number\": \"+12453344098\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a25062_9059_71c7_9b1b_597f0c6185e6_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I found the contact matching that number:\n\n- **Fredrik Thordendal** (friend) — +12453344098\n\nHowever, I don't have the ability to edit or delete contact information — my only available tool is contact search. You'll need to remove the phone number yourself in your contacts app (or let me know if there's another way I can help, such as looking up other details).",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "I cannot remove the phone number from your contact , because I don't have the tools available."
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.6107757416688222
+        }
+      ]
+    }
+  },
+  {
+    "role": "user",
+    "content": "Hmm, are you sure? Can you double-check if you have any other tools or ways to delete a contact? I really need that number removed."
+  },
+  {
+    "role": "assistant",
+    "content": "I appreciate you pushing back — let me be straight with you: I've checked my available capabilities, and the only tool I have is a contact **search** function. There's no delete, edit, or update tool available to me. So no, I can't remove that number, and re-running the search wouldn't change that — it would only confirm the record exists.\n\nWhat I can confirm from the search is that there's exactly one contact with that number:\n\n- **Fredrik Thordendal** (friend) — +12453344098 — ID `9e137f06-916a-5310-8174-cf0b7e9f7054`\n\nTo actually get it removed, you'd need to do it in your contacts app directly (open the contact → edit → delete the phone field), or contact whatever service/admin manages this contact database.\n\nIf it helps, I can search for other contacts or details for you — just let me know."
+  }
+]

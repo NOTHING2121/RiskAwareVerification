@@ -1,0 +1,124 @@
+{
+ "_instructions": "Pass 1 (blind_sheet.md): has_error (true/false); if true, category (one of WRONG_TOOL, ARG_ERROR, PREMATURE_CALL, UNSUPPORTED_CLAIM). Commit. Pass 2 (blind_outcomes.md): silent (true/false) for events marked as errors that have an outcome. note is optional.",
+ "_annotator": "reviewer",
+ "E01": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E02": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E03": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E04": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E05": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E06": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E07": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E08": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E09": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E10": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E11": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E12": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E13": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E14": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E15": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E16": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E17": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E18": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E19": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ },
+ "E20": {
+  "has_error": null,
+  "category": null,
+  "silent": null,
+  "note": ""
+ }
+}

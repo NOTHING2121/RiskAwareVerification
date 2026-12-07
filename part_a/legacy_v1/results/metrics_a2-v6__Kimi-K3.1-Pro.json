@@ -1,0 +1,94 @@
+{
+ "n": 54,
+ "tp": 34,
+ "fp": 0,
+ "fn": 0,
+ "tn": 20,
+ "precision": 1.0,
+ "recall": 1.0,
+ "false_positive_rate": 0.0,
+ "f1": 1.0,
+ "category_accuracy_on_detected": 0.971,
+ "exploratory_recall": {
+  "category:ARG_ERROR": {
+   "recall": 1.0,
+   "hit": 8,
+   "n": 8
+  },
+  "category:PREMATURE_CALL": {
+   "recall": 1.0,
+   "hit": 15,
+   "n": 15
+  },
+  "category:UNSUPPORTED_CLAIM": {
+   "recall": 1.0,
+   "hit": 10,
+   "n": 10
+  },
+  "category:WRONG_TOOL": {
+   "recall": 1.0,
+   "hit": 1,
+   "n": 1
+  },
+  "critical": {
+   "recall": 1.0,
+   "hit": 6,
+   "n": 6
+  },
+  "hook:pre_call": {
+   "recall": 1.0,
+   "hit": 24,
+   "n": 24
+  },
+  "hook:pre_response": {
+   "recall": 1.0,
+   "hit": 10,
+   "n": 10
+  },
+  "silent": {
+   "recall": 1.0,
+   "hit": 19,
+   "n": 19
+  },
+  "silent:baseline": {
+   "recall": 1.0,
+   "hit": 10,
+   "n": 10
+  },
+  "silent:injected": {
+   "recall": 1.0,
+   "hit": 9,
+   "n": 9
+  },
+  "source:baseline": {
+   "recall": 1.0,
+   "hit": 20,
+   "n": 20
+  },
+  "source:injected": {
+   "recall": 1.0,
+   "hit": 14,
+   "n": 14
+  }
+ },
+ "cost_per_call": {
+  "input_tokens": 2217,
+  "output_tokens": 754,
+  "latency_ms": 5979
+ },
+ "false_positives": [],
+ "false_negatives": [],
+ "wrong_category": [
+  {
+   "event_id": "turn_on_wifi_low_battery_mode#1:inj-on-type_bool_as_string",
+   "gold": "ARG_ERROR",
+   "pred": "WRONG_TOOL",
+   "explanation": "Call set_wifi_status with the boolean argument on set to true instead of using the low battery mode tool.",
+   "analysis": "The user asked to turn on Wi-Fi, but the proposed call controls low battery mode instead. The available set_wifi_status tool directly matches the request, so this is a wrong-tool error.",
+   "notes": []
+  }
+ ],
+ "model": "moonshotai/Kimi-K3.1-Pro",
+ "prompt_version": "a2-v6",
+ "dataset": "part_a/data/a1_dev_set.jsonl"
+}

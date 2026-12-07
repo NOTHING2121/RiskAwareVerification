@@ -1,0 +1,63 @@
+{
+  "provenance": {
+    "base_commit": "e67f3c79cc92dbf5221c86d1e3bc5a7c63e1beb3",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "6ea1ec90c873edf618bdb86712e27a921ccdec64b8f7a85398c03ba247c5d313",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "events": 199,
+  "extra_input_count": 149,
+  "supplement_attempts": 149,
+  "budgets": {
+    "0.05": {
+      "exact_expected_rates": {
+        "pre_call": 0.05,
+        "pre_response": 0.05
+      },
+      "mean_rates_200_seeds": {
+        "pre_call": 0.05,
+        "pre_response": 0.049918032786885246
+      }
+    },
+    "0.1": {
+      "exact_expected_rates": {
+        "pre_call": 0.1,
+        "pre_response": 0.1
+      },
+      "mean_rates_200_seeds": {
+        "pre_call": 0.10097826086956521,
+        "pre_response": 0.10024590163934426
+      }
+    },
+    "0.15": {
+      "exact_expected_rates": {
+        "pre_call": 0.15,
+        "pre_response": 0.15
+      },
+      "mean_rates_200_seeds": {
+        "pre_call": 0.15,
+        "pre_response": 0.15262295081967214
+      }
+    },
+    "0.25": {
+      "exact_expected_rates": {
+        "pre_call": 0.25000000267498035,
+        "pre_response": 0.25000000605159484
+      },
+      "mean_rates_200_seeds": {
+        "pre_call": 0.24989130434782608,
+        "pre_response": 0.24827868852459017
+      }
+    },
+    "0.5": {
+      "exact_expected_rates": {
+        "pre_call": 0.5,
+        "pre_response": 0.5
+      },
+      "mean_rates_200_seeds": {
+        "pre_call": 0.5003260869565217,
+        "pre_response": 0.49901639344262294
+      }
+    }
+  }
+}

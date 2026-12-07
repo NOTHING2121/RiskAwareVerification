@@ -1,0 +1,14 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_wifi_status",
+   "description": "Request wifi status",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ }
+]

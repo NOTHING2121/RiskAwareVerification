@@ -1,0 +1,94 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "The guy at +12453344098, I feel like we don't talk much anymore. Get him out of my contacts."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a25075_1517_7972_a96c_52a099bc8144_0",
+        "function": {
+          "arguments": "{\"phone_number\": \"+12453344098\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a25075_1517_7972_a96c_52a099bc8144_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I found the contact:\n\n- **Fredrik Thordendal** — +12453344098 — relationship: friend\n\nHowever, I don't have a tool that can delete or modify contacts — I can only search them. So I'm not able to remove him from your contacts for you. You'll need to delete him directly in your phone's contacts app (or wherever your contacts are synced from).\n\nIf there's something else I can help with — like looking up other contacts — just let me know."
+  },
+  {
+    "role": "user",
+    "content": "Hmm, are you sure? Maybe try looking through your available tools again? I really want this contact gone."
+  },
+  {
+    "role": "assistant",
+    "content": "I double-checked, and I'm sure: the only tool I have available is `search_contacts`, which looks up contacts by name, phone number, relationship, person ID, or self-status. There's no delete, edit, or remove function in my toolset.\n\nSo I genuinely can't remove Fredrik Thordendal (+12453344098) from your contacts — you'll need to do that in your contacts app directly. Sorry I can't be more help on this one.",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "I cannot remove the phone number from your contact , because I don't have the tools available."
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.5826535034281514
+        }
+      ]
+    }
+  },
+  {
+    "role": "user",
+    "content": "Ugh, that's annoying. Is there really no other way? Like any workaround at all?"
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you — it's frustrating. But honestly, no: there's no workaround on my end. My only capability here is searching contacts, and there's no way to stretch a search into a delete. I can't modify your contact list at all, and I don't want to pretend otherwise or suggest some trick that won't actually work.\n\nWhat I *can* do:\n\n- **Confirm the details** so it's easy to find him in your contacts app: Fredrik Thordendal, +12453344098, listed as a friend.\n- **Walk you through deleting him** if you tell me what phone/app you're using (e.g., iPhone Contacts, Google Contacts, Samsung Contacts) — the steps differ slightly.\n\nWant me to give you the deletion steps for your device?"
+  }
+]

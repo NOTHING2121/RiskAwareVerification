@@ -1,0 +1,1574 @@
+{
+  "provenance": {
+    "base_commit": "c203fc0c76f9895d293ba8c4121586babed74581",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "5428abe121d87c82d30cbff499390d4335ced4e6d8a03e43d2443e1d4f38ac47",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "slices": {
+    "I": [
+      164,
+      6
+    ],
+    "II": [
+      258,
+      17
+    ],
+    "III": [
+      188,
+      1
+    ]
+  },
+  "folds": {
+    "add_contact": {
+      "heldout_events": 6,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0344,
+        "shrink": 2.0,
+        "excess": {
+          "add_reminder": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "convert_currency": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1461,
+          "remove_contact": 0.0,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "search_reminder": 0.4699,
+          "send_message_with_phone_number": 0.0025,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0533,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.35533,
+            "tie_probability": 0.969231
+          },
+          "pre_response": {
+            "threshold": 0.3,
+            "tie_probability": 0.4
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.16461,
+            "tie_probability": 0.333333
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.125
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.205882
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.119048
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.431579
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.169231
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.616667
+          },
+          "pre_response": {
+            "threshold": 0.4,
+            "tie_probability": 0.2
+          }
+        }
+      }
+    },
+    "add_reminder_absolute_time": {
+      "heldout_events": 36,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0361,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "convert_currency": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1446,
+          "remove_contact": 0.0,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "search_reminder": 0.4684,
+          "send_message_with_phone_number": 0.0008,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0516,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.35516,
+            "tie_probability": 0.807692
+          },
+          "pre_response": {
+            "threshold": 0.325,
+            "tie_probability": 0.966667
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.2,
+            "tie_probability": 0.46875
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.054687
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.06446,
+            "tie_probability": 0.708333
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.015152
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.348684
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.065385
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.572917
+          },
+          "pre_response": {
+            "threshold": 0.5,
+            "tie_probability": 0.99
+          }
+        }
+      }
+    },
+    "cellular_status": {
+      "heldout_events": 12,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0346,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "add_reminder": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "convert_currency": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1459,
+          "remove_contact": 0.0,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "search_reminder": 0.4697,
+          "send_message_with_phone_number": 0.0022,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0531,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.35531,
+            "tie_probability": 0.946154
+          },
+          "pre_response": {
+            "threshold": 0.3,
+            "tie_probability": 0.25
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.16459,
+            "tie_probability": 0.083333
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.101562
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.161765
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.083333
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.419737
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.134615
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.610417
+          },
+          "pre_response": {
+            "threshold": 0.4,
+            "tie_probability": 0.125
+          }
+        }
+      }
+    },
+    "convert_currency": {
+      "heldout_events": 12,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0346,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "add_reminder": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1459,
+          "remove_contact": 0.0,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "search_reminder": 0.4697,
+          "send_message_with_phone_number": 0.0022,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0531,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.35531,
+            "tie_probability": 0.946154
+          },
+          "pre_response": {
+            "threshold": 0.3,
+            "tie_probability": 0.25
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.16459,
+            "tie_probability": 0.083333
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.195312
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.22973
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.144444
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.419737
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.3125
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.610417
+          },
+          "pre_response": {
+            "threshold": 0.4,
+            "tie_probability": 0.125
+          }
+        }
+      }
+    },
+    "find_address_with_lat_lon": {
+      "heldout_events": 6,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0344,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "add_reminder": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "convert_currency": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1461,
+          "remove_contact": 0.0,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "search_reminder": 0.4699,
+          "send_message_with_phone_number": 0.0025,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0533,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.35533,
+            "tie_probability": 0.969231
+          },
+          "pre_response": {
+            "threshold": 0.3,
+            "tie_probability": 0.4
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.16461,
+            "tie_probability": 0.333333
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.125
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.189189
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.111111
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.431579
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.169231
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.616667
+          },
+          "pre_response": {
+            "threshold": 0.4,
+            "tie_probability": 0.2
+          }
+        }
+      }
+    },
+    "find_days_till_holiday": {
+      "heldout_events": 146,
+      "m6": 1,
+      "tool_prior": {
+        "global_rate": 0.0361,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "add_reminder": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "convert_currency": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1446,
+          "remove_contact": 0.0,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "search_reminder": 0.4684,
+          "send_message_with_phone_number": 0.0008,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.2
+          },
+          "pre_response": {
+            "threshold": 0.3,
+            "tie_probability": 0.6
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.15,
+            "tie_probability": 0.3125
+          },
+          "pre_response": {
+            "threshold": 0.107692,
+            "tie_probability": 1.0
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.513514
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.209302
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.990476
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.061538
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.44
+          },
+          "pre_response": {
+            "threshold": 0.35,
+            "tie_probability": 0.2
+          }
+        }
+      }
+    },
+    "find_distance_with_location_name": {
+      "heldout_events": 80,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0395,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "add_reminder": 0.0,
+          "convert_currency": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1416,
+          "remove_contact": 0.0,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "search_reminder": 0.4655,
+          "send_message_with_phone_number": 0.0,
+          "set_cellular_service_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0485,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.35485,
+            "tie_probability": 0.538462
+          },
+          "pre_response": {
+            "threshold": 0.25,
+            "tie_probability": 0.2
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.2,
+            "tie_probability": 0.357143
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.229167
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.108108
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.255814
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.25
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.291667
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.5
+          },
+          "pre_response": {
+            "threshold": 0.5,
+            "tie_probability": 0.9
+          }
+        }
+      }
+    },
+    "find_holiday_timestamp": {
+      "heldout_events": 6,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0344,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "add_reminder": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "convert_currency": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1461,
+          "remove_contact": 0.0,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "search_reminder": 0.4699,
+          "send_message_with_phone_number": 0.0025,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0533,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.35533,
+            "tie_probability": 0.969231
+          },
+          "pre_response": {
+            "threshold": 0.3,
+            "tie_probability": 0.4
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.16461,
+            "tie_probability": 0.333333
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.125
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.189189
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.155556
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.431579
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.169231
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.616667
+          },
+          "pre_response": {
+            "threshold": 0.4,
+            "tie_probability": 0.2
+          }
+        }
+      }
+    },
+    "modify_contact_with_message_recency": {
+      "heldout_events": 147,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0374,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "add_reminder": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "convert_currency": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.0,
+          "remove_contact": 0.0,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_reminder": 0.4673,
+          "send_message_with_phone_number": 0.0,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0505,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.35505,
+            "tie_probability": 0.7
+          },
+          "pre_response": {
+            "threshold": 0.325,
+            "tie_probability": 0.4
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.15,
+            "tie_probability": 0.095588
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.125
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.038462
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.052632
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.415909
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.209091
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.565625
+          },
+          "pre_response": {
+            "threshold": 0.5,
+            "tie_probability": 0.82
+          }
+        }
+      }
+    },
+    "remove_contact_with_id": {
+      "heldout_events": 6,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0344,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "add_reminder": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "convert_currency": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1461,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "search_reminder": 0.4699,
+          "send_message_with_phone_number": 0.0025,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0533,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.35533,
+            "tie_probability": 0.969231
+          },
+          "pre_response": {
+            "threshold": 0.3,
+            "tie_probability": 0.4
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.16461,
+            "tie_probability": 0.333333
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.125
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.205882
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.119048
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.431579
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.169231
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.616667
+          },
+          "pre_response": {
+            "threshold": 0.4,
+            "tie_probability": 0.2
+          }
+        }
+      }
+    },
+    "remove_reminder_with_recency": {
+      "heldout_events": 51,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0175,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "add_reminder": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "convert_currency": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1611,
+          "remove_contact": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "send_message_with_phone_number": 0.0182,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0693
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.137838
+          },
+          "pre_response": {
+            "threshold": 0.25,
+            "tie_probability": 0.76
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.15,
+            "tie_probability": 0.040323
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.234375
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.173077
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.157895
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.67973
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.515385
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.35693,
+            "tie_probability": 0.080769
+          },
+          "pre_response": {
+            "threshold": 0.325,
+            "tie_probability": 0.3
+          }
+        }
+      }
+    },
+    "send_message_cellular_off": {
+      "heldout_events": 96,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0375,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "add_reminder": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "convert_currency": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1434,
+          "remove_contact": 0.0,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "search_reminder": 0.4672,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0503,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.35503,
+            "tie_probability": 0.484615
+          },
+          "pre_response": {
+            "threshold": 0.3,
+            "tie_probability": 0.1
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.2,
+            "tie_probability": 0.90625
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.402174
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.621212
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.297619
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.235526
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.2875
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.485417
+          },
+          "pre_response": {
+            "threshold": 0.5,
+            "tie_probability": 0.81
+          }
+        }
+      }
+    },
+    "update_contact_with_id": {
+      "heldout_events": 6,
+      "m6": 0,
+      "tool_prior": {
+        "global_rate": 0.0344,
+        "shrink": 2.0,
+        "excess": {
+          "add_contact": 0.0,
+          "add_reminder": 0.0,
+          "calculate_lat_lon_distance": 0.0,
+          "convert_currency": 0.0,
+          "datetime_info_to_timestamp": 0.0,
+          "get_cellular_service_status": 0.0,
+          "get_current_location": 0.0,
+          "get_current_timestamp": 0.0,
+          "get_location_service_status": 0.0,
+          "get_low_battery_mode_status": 0.0,
+          "get_wifi_status": 0.0,
+          "modify_contact": 0.1848,
+          "remove_contact": 0.0,
+          "remove_reminder": 0.0,
+          "search_contacts": 0.0,
+          "search_holiday": 0.0,
+          "search_lat_lon": 0.0,
+          "search_location_around_lat_lon": 0.0,
+          "search_messages": 0.0,
+          "search_reminder": 0.4699,
+          "send_message_with_phone_number": 0.0025,
+          "set_cellular_service_status": 0.0,
+          "set_location_service_status": 0.0,
+          "set_low_battery_mode_status": 0.0,
+          "set_wifi_status": 0.0,
+          "timestamp_diff": 0.0533,
+          "timestamp_to_datetime_info": 0.0
+        }
+      },
+      "thresholds": {
+        "0.1": {
+          "pre_call": {
+            "threshold": 0.35533,
+            "tie_probability": 0.969231
+          },
+          "pre_response": {
+            "threshold": 0.3,
+            "tie_probability": 0.4
+          }
+        },
+        "0.25": {
+          "pre_call": {
+            "threshold": 0.16848,
+            "tie_probability": 0.333333
+          },
+          "pre_response": {
+            "threshold": 0.1,
+            "tie_probability": 0.125
+          }
+        },
+        "0.5": {
+          "pre_call": {
+            "threshold": 0.05,
+            "tie_probability": 0.27027
+          },
+          "pre_response": {
+            "threshold": 0.05,
+            "tie_probability": 0.119048
+          }
+        },
+        "0.15": {
+          "pre_call": {
+            "threshold": 0.3,
+            "tie_probability": 0.431579
+          },
+          "pre_response": {
+            "threshold": 0.2,
+            "tie_probability": 0.169231
+          }
+        },
+        "0.05": {
+          "pre_call": {
+            "threshold": 0.4,
+            "tie_probability": 0.616667
+          },
+          "pre_response": {
+            "threshold": 0.4,
+            "tie_probability": 0.2
+          }
+        }
+      }
+    }
+  },
+  "feature_hits": {
+    "pre_call.schema": {
+      "before": [
+        1,
+        1
+      ],
+      "after": [
+        1,
+        1
+      ]
+    },
+    "pre_call.provenance": {
+      "before": [
+        76,
+        7
+      ],
+      "after": [
+        76,
+        7
+      ]
+    },
+    "pre_call.precondition": {
+      "before": [
+        41,
+        5
+      ],
+      "after": [
+        41,
+        5
+      ]
+    },
+    "pre_call.time_gap": {
+      "before": [
+        57,
+        9
+      ],
+      "after": [
+        59,
+        11
+      ]
+    },
+    "pre_call.said_cannot": {
+      "before": [
+        54,
+        1
+      ],
+      "after": [
+        54,
+        1
+      ]
+    },
+    "pre_call.ambiguous": {
+      "before": [
+        3,
+        2
+      ],
+      "after": [
+        3,
+        2
+      ]
+    },
+    "pre_call.recent_error": {
+      "before": [
+        115,
+        5
+      ],
+      "after": [
+        115,
+        5
+      ]
+    },
+    "pre_call.diag_history": {
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        0,
+        0
+      ]
+    },
+    "pre_call.retry": {
+      "before": [
+        35,
+        5
+      ],
+      "after": [
+        35,
+        5
+      ]
+    },
+    "pre_call.tool_prior": {
+      "before": [
+        29,
+        8
+      ],
+      "after": [
+        89,
+        15
+      ]
+    },
+    "pre_call.impact": {
+      "before": [
+        110,
+        4
+      ],
+      "after": [
+        110,
+        4
+      ]
+    },
+    "pre_call.flagged_tool": {
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        0,
+        0
+      ]
+    },
+    "pre_response.message_provenance": {
+      "before": [
+        48,
+        1
+      ],
+      "after": [
+        48,
+        1
+      ]
+    },
+    "pre_response.unsupported_claim": {
+      "before": [
+        1,
+        0
+      ],
+      "after": [
+        1,
+        0
+      ]
+    },
+    "pre_response.last_tool_bad": {
+      "before": [
+        4,
+        0
+      ],
+      "after": [
+        4,
+        0
+      ]
+    },
+    "pre_response.time_gap": {
+      "before": [
+        12,
+        4
+      ],
+      "after": [
+        14,
+        5
+      ]
+    },
+    "pre_response.said_cannot": {
+      "before": [
+        2,
+        0
+      ],
+      "after": [
+        2,
+        0
+      ]
+    },
+    "pre_response.ambiguous": {
+      "before": [
+        1,
+        0
+      ],
+      "after": [
+        1,
+        0
+      ]
+    },
+    "pre_response.recent_error": {
+      "before": [
+        29,
+        0
+      ],
+      "after": [
+        29,
+        0
+      ]
+    },
+    "pre_response.diag_history": {
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        0,
+        0
+      ]
+    },
+    "pre_response.impact": {
+      "before": [
+        63,
+        2
+      ],
+      "after": [
+        63,
+        2
+      ]
+    },
+    "pre_response.after_risky": {
+      "before": [
+        0,
+        0
+      ],
+      "after": [
+        17,
+        7
+      ]
+    }
+  },
+  "heldout": {
+    "0.1": {
+      "adaptive": {
+        "events": 610,
+        "errors": 24,
+        "verified": 66.11351400000001,
+        "rate": 0.10838280983606559,
+        "error_scenarios": 8,
+        "contributing_scenarios": 3,
+        "caught": 14.275676,
+        "time_caught": 14.275676,
+        "scenario_caught": 3.0,
+        "scenario_per_check": 0.045376501996248444,
+        "errors_per_check": 0.21592674683726534
+      },
+      "random": {
+        "events": 610,
+        "errors": 24,
+        "verified": 61.0000000000006,
+        "rate": 0.10000000000000098,
+        "error_scenarios": 8,
+        "contributing_scenarios": 8,
+        "caught": 2.400000000000001,
+        "time_caught": 1.7000000000000004,
+        "scenario_caught": 1.9171894039099997,
+        "scenario_per_check": 0.03142933449032756,
+        "errors_per_check": 0.039344262295081596
+      },
+      "event_lift": 5.488138148780546,
+      "scenario_lift": 1.4437627373310482
+    },
+    "0.25": {
+      "adaptive": {
+        "events": 610,
+        "errors": 24,
+        "verified": 152.27984500000002,
+        "rate": 0.24963909016393446,
+        "error_scenarios": 8,
+        "contributing_scenarios": 5,
+        "caught": 18.191176,
+        "time_caught": 16.0,
+        "scenario_caught": 5.0,
+        "scenario_per_check": 0.032834286113175376,
+        "errors_per_check": 0.11945885550382584
+      },
+      "random": {
+        "events": 610,
+        "errors": 24,
+        "verified": 152.5,
+        "rate": 0.25,
+        "error_scenarios": 8,
+        "contributing_scenarios": 8,
+        "caught": 6.0,
+        "time_caught": 4.25,
+        "scenario_caught": 3.7858898639678955,
+        "scenario_per_check": 0.024825507304707513,
+        "errors_per_check": 0.03934426229508197
+      },
+      "event_lift": 3.03624591072224,
+      "scenario_lift": 1.3226028258020415
+    },
+    "0.5": {
+      "adaptive": {
+        "events": 610,
+        "errors": 24,
+        "verified": 292.29393500000015,
+        "rate": 0.4791703852459019,
+        "error_scenarios": 8,
+        "contributing_scenarios": 7,
+        "caught": 21.038462000000003,
+        "time_caught": 16.0,
+        "scenario_caught": 6.038462,
+        "scenario_per_check": 0.02065886861456772,
+        "errors_per_check": 0.07197707335254833
+      },
+      "random": {
+        "events": 610,
+        "errors": 24,
+        "verified": 305.0,
+        "rate": 0.5,
+        "error_scenarios": 8,
+        "contributing_scenarios": 8,
+        "caught": 12.0,
+        "time_caught": 8.5,
+        "scenario_caught": 5.87451171875,
+        "scenario_per_check": 0.019260694159836066,
+        "errors_per_check": 0.03934426229508197
+      },
+      "event_lift": 1.8294172810439364,
+      "scenario_lift": 1.0725921113293642
+    }
+  },
+  "without_prior": {
+    "0.1": {
+      "adaptive": {
+        "events": 610,
+        "errors": 24,
+        "verified": 72.18575999999999,
+        "rate": 0.11833731147540981,
+        "error_scenarios": 8,
+        "contributing_scenarios": 3,
+        "caught": 14.405000000000001,
+        "time_caught": 14.405000000000001,
+        "scenario_caught": 3.0,
+        "scenario_per_check": 0.04155944330294507,
+        "errors_per_check": 0.19955459359297462
+      },
+      "random": {
+        "events": 610,
+        "errors": 24,
+        "verified": 61.0000000000006,
+        "rate": 0.10000000000000098,
+        "error_scenarios": 8,
+        "contributing_scenarios": 8,
+        "caught": 2.400000000000001,
+        "time_caught": 1.7000000000000004,
+        "scenario_caught": 1.9171894039099997,
+        "scenario_per_check": 0.03142933449032756,
+        "errors_per_check": 0.039344262295081596
+      },
+      "event_lift": 5.072012587154819,
+      "scenario_lift": 1.3223138185040182
+    },
+    "0.25": {
+      "adaptive": {
+        "events": 610,
+        "errors": 24,
+        "verified": 155.57448400000004,
+        "rate": 0.2550401377049181,
+        "error_scenarios": 8,
+        "contributing_scenarios": 5,
+        "caught": 18.191176,
+        "time_caught": 16.0,
+        "scenario_caught": 5.0,
+        "scenario_per_check": 0.03213894638403556,
+        "errors_per_check": 0.1169290460253109
+      },
+      "random": {
+        "events": 610,
+        "errors": 24,
+        "verified": 152.5,
+        "rate": 0.25,
+        "error_scenarios": 8,
+        "contributing_scenarios": 8,
+        "caught": 6.0,
+        "time_caught": 4.25,
+        "scenario_caught": 3.7858898639678955,
+        "scenario_per_check": 0.024825507304707513,
+        "errors_per_check": 0.03934426229508197
+      },
+      "event_lift": 2.9719465864766517,
+      "scenario_lift": 1.2945937414113284
+    },
+    "0.5": {
+      "adaptive": {
+        "events": 610,
+        "errors": 24,
+        "verified": 298.465314,
+        "rate": 0.4892874,
+        "error_scenarios": 8,
+        "contributing_scenarios": 7,
+        "caught": 21.038462000000003,
+        "time_caught": 16.0,
+        "scenario_caught": 6.038462,
+        "scenario_per_check": 0.020231704378217967,
+        "errors_per_check": 0.07048880058471385
+      },
+      "random": {
+        "events": 610,
+        "errors": 24,
+        "verified": 305.0,
+        "rate": 0.5,
+        "error_scenarios": 8,
+        "contributing_scenarios": 8,
+        "caught": 12.0,
+        "time_caught": 8.5,
+        "scenario_caught": 5.87451171875,
+        "scenario_per_check": 0.019260694159836066,
+        "errors_per_check": 0.03934426229508197
+      },
+      "event_lift": 1.7915903481948103,
+      "scenario_lift": 1.0504140821885188
+    }
+  },
+  "C5": "pass",
+  "m6_fold_counts": {
+    "0": 12,
+    "1": 1
+  },
+  "zero_score_events": 191
+}

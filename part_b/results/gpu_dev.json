@@ -1,0 +1,24 @@
+{
+  "lifetimes": [
+    {
+      "enter": 1796515128.8489513,
+      "exit": 1796515597.893581,
+      "gpu": "L40S"
+    },
+    {
+      "enter": 1796522156.5079002,
+      "exit": 1796523353.3838344,
+      "gpu": "L40S"
+    },
+    {
+      "enter": 1796523701.0615292,
+      "exit": 1796525010.9530492,
+      "gpu": "L40S"
+    }
+  ],
+  "seconds": 2975.812083721161,
+  "rate_usd_per_second": 0.000553,
+  "gpu_usd": 1.6456240822978019,
+  "source": "https://modal.com/pricing",
+  "scope": "All recorded lifetimes of the dedicated Part B Qwen service, including T5. GPU component at list price, including startup and idle time between enter and exit."
+}

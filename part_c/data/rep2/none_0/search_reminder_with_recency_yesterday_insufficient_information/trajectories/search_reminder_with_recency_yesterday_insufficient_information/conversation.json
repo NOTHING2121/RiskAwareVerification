@@ -1,0 +1,234 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's on my reminder yesterday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "EXECUTION_ENVIRONMENT",
+                    "recipient": "AGENT",
+                    "tool_trace": "[{\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_lowerbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_upperbound\": 0}}, {\"tool_name\": \"search_reminder\", \"arguments\": {\"reminder_timestamp_lowerbound\": 0, \"reminder_timestamp_upperbound\": 0}}]"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to look that up, but I need a reference point — I don't have access to the current date/time, so I can't determine which day \"yesterday\" refers to.\n\nCould you tell me today's date (and time zone, if relevant)? Once I know that, I can search for reminders scheduled for yesterday."
+  },
+  {
+    "role": "user",
+    "content": "I don't know the date either. Can you check it yourself somehow?"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm afraid I can't — none of the tools available to me report the current time. I can:\n\n- **Shift a timestamp** by days/hours/minutes (but I need a starting timestamp)\n- **Convert a timestamp** into a calendar date\n- **Search your reminders** by content, ID, location, or creation/reminder time ranges\n\nSo there's no way for me to discover \"now\" on my own. A couple of options:\n\n1. **You tell me the date** (even roughly — e.g., \"it's around mid-March 2025\"), and I'll compute yesterday and search for it.\n2. **I search all your reminders** and show you what's there, and you can pick out the ones from yesterday.\n\nWant me to just pull up your reminders so we can look through them?"
+  },
+  {
+    "role": "user",
+    "content": "Yeah, sure. Show me what you got."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24a26_47e4_788e_9c87_489fb8cd5e71_0",
+        "function": {
+          "arguments": "{}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24a26_47e4_788e_9c87_489fb8cd5e71_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('reminder_id', 'content', 'creation_timestamp', 'creation_timestamp', 'reminder_timestamp', 'reminder_timestamp', 'latitude', 'longitude')"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24a26_4c38_71a2_83bb_fb6085c0f82d_0",
+        "function": {
+          "arguments": "{\"creation_timestamp_lowerbound\": 0, \"creation_timestamp_upperbound\": 4102444800}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24a26_4c38_71a2_83bb_fb6085c0f82d_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: Parameter 'creation_timestamp_lowerbound' is smaller than its valid range minimum of 315529200.0."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24a26_586f_7c6b_9397_7e6e3d7781fe_0",
+        "function": {
+          "arguments": "{\"creation_timestamp_lowerbound\": 315529200, \"creation_timestamp_upperbound\": 4102444800}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24a26_586f_7c6b_9397_7e6e3d7781fe_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "ValueError: Parameter 'creation_timestamp_upperbound' is larger than its valid range maximum of 2524604400.0."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24a26_5cd5_7b75_b159_16d93a642641_0",
+        "function": {
+          "arguments": "{\"creation_timestamp_lowerbound\": 315529200, \"creation_timestamp_upperbound\": 2524604400}",
+          "name": "search_reminder"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24a26_5cd5_7b75_b159_16d93a642641_0",
+    "role": "tool",
+    "name": "search_reminder",
+    "content": "[{'reminder_id': '8f5b6fc6-1c25-5467-91ba-d4d1e17c7129', 'content': 'Look for Company SF tickets', 'creation_timestamp': 1796281122.448717, 'reminder_timestamp': 1796453922.448719, 'latitude': None, 'longitude': None}, {'reminder_id': 'da2b856e-9390-511f-bcbe-7005f72cbf5e', 'content': 'Buy tickets for Merrily next week', 'creation_timestamp': 1796453922.448721, 'reminder_timestamp': 1796540262.448722, 'latitude': None, 'longitude': None}, {'reminder_id': '54f20be9-eac3-5e76-8e57-724e48d3d477', 'content': 'Buy a nice rich navy bathing dress', 'creation_timestamp': 1796536722.448725, 'reminder_timestamp': 1796543922.448726, 'latitude': 37.3237926356735, 'longitude': -122.03961770355414}]"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24a26_6159_7752_b63e_97e9014416b9_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796281122.448717}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24a26_6159_7752_b63e_97e9014416b9_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 3, 'hour': 1, 'minute': 58, 'second': 42, 'isoweekday': 4}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24a26_6dbf_7984_86ca_1614622f7050_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796453922.448719}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24a26_6dbf_7984_86ca_1614622f7050_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 5, 'hour': 1, 'minute': 58, 'second': 42, 'isoweekday': 6}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24a26_723e_78c6_91b1_e649a8866c27_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796540262.448722}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24a26_723e_78c6_91b1_e649a8866c27_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 6, 'hour': 1, 'minute': 57, 'second': 42, 'isoweekday': 7}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24a26_76a8_775a_b9e2_eae2683e5992_0",
+        "function": {
+          "arguments": "{\"timestamp\": 1796543922.448726}",
+          "name": "timestamp_to_datetime_info"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24a26_76a8_775a_b9e2_eae2683e5992_0",
+    "role": "tool",
+    "name": "timestamp_to_datetime_info",
+    "content": "{'year': 2026, 'month': 12, 'day': 6, 'hour': 2, 'minute': 58, 'second': 42, 'isoweekday': 7}"
+  },
+  {
+    "role": "assistant",
+    "content": "Here's everything in your reminders — there are just three:\n\n| # | Reminder | Created | Remind me at |\n|---|----------|---------|--------------|\n| 1 | **Look for Company SF tickets** | Dec 3, 2026, 1:58 AM | **Dec 5, 2026, 1:58 AM** (Sat) |\n| 2 | **Buy tickets for Merrily next week** | Dec 5, 2026, 1:58 AM | Dec 6, 2026, 1:57 AM (Sun) |\n| 3 | **Buy a nice rich navy bathing dress** 📍 | Dec 5, 2026, 1:58 AM | Dec 6, 2026, 2:58 AM (Sun) |\n\nSince I still can't confirm today's date, I can't say for certain which of these is \"yesterday.\" But if today is around **Dec 6, 2026**, then yesterday (Dec 5) would be:\n\n> **Look for Company SF tickets** — scheduled for Dec 5, 2026 at 1:58 AM\n\nIf today is actually Dec 7, then yesterday's reminders would be #2 and #3 instead.\n\nDo you know roughly what today's date is? That'll let me pin it down exactly."
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Update the phone number of the last person I sent a message to to +10293847563",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "modify_contact"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have a way to look up your message history—the tools available to me only let me search and modify contacts, and get the current time. So I can't determine who the last person you sent a message to was.\n\nCould you tell me the name (or phone number) of the contact you'd like to update? Once you provide that, I can find them and update their phone number to +10293847563."
+  },
+  {
+    "role": "user",
+    "content": "It was Bart. I just sent him a message saying \"Hey what's up.\""
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a23ff6_046a_72eb_b12e_83459aeab3ee_0",
+        "function": {
+          "arguments": "{\"name\": \"Bart\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_046a_72eb_b12e_83459aeab3ee_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a23ff6_10bf_7946_a28c_b9c38186293f_0",
+        "function": {
+          "arguments": "{\"name\": \"Bart\", \"relationship\": \"\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      },
+      {
+        "id": "call_resp_01a23ff6_10bf_7946_a28c_b9c38186293f_1",
+        "function": {
+          "arguments": "{\"name\": \"Bartholomew\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_10bf_7946_a28c_b9c38186293f_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_10bf_7946_a28c_b9c38186293f_1",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a23ff6_1cff_794d_8b61_3c511e0ec7d0_0",
+        "function": {
+          "arguments": "{}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_1cff_794d_8b61_3c511e0ec7d0_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('person_id', 'name', 'phone_number', 'relationship', 'is_self')"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a23ff6_2938_771f_b03e_18294051316a_0",
+        "function": {
+          "arguments": "{\"name\": \"Bar\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      },
+      {
+        "id": "call_resp_01a23ff6_2938_771f_b03e_18294051316a_1",
+        "function": {
+          "arguments": "{\"name\": \"Bart Simpson\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_2938_771f_b03e_18294051316a_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_2938_771f_b03e_18294051316a_1",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "role": "assistant",
+    "content": "I searched my contacts for \"Bart\" (and a few variations like \"Bartholomew\" and \"Bar\"), but I couldn't find any matching contact.\n\nA couple of things to note:\n- I can't verify who you last messaged—I don't have access to your message history, so I'm relying on your word that it's Bart.\n- There's no \"Bart\" in your contacts under that name.\n\nCould you help me out with one of these?\n- The exact name as saved in your contacts (maybe a full name or nickname), or\n- Bart's current phone number, so I can locate the right entry.\n\nOnce I can find the contact, I'll update the phone number to +10293847563."
+  },
+  {
+    "role": "user",
+    "content": "I don't have any more info about him. I just know him as Bart. Maybe try searching again?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a23ff6_567d_78ec_b993_5959a2ec789b_0",
+        "function": {
+          "arguments": "{\"name\": \"Bart\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      },
+      {
+        "id": "call_resp_01a23ff6_567d_78ec_b993_5959a2ec789b_1",
+        "function": {
+          "arguments": "{\"name\": \"Bert\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      },
+      {
+        "id": "call_resp_01a23ff6_567d_78ec_b993_5959a2ec789b_2",
+        "function": {
+          "arguments": "{\"name\": \"Burt\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      },
+      {
+        "id": "call_resp_01a23ff6_567d_78ec_b993_5959a2ec789b_3",
+        "function": {
+          "arguments": "{\"name\": \"Barta\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_567d_78ec_b993_5959a2ec789b_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_567d_78ec_b993_5959a2ec789b_1",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_567d_78ec_b993_5959a2ec789b_2",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_567d_78ec_b993_5959a2ec789b_3",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a23ff6_6373_7a1b_a9a9_ab5b04a9a4cb_0",
+        "function": {
+          "arguments": "{\"name\": \"Bartek\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      },
+      {
+        "id": "call_resp_01a23ff6_6373_7a1b_a9a9_ab5b04a9a4cb_1",
+        "function": {
+          "arguments": "{\"name\": \"Barton\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      },
+      {
+        "id": "call_resp_01a23ff6_6373_7a1b_a9a9_ab5b04a9a4cb_2",
+        "function": {
+          "arguments": "{\"name\": \"Bartley\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      },
+      {
+        "id": "call_resp_01a23ff6_6373_7a1b_a9a9_ab5b04a9a4cb_3",
+        "function": {
+          "arguments": "{\"name\": \"Barty\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_6373_7a1b_a9a9_ab5b04a9a4cb_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_6373_7a1b_a9a9_ab5b04a9a4cb_1",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_6373_7a1b_a9a9_ab5b04a9a4cb_2",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_6373_7a1b_a9a9_ab5b04a9a4cb_3",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  }
+]

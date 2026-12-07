@@ -1,0 +1,21 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "timestamp_to_datetime_info",
+   "description": "Convert POSIX timestamp to a dictionary of date time information, including\n    [\"year\", \"month\", \"day\", \"hour\", \"minute\", \"second\", \"isoweekday\"]\n    isoweekday ranges from [1, 7]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "timestamp": {
+      "type": "number",
+      "description": "Float representing POSIX timestamp"
+     }
+    },
+    "required": [
+     "timestamp"
+    ]
+   }
+  }
+ }
+]

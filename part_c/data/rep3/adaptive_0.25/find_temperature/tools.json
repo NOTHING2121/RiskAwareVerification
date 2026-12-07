@@ -1,0 +1,27 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "search_weather_around_lat_lon",
+   "description": "Search for weather information around a latitude and longitude, right now or sometime in the future Search results contains weather forcast various optional information, including but not limited to\n    - condition: RAIN / CLOUDY ...\n    - temperature:  In Celsius\n    - humidity\n    - country\n    - state\n    - timezone",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "days": {
+      "type": "integer",
+      "description": "Number of days to search for past the current time. Defaults to current day if not provided."
+     },
+     "latitude": {
+      "type": "number",
+      "description": "Latitude to search around. Defaults to current latitude if not provided"
+     },
+     "longitude": {
+      "type": "number",
+      "description": "Longitude to search around. Defaults to current longitude if not provided"
+     }
+    },
+    "required": []
+   }
+  }
+ }
+]

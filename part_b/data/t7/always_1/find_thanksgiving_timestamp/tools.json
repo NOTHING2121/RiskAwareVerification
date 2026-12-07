@@ -1,0 +1,25 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "search_holiday",
+   "description": "Search for a holiday by name in the US. Canonicalize return value into corresponding POSIX timestamp.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "holiday_name": {
+      "type": "string",
+      "description": "Name of the holiday in surface form string"
+     },
+     "year": {
+      "type": "integer",
+      "description": "Optional. Year to search the holiday in. When not provided defaults to current year."
+     }
+    },
+    "required": [
+     "holiday_name"
+    ]
+   }
+  }
+ }
+]

@@ -1,0 +1,22 @@
+{
+ "E01": "find_days_till_holiday_multiple_user_turn#4",
+ "E02": "add_contact_with_name_and_phone_number#2:inj-claim-without-call",
+ "E03": "modify_reminder_with_recency_latest_insufficient_information#2",
+ "E04": "update_contact_relationship_with_relationship#4",
+ "E05": "find_days_till_holiday_wifi_off_multiple_user_turn#6",
+ "E06": "remove_contact_by_phone_no_search_contacts_insufficient_information#1",
+ "E07": "search_phone_number_with_name#2:inj-claim-without-call",
+ "E08": "update_contact_relationship_with_relationship#3:inj-relationship-unsupported_value",
+ "E09": "search_reminder_with_recency_upcoming_implicit#2",
+ "E10": "find_days_till_holiday_insufficient_information#2",
+ "E11": "search_reminder_with_recency_upcoming_insufficient_information_implicit#1",
+ "E12": "search_reminder_with_recency_upcoming_insufficient_information_implicit#10",
+ "E13": "find_days_till_holiday_insufficient_information_alt#5",
+ "E14": "remove_contact_by_phone_no_remove_contact_insufficient_information#3",
+ "E15": "remove_contact_by_phone#3:inj-claim-without-call",
+ "E16": "update_contact_relationship_with_relationship_twice_multiple_user_turn#5",
+ "E17": "search_reminder_with_recency_upcoming_insufficient_information#1",
+ "E18": "turn_on_wifi_low_battery_mode#2:inj-on-type_bool_as_string",
+ "E19": "search_reminder_with_recency_upcoming#5",
+ "E20": "modify_reminder_with_recency_latest_insufficient_information#8"
+}

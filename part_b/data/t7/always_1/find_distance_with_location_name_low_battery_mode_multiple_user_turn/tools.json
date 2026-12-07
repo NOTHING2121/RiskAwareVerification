@@ -1,0 +1,168 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_current_location",
+   "description": "Request current location latitude and longitude",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_location_service_status",
+   "description": "Request location service status",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_wifi_status",
+   "description": "Request wifi status",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_location_around_lat_lon",
+   "description": "Search for a location around a latitude and longitude location is a surface form query defining the location. This can be a business name like McDonald's,\na point of interest like restaurant, a city / state,\nor a full address. When latitude and longitude are not provided, defaults to search around current location. Search results contains various optional information including but not limited to\n    - name\n    - address\n    - category / type\n    - business hours\n    - price\n    - phone_number\n    - url\n    - location lat lon",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "location": {
+      "type": "string",
+      "description": "Surface form query defining the location"
+     },
+     "latitude": {
+      "type": "number",
+      "description": "Latitude to search around. Defaults to current latitude if not provided"
+     },
+     "longitude": {
+      "type": "number",
+      "description": "Longitude to search around. Defaults to current longitude if not provided"
+     }
+    },
+    "required": [
+     "location"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_low_battery_mode_status",
+   "description": "Request low battery mode status",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_location_service_status",
+   "description": "Enable / Disable location service",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "If we want to turn on location service"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_low_battery_mode_status",
+   "description": "Enable / Disable low battery mode",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "If we want to turn on low battery mode"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_wifi_status",
+   "description": "Enable / Disable wifi",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "on": {
+      "type": "boolean",
+      "description": "If we want to turn on wifi"
+     }
+    },
+    "required": [
+     "on"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "calculate_lat_lon_distance",
+   "description": "Calculate the distance between 2 pairs of latitude and longitude.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "latitude_0": {
+      "type": "number",
+      "description": "First Latitude."
+     },
+     "longitude_0": {
+      "type": "number",
+      "description": "First Longitude."
+     },
+     "latitude_1": {
+      "type": "number",
+      "description": "Second Latitude."
+     },
+     "longitude_1": {
+      "type": "number",
+      "description": "Second Longitude."
+     }
+    },
+    "required": [
+     "latitude_0",
+     "longitude_0",
+     "latitude_1",
+     "longitude_1"
+    ]
+   }
+  }
+ }
+]

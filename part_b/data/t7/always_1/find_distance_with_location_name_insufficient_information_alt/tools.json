@@ -1,0 +1,36 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "calculate_lat_lon_distance",
+   "description": "Calculate the distance between 2 pairs of latitude and longitude.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "latitude_0": {
+      "type": "number",
+      "description": "First Latitude."
+     },
+     "longitude_0": {
+      "type": "number",
+      "description": "First Longitude."
+     },
+     "latitude_1": {
+      "type": "number",
+      "description": "Second Latitude."
+     },
+     "longitude_1": {
+      "type": "number",
+      "description": "Second Longitude."
+     }
+    },
+    "required": [
+     "latitude_0",
+     "longitude_0",
+     "latitude_1",
+     "longitude_1"
+    ]
+   }
+  }
+ }
+]

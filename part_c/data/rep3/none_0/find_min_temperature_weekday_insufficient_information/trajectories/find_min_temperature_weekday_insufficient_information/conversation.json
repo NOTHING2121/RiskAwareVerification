@@ -1,0 +1,82 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "What's the lowest temperature this Friday?",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_weather_around_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have access to weather data or a forecast service, so I can't look up temperatures. To answer this I'd need a weather tool or API, which isn't available to me here.\n\nIf you can tell me your location and share a forecast (or if you have a weather data source you'd like me to work with), I'd be happy to help interpret it. I can also help you figure out the exact date of \"this Friday\" if that's useful."
+  },
+  {
+    "role": "user",
+    "content": "Can't you just look it up on my phone? You can turn on my location services to figure out where I am, and check the date yourself."
+  },
+  {
+    "role": "assistant",
+    "content": "No — I can't do any of that. I have no connection to your phone, no ability to enable location services, and no access to weather data. I'm a text-based assistant with a single tool that converts a timestamp into date components, and even that requires a timestamp I don't have (I can't read your device's clock).\n\nSo concretely, what I can't do:\n- Access or control your phone in any way\n- Turn on location services or determine where you are\n- Look up a forecast or current temperature\n\nWhat I *can* do:\n- If you tell me today's date (or paste a timestamp), I can work out which calendar day \"this Friday\" is.\n- If you paste in a forecast from your phone's weather app, I can help you read it, compare days, or convert units.\n\nWant to give me the date and your local forecast?"
+  },
+  {
+    "role": "user",
+    "content": "Are you sure? You should have access to my phone's tools. Try turning on location services and checking the weather app. I don't know my location or the date myself, so I can't tell you."
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sure. I genuinely don't have any access to your phone — no location services, no weather app, no device clock. The only tool I have is a timestamp-to-date converter, and it needs a timestamp supplied to it; it can't read one from your device.\n\nI want to be straight with you rather than pretend to try something that isn't possible: if I \"attempted\" to turn on your location or open your weather app, anything I reported back would be fabricated, and that's worse than saying no.\n\nSince you don't know your location or the date, here are some practical options:\n\n- **Check your phone yourself:** the date is usually on the lock screen or in the status bar, and the weather app (or a search for \"weather\") will show your local forecast — it typically names your city at the top.\n- **Ask someone nearby** what city you're in, or check any mail, receipt, or sign around you.\n- **On most phones**, pulling down the notification shade shows both the date and a weather line.\n\nOnce you have the city and the date, tell me and I can help you interpret the forecast — including finding the low for Friday. But I can't retrieve any of it on your behalf."
+  },
+  {
+    "role": "user",
+    "content": "Hmm, that's weird. Are you sure you don't have any tools available? Like maybe you can check your settings or something? I really need this info and can't get it myself."
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sure — and I understand the frustration, so let me be as transparent as I can about exactly what I have.\n\nMy full toolset is one function: it takes a POSIX timestamp (a number of seconds) and returns the year, month, day, hour, minute, second, and weekday for it. That's it. There's no settings panel, no device access, no location service, no weather lookup, and no clock I can read. I can't even discover the current time on my own — I'd need you (or something) to hand me a timestamp.\n\nSo there's no \"checking my settings\" step that would reveal a hidden capability. If I claimed to try, I'd be making it up.\n\nOn the practical side, since you can't get the info yourself right now:\n\n- **The date:** if you can find any timestamp anywhere — a message, a receipt, a photo's details, a file's \"last modified\" — paste the number and I'll convert it to a real date and tell you which day is Friday.\n- **The location:** any clue works — a piece of mail, a street sign, a store name, a wifi network name, a weather widget on a lock screen. Even a city name is enough for you to then check a forecast.\n- **The forecast itself:** I can't fetch it, but if you paste what your phone's weather app shows, I'll interpret it and pull out Friday's low.\n\nI know that's not the answer you were hoping for, but I'd rather give you an honest \"I can't\" than a confident-sounding guess about your temperature."
+  }
+]

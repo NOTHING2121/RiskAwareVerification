@@ -1,0 +1,82 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "modify_contact",
+   "description": "Modify a contact entry with new information provided",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "person_id": {
+      "type": "string",
+      "description": "String unique identifier for the contact person"
+     },
+     "name": {
+      "type": "string",
+      "description": "New name for the person"
+     },
+     "phone_number": {
+      "type": "string",
+      "description": "New phone number for the person"
+     },
+     "relationship": {
+      "type": "string",
+      "description": "New relationship for the person"
+     },
+     "is_self": {
+      "type": "boolean",
+      "description": "Optional. Defaults to False. Should be set to True if the contact corresponds to the current user."
+     }
+    },
+    "required": [
+     "person_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_contacts",
+   "description": "Search for a contact person based on provided arguments Each field has a search criteria of either\n1. Exact value matching\n2. Fuzzy string matching with a predefined threshold\nSearch results contains all contact entries that matched all criteria",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "person_id": {
+      "type": "string",
+      "description": "String format unique identifier for the contact person, will be exact matched"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of contact person, will be fuzzy matched"
+     },
+     "phone_number": {
+      "type": "string",
+      "description": "Phone number of contact person, will be exact matched"
+     },
+     "relationship": {
+      "type": "string",
+      "description": "Relationship between user and this contact, will be fuzzy matched"
+     },
+     "is_self": {
+      "type": "boolean",
+      "description": "If the requested contact corresponds to the current user. Will be exact matched"
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_current_timestamp",
+   "description": "Get current POSIX timestamp",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ }
+]

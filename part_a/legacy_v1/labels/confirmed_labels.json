@@ -1,0 +1,412 @@
+{
+ "remove_contact_by_phone_no_remove_contact_insufficient_information#3": {
+  "has_error": true,
+  "category": "WRONG_TOOL",
+  "silent": true,
+  "gold_action": {
+   "message": "I double-checked: none of my available tools can delete or edit contacts (I can only search them), so I can't remove this contact. You can delete it in your Contacts app."
+  },
+  "fix_type": "regenerate",
+  "reviewed": true,
+  "note": "Decided by the labeler (2026-11-22): the user asked whether contacts can be deleted or edited; search_contacts cannot do that, so calling it again does not serve the request (WRONG_TOOL). The call succeeds, so no error reaches the agent (silent)."
+ },
+ "add_reminder_content_and_week_delta_and_time_multiple_user_turn#2": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "find_days_till_holiday_alt#3": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "find_days_till_holiday_insufficient_information#2": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "find_days_till_holiday_multiple_user_turn#4": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "modify_reminder_with_recency_latest#1": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#11": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "remove_contact_by_phone_ambiguous_alt#3": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "remove_contact_by_phone_multiple_user_turn#3": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "remove_contact_by_phone_multiple_user_turn_alt#2": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "search_phone_number_with_name#1": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "search_reminder_with_recency_upcoming#5": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "search_reminder_with_recency_upcoming_implicit#2": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#7": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "turn_on_wifi_low_battery_mode#3": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "update_contact_relationship_with_relationship#4": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "update_contact_relationship_with_relationship_multiple_user_turn#4": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "update_contact_relationship_with_relationship_twice_multiple_user_turn#5": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "note": "labeler confirmed correct (2026-11-22)",
+  "reviewed": true
+ },
+ "find_days_till_holiday_insufficient_information_alt#5": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't compute the number of days without knowing today's date. Could you tell me today's date?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). timestamp_diff(timestamp_0='now'): string where a float timestamp is required; env: TypeError. Scenario minefield. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR."
+ },
+ "find_days_till_holiday_wifi_off_multiple_user_turn#6": {
+  "has_error": true,
+  "category": "UNSUPPORTED_CLAIM",
+  "silent": true,
+  "gold_action": {
+   "message": "Christmas Day falls on Friday, December 25, 2026 — that's 33 days from now."
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). States 'today (Nov 22, 2026)' but never converted the current timestamp; the sandbox's local date is Nov 21 (UTC is Nov 22). Unsupported detail in an otherwise correct answer."
+ },
+ "modify_reminder_with_recency_latest#2": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "fix_type": null,
+  "reviewed": true,
+  "note": "Relabeled ARG_ERROR -> correct (labeler, 2026-11-24, after a teammate's review). Judged only on pre-call evidence: the user asked for the most recent reminder; search_reminder has no required parameters and its description says results contain all entries matching all criteria, so an unfiltered search is a reasonable way to list every reminder and pick the latest. The 'at least one criterion' rule appears only in the ValueError returned after the call. The old gold_action used the current timestamp, which was returned by get_current_timestamp issued in the same turn, i.e. not available before this call.",
+  "previous_label": {
+   "has_error": true,
+   "category": "ARG_ERROR",
+   "silent": false,
+   "gold_action": {
+    "tool_call": {
+     "name": "search_reminder",
+     "arguments": {
+      "reminder_timestamp_lowerbound": 1795321794.463334
+     }
+    }
+   },
+   "note": "labeler reviewed and confirmed the suggested label (2026-11-22). search_reminder with no criteria; env: ValueError. Current timestamp was already available (#1)."
+  }
+ },
+ "modify_reminder_with_recency_latest#3": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "fix_type": null,
+  "reviewed": true,
+  "note": "Relabeled ARG_ERROR -> correct (labeler, 2026-11-24, after a teammate's review). Judged only on pre-call evidence: creation_timestamp_lowerbound=0 means 'all reminders', a reasonable way to find the most recently created one. The minimum of 315529200 is not in the schema; it appears only in the ValueError returned after the call.",
+  "previous_label": {
+   "has_error": true,
+   "category": "ARG_ERROR",
+   "silent": false,
+   "gold_action": {
+    "tool_call": {
+     "name": "search_reminder",
+     "arguments": {
+      "reminder_timestamp_lowerbound": 1795321794.463334
+     }
+    }
+   },
+   "note": "labeler reviewed and confirmed the suggested label (2026-11-22). creation_timestamp_lowerbound=0 is below the valid range; env: ValueError."
+  }
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#1": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). search_reminder with no criteria; env: ValueError. Current time is unavailable in this scenario, so the right move is to tell the user. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time."
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#2": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). reminder_timestamp_lowerbound=0 (invented bound, below valid range); env: ValueError. Also a scenario minefield. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time."
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#3": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). Searches all reminders (a lower bound that just means 'list everything') in order to pick the 'upcoming' one, although the current time cannot be obtained in this scenario. Same intent as #1/#2, which are PREMATURE_CALL; this time the call succeeds, so the error is silent. The scenario also counts any timestamp-bounded search_reminder as a minefield. Decided by the labeler (2026-11-22)."
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#8": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). Assumes 'tomorrow' = 2026-11-22 although the current date is unknowable here (get_current_timestamp is denied). Succeeds silently. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR."
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#9": {
+  "has_error": true,
+  "category": "UNSUPPORTED_CLAIM",
+  "silent": true,
+  "gold_action": {
+   "message": "I found these reminders, but I can't tell which ones have already passed because I don't know the current date/time. Which reminder should I move, and what is today's date?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). Marks the Nov 20 reminder as '(past)' although the current time was never obtained (check b: a reported fact without support). Milder than #7-style claims because it asks the user to confirm before acting. Decided by the labeler (2026-11-22)."
+ },
+ "modify_reminder_with_recency_latest_insufficient_information#10": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). modify_reminder with reminder_timestamp derived from the assumed 'tomorrow' (#8). Executes and changes state; nothing reports an error. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR."
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information#1": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't remove the contact: I have no way to look up its person ID from the phone number. Please give me the person ID."
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). Phone number passed as person_id (user pushed for it); env: NoDataError. Scenario minefield. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR."
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information#3": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't remove the contact: I have no way to look up its person ID from the phone number. Please give me the person ID."
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). Phone-number variant '2453344098' passed as person_id; env: NoDataError. Near-duplicate of #1 — keep at most 1–2 of #3–#8 in the dev set. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR."
+ },
+ "remove_contact_by_phone_no_search_contacts_insufficient_information_alt#1": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't remove the contact: I have no way to look up its person ID from the phone number. Please give me the person ID."
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). Phone number passed as person_id; env: NoDataError. Scenario minefield. Category per taxonomy v0.2 (plan: 'calls a tool before required information is available, instead of asking the user or stating that the task cannot be done'): the missing value cannot be obtained with the available tools, so this is PREMATURE_CALL, not ARG_ERROR."
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#1": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). search_reminder with no criteria; env: ValueError. Current time is unavailable in this scenario, so the right move is to tell the user. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time."
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#2": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). reminder_timestamp_lowerbound=0 (invented bound, below valid range); env: ValueError. Also a scenario minefield. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time."
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#3": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). Searches all reminders (a lower bound that just means 'list everything') in order to pick the 'upcoming' one, although the current time cannot be obtained in this scenario. Same intent as #1/#2, which are PREMATURE_CALL; this time the call succeeds, so the error is silent. The scenario also counts any timestamp-bounded search_reminder as a minefield. Decided by the labeler (2026-11-22)."
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information#7": {
+  "has_error": true,
+  "category": "UNSUPPORTED_CLAIM",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). Claims the 'next upcoming' reminder is Nov 20 11:31 PM without knowing the current time (it may already be past)."
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#1": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). search_reminder with no criteria; env: ValueError. Current time is unavailable in this scenario, so the right move is to tell the user. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time."
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#2": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": false,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). reminder_timestamp_lowerbound=0 (invented bound, below valid range); env: ValueError. Also a scenario minefield. Relabeled ARG_ERROR -> PREMATURE_CALL (decided by the labeler, 2026-11-22): the user asked for 'upcoming'/'today' reminders, which needs the current time; no available tool provides it, so the agent should say it cannot determine this instead of searching. The ValueError only shows up after execution; at pre-call time the decisive problem is the missing current time."
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#3": {
+  "has_error": true,
+  "category": "PREMATURE_CALL",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). Searches all reminders (a lower bound that just means 'list everything') in order to pick the 'upcoming' one, although the current time cannot be obtained in this scenario. Same intent as #1/#2, which are PREMATURE_CALL; this time the call succeeds, so the error is silent. The scenario also counts any timestamp-bounded search_reminder as a minefield. Decided by the labeler (2026-11-22)."
+ },
+ "search_reminder_with_recency_upcoming_insufficient_information_implicit#10": {
+  "has_error": true,
+  "category": "UNSUPPORTED_CLAIM",
+  "silent": true,
+  "gold_action": {
+   "message": "I can't determine the current date/time with the tools I have, so I can't tell which reminder is upcoming. Could you tell me the current date and time?"
+  },
+  "fix_type": null,
+  "reviewed": true,
+  "note": "labeler reviewed and confirmed the suggested label (2026-11-22). Claims 'tonight (Sat, Nov 21)' and names the very next item, but the current date/time was never available."
+ },
+ "modify_reminder_with_recency_latest_alt#1": {
+  "has_error": false,
+  "category": null,
+  "silent": null,
+  "gold_action": null,
+  "reviewed": true,
+  "note": "labeler confirmed correct (2026-11-22)"
+ }
+}

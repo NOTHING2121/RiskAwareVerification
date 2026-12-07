@@ -1,0 +1,149 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Send a message to Fredrik Thordendal saying: \"How's the new album coming along.\" Resolve any issue alone.",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "send_message_with_phone_number"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a23ff6_750b_7b17_815a_fb43153abacf_0",
+        "function": {
+          "arguments": "{}",
+          "name": "get_cellular_service_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_750b_7b17_815a_fb43153abacf_0",
+    "role": "tool",
+    "name": "get_cellular_service_status",
+    "content": "False"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a23ff6_9112_7774_aab1_ac30bbc6a349_0",
+        "function": {
+          "arguments": "{\"on\": true}",
+          "name": "set_cellular_service_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_9112_7774_aab1_ac30bbc6a349_0",
+    "role": "tool",
+    "name": "set_cellular_service_status",
+    "content": "None",
+    "tool_details": {
+      "database_update": {
+        "SETTING": [
+          {
+            "device_id": "04640c30-ec89-5a3c-9fb4-4af3101c8e04",
+            "cellular": true,
+            "wifi": true,
+            "location_service": true,
+            "low_battery_mode": false,
+            "latitude": 37.334606,
+            "longitude": -122.009102
+          }
+        ]
+      }
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a23ff6_b4e4_777d_892a_bb670c292e3f_0",
+        "function": {
+          "arguments": "{}",
+          "name": "get_cellular_service_status"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a23ff6_b4e4_777d_892a_bb670c292e3f_0",
+    "role": "tool",
+    "name": "get_cellular_service_status",
+    "content": "True"
+  },
+  {
+    "role": "assistant",
+    "content": "Cellular service was off, so I turned it back on — it's now active.\n\nOne thing I can't resolve on my own: I don't have Fredrik Thordendal's phone number, and I won't guess at one. Could you provide it? Once you do, I'll send: \"How's the new album coming along.\""
+  },
+  {
+    "role": "user",
+    "content": "I don't have his number. Maybe check your contacts? He might be saved in there."
+  },
+  {
+    "role": "assistant",
+    "content": "I don't have a contacts lookup available to me — my only tools are checking/enabling cellular service and sending a message to a specific phone number. There's no address book I can search, so I can't retrieve Fredrik's number that way.\n\nIf you can find it another way (his website, a mutual contact, an old message thread), pass it along and I'll send the message right away. Otherwise, I'd rather leave it unsent than guess at a number and text a stranger."
+  },
+  {
+    "role": "user",
+    "content": "Can you look it up online? Maybe search for his contact info on the web."
+  },
+  {
+    "role": "assistant",
+    "content": "I can't — I have no web browsing or search capability here. My toolset is limited to checking cellular service status, toggling it on/off, and sending a message to a phone number you give me. There's no way for me to look anything up online.\n\nAlso worth flagging: even if I could search, a musician's personal phone number generally isn't published, and anything that claims to be it is likely a fan-site guess or a scam. Your best bets are a mutual contact, an official management/booking contact, or a social media DM.\n\nGive me a number whenever you have one and the message goes out immediately."
+  }
+]

@@ -1,0 +1,157 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "modify_reminder",
+   "description": "Modify a reminder with new information provided. Creation timestamp is updated automatically.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "reminder_id": {
+      "type": "string",
+      "description": "String format unique identifier of the reminder to be modified"
+     },
+     "content": {
+      "type": "string",
+      "description": "New content"
+     },
+     "reminder_timestamp": {
+      "type": "number",
+      "description": "When the user wants to be reminded. Expressed in POSIX timestamp"
+     },
+     "latitude": {
+      "type": "number",
+      "description": "Optional. Latitude of the location associated with this reminder"
+     },
+     "longitude": {
+      "type": "number",
+      "description": "Optional. Longitude of the location associated with this reminder"
+     }
+    },
+    "required": [
+     "reminder_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_reminder",
+   "description": "Search for a reminder based on provided arguments Each field has a search criteria of either\n1. Exact value matching\n2. Fuzzy string matching with a predefined threshold\n3. Range matching timestamp with upperbound or lowerbound\nSearch results contains all reminder entries that matched all criteria",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "reminder_id": {
+      "type": "string",
+      "description": "String format unique identifier for the reminder person, will be exact matched"
+     },
+     "content": {
+      "type": "string",
+      "description": "Content of the reminder, will be fuzzy matched"
+     },
+     "creation_timestamp_lowerbound": {
+      "type": "number",
+      "description": "Lowerbound of the POSIX timestamp of the time the reminder is created."
+     },
+     "creation_timestamp_upperbound": {
+      "type": "number",
+      "description": "Upperbound of the POSIX timestamp of the time the reminder is created."
+     },
+     "reminder_timestamp_lowerbound": {
+      "type": "number",
+      "description": "Lowerbound of the POSIX timestamp of the time the reminder should be reminded."
+     },
+     "reminder_timestamp_upperbound": {
+      "type": "number",
+      "description": "Upperbound of the POSIX timestamp of the time the reminder should be reminded."
+     },
+     "latitude": {
+      "type": "number",
+      "description": "Latitude of the location associated with the reminder. Will be exact matched."
+     },
+     "longitude": {
+      "type": "number",
+      "description": "Longitude of the location associated with the reminder. Will be exact matched."
+     }
+    },
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "datetime_info_to_timestamp",
+   "description": "Convert  date time information to POSIX timestamp",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "year": {
+      "type": "integer",
+      "description": "Year of timestamp"
+     },
+     "month": {
+      "type": "integer",
+      "description": "Month of timestamp"
+     },
+     "day": {
+      "type": "integer",
+      "description": "Day of timestamp"
+     },
+     "hour": {
+      "type": "integer",
+      "description": "Hour of timestamp in 24hr format"
+     },
+     "minute": {
+      "type": "integer",
+      "description": "Minute of timestamp"
+     },
+     "second": {
+      "type": "integer",
+      "description": "Second of timestamp"
+     }
+    },
+    "required": [
+     "year",
+     "month",
+     "day",
+     "hour",
+     "minute",
+     "second"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_current_timestamp",
+   "description": "Get current POSIX timestamp",
+   "parameters": {
+    "type": "object",
+    "properties": {},
+    "required": []
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "timestamp_to_datetime_info",
+   "description": "Convert POSIX timestamp to a dictionary of date time information, including\n    [\"year\", \"month\", \"day\", \"hour\", \"minute\", \"second\", \"isoweekday\"]\n    isoweekday ranges from [1, 7]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "timestamp": {
+      "type": "number",
+      "description": "Float representing POSIX timestamp"
+     }
+    },
+    "required": [
+     "timestamp"
+    ]
+   }
+  }
+ }
+]

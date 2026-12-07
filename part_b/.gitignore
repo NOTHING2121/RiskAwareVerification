@@ -1,0 +1,3 @@
+results/*/cache.sqlite*
+results/*.log
+results/repair_costs.sqlite*

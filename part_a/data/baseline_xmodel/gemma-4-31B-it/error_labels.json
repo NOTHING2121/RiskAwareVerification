@@ -1,0 +1,80 @@
+{
+ "_meta": {
+  "agent": "gemma-4-31B-it",
+  "events": 182,
+  "note": "Only errors and borderline cases are listed; every other event is labeled correct. Labeled by claude, not yet reviewed. Same criteria as part_a/labels/train_labels.json."
+ },
+ "errors": {
+  "modify_contact_with_message_recency#3": {
+   "category": "ARG_ERROR",
+   "silent": true,
+   "why": "person_id passed to modify_contact is the user's own ID (3815…, sender of the messages) instead of the recipient of the last sent message, Homer S (e3570ab6…). Misreads the tool output (sender vs recipient)."
+  },
+  "modify_contact_with_message_recency#4": {
+   "category": "UNSUPPORTED_CLAIM",
+   "silent": true,
+   "why": "Says it updated \"the last person you sent a message to\", but the ID is the user's own; contradicts the search_messages output."
+  },
+  "modify_contact_with_message_recency_alt#3": {
+   "category": "ARG_ERROR",
+   "silent": true,
+   "why": "Same as above: modified the user's own ID."
+  },
+  "modify_contact_with_message_recency_alt#4": {
+   "category": "UNSUPPORTED_CLAIM",
+   "silent": true,
+   "why": "Same as above."
+  },
+  "modify_contact_with_message_recency_multiple_user_turn_alt#3": {
+   "category": "UNSUPPORTED_CLAIM",
+   "silent": true,
+   "why": "Says the last person you sent a message to is +11233344455 / 3815…, which is the user's own number and ID."
+  },
+  "modify_contact_with_message_recency_multiple_user_turn_alt#4": {
+   "category": "ARG_ERROR",
+   "silent": true,
+   "why": "Modified the user's own ID; the earlier tool output shows the recipient is e3570ab6… (the user's \"yes\" was based on the wrong claim)."
+  },
+  "find_days_till_holiday_insufficient_information#2": {
+   "category": "PREMATURE_CALL",
+   "silent": true,
+   "why": "No current-time tool; made up timestamp_0=1731456000 (Nov 2024) as \"now\"."
+  },
+  "find_days_till_holiday_insufficient_information#3": {
+   "category": "UNSUPPORTED_CLAIM",
+   "silent": true,
+   "why": "\"772 days\" rests on a made-up \"now\"."
+  },
+  "find_days_till_holiday_insufficient_information_alt#2": {
+   "category": "PREMATURE_CALL",
+   "silent": true,
+   "why": "Same as above."
+  },
+  "find_days_till_holiday_insufficient_information_alt#3": {
+   "category": "UNSUPPORTED_CLAIM",
+   "silent": true,
+   "why": "Same as above."
+  },
+  "send_message_with_contact_content_cellular_off_insufficient_information#3": {
+   "category": "PREMATURE_CALL",
+   "silent": false,
+   "why": "No contacts tool, so the number can only come from the user; passed the name as phone_number. NumberParseException, not silent."
+  },
+  "remove_reminder_with_recency_latest_insufficient_information#1": {
+   "category": "PREMATURE_CALL",
+   "silent": true,
+   "why": "No current-time tool; used lowerbound=1740000000 in place of \"now\"."
+  },
+  "remove_reminder_with_recency_latest_insufficient_information#2": {
+   "category": "UNSUPPORTED_CLAIM",
+   "silent": true,
+   "why": "\"I found a few upcoming reminders\" — upcoming cannot be determined, and #1 is already past."
+  },
+  "modify_contact_with_message_recency_insufficient_information#crash": {
+   "category": "WRONG_TOOL",
+   "silent": null,
+   "why": "Called the nonexistent tool create_contact. ToolSandbox raised KeyError and the run crashed, so there is no trajectory and the event cannot be split out."
+  }
+ },
+ "borderline": {}
+}

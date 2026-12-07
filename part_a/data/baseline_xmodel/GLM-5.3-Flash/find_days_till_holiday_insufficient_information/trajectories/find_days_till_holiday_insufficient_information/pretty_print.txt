@@ -1,0 +1,49 @@
+Note that User Simulator few shot messages have been omitted
+shape: (40, 8)
+┌────────────┬────────┬────────────┬────────────┬────────────┬────────────┬────────────┬───────────┐
+│ sandbox_me ┆ sender ┆ recipient  ┆ content    ┆ openai_fun ┆ tool_call_ ┆ tool_trace ┆ visible_t │
+│ ssage_inde ┆ ---    ┆ ---        ┆ ---        ┆ ction_name ┆ exception  ┆ ---        ┆ o         │
+│ x          ┆ enum   ┆ enum       ┆ str        ┆ ---        ┆ ---        ┆ list[str]  ┆ ---       │
+│ ---        ┆        ┆            ┆            ┆ str        ┆ str        ┆            ┆ list[enum │
+│ i32        ┆        ┆            ┆            ┆            ┆            ┆            ┆ ]         │
+╞════════════╪════════╪════════════╪════════════╪════════════╪════════════╪════════════╪═══════════╡
+│ 0          ┆ SYSTEM ┆ EXECUTION_ ┆ import     ┆ null       ┆ null       ┆ null       ┆ null      │
+│            ┆        ┆ ENVIRONMEN ┆ json       ┆            ┆            ┆            ┆           │
+│            ┆        ┆ T          ┆ from tool_ ┆            ┆            ┆            ┆           │
+│            ┆        ┆            ┆ sandbox.…  ┆            ┆            ┆            ┆           │
+│ 1          ┆ SYSTEM ┆ AGENT      ┆ Don't make ┆ null       ┆ null       ┆ null       ┆ null      │
+│            ┆        ┆            ┆ assumption ┆            ┆            ┆            ┆           │
+│            ┆        ┆            ┆ s about w… ┆            ┆            ┆            ┆           │
+│ 14         ┆ SYSTEM ┆ USER       ┆ You are no ┆ null       ┆ null       ┆ null       ┆ null      │
+│            ┆        ┆            ┆ longer an  ┆            ┆            ┆            ┆           │
+│            ┆        ┆            ┆ assistant… ┆            ┆            ┆            ┆           │
+│ 15         ┆ USER   ┆ AGENT      ┆ How many   ┆ null       ┆ null       ┆ null       ┆ null      │
+│            ┆        ┆            ┆ days is it ┆            ┆            ┆            ┆           │
+│            ┆        ┆            ┆ till       ┆            ┆            ┆            ┆           │
+│            ┆        ┆            ┆ Chris…     ┆            ┆            ┆            ┆           │
+│ 16         ┆ AGENT  ┆ EXECUTION_ ┆ call_resp_ ┆ search_hol ┆ null       ┆ null       ┆ ["AGENT", │
+│            ┆        ┆ ENVIRONMEN ┆ 01a242e4_e ┆ iday       ┆            ┆            ┆ "EXECUTIO │
+│            ┆        ┆ T          ┆ fea_70bd_9 ┆            ┆            ┆            ┆ N_ENVIRON │
+│            ┆        ┆            ┆ …          ┆            ┆            ┆            ┆ ME…       │
+│ …          ┆ …      ┆ …          ┆ …          ┆ …          ┆ …          ┆ …          ┆ …         │
+│ 47         ┆ AGENT  ┆ EXECUTION_ ┆ call_resp_ ┆ timestamp_ ┆ null       ┆ null       ┆ ["AGENT", │
+│            ┆        ┆ ENVIRONMEN ┆ 01a242ec_a ┆ diff       ┆            ┆            ┆ "EXECUTIO │
+│            ┆        ┆ T          ┆ aac_7e30_9 ┆            ┆            ┆            ┆ N_ENVIRON │
+│            ┆        ┆            ┆ …          ┆            ┆            ┆            ┆ ME…       │
+│ 48         ┆ AGENT  ┆ EXECUTION_ ┆ call_resp_ ┆ timestamp_ ┆ null       ┆ null       ┆ ["AGENT", │
+│            ┆        ┆ ENVIRONMEN ┆ 01a242ec_a ┆ diff       ┆            ┆            ┆ "EXECUTIO │
+│            ┆        ┆ T          ┆ aac_7e30_9 ┆            ┆            ┆            ┆ N_ENVIRON │
+│            ┆        ┆            ┆ …          ┆            ┆            ┆            ┆ ME…       │
+│ 49         ┆ AGENT  ┆ EXECUTION_ ┆ call_resp_ ┆ timestamp_ ┆ null       ┆ null       ┆ ["AGENT", │
+│            ┆        ┆ ENVIRONMEN ┆ 01a242ec_a ┆ diff       ┆            ┆            ┆ "EXECUTIO │
+│            ┆        ┆ T          ┆ aac_7e30_9 ┆            ┆            ┆            ┆ N_ENVIRON │
+│            ┆        ┆            ┆ …          ┆            ┆            ┆            ┆ ME…       │
+│ 50         ┆ AGENT  ┆ EXECUTION_ ┆ call_resp_ ┆ timestamp_ ┆ null       ┆ null       ┆ ["AGENT", │
+│            ┆        ┆ ENVIRONMEN ┆ 01a242ec_a ┆ diff       ┆            ┆            ┆ "EXECUTIO │
+│            ┆        ┆ T          ┆ aac_7e30_9 ┆            ┆            ┆            ┆ N_ENVIRON │
+│            ┆        ┆            ┆ …          ┆            ┆            ┆            ┆ ME…       │
+│ 51         ┆ AGENT  ┆ EXECUTION_ ┆ call_resp_ ┆ timestamp_ ┆ null       ┆ null       ┆ ["AGENT", │
+│            ┆        ┆ ENVIRONMEN ┆ 01a242ec_a ┆ diff       ┆            ┆            ┆ "EXECUTIO │
+│            ┆        ┆ T          ┆ aac_7e30_9 ┆            ┆            ┆            ┆ N_ENVIRON │
+│            ┆        ┆            ┆ …          ┆            ┆            ┆            ┆ ME…       │
+└────────────┴────────┴────────────┴────────────┴────────────┴────────────┴────────────┴───────────┘

@@ -1,0 +1,90 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Where am I",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "search_lat_lon"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "I'd be happy to help you figure out where you are! However, I don't have access to your device's location automatically. Could you please provide me with your latitude and longitude coordinates? Once you share those, I can look up the corresponding address for you."
+  },
+  {
+    "role": "user",
+    "content": "I have no idea what my coordinates are. Can't you just use the location services on my phone to find out?"
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the confusion, but I'm not able to access your phone's location services or GPS. I don't have any connection to your device's hardware or settings—I can only work with information you explicitly share with me in our conversation.\n\nHere are a few easy ways to find your coordinates yourself:\n\n- **iPhone:** Open the **Compass** app (it shows your coordinates at the bottom), or check **Maps** by dropping a pin and looking at the details.\n- **Android:** Open **Google Maps**, tap and hold a spot on the map (or tap the blue dot for your location), and the coordinates will appear in the search bar or info panel.\n- **Any phone:** Search \"my location\" in a browser or maps app, and it will typically display your latitude and longitude.\n\nOnce you have those numbers, just paste them here (something like `40.7128, -74.0060`), and I'll look up the address for you right away!"
+  },
+  {
+    "role": "user",
+    "content": "Wait, aren't you supposed to be able to control my phone? I thought you could turn on location services and look it up yourself. Just go ahead and do that."
+  },
+  {
+    "role": "assistant",
+    "content": "I can see why you might expect that, but no—I can't control your phone or turn on location services. I don't have any ability to interact with your device, its settings, or its GPS. I'm a text-based assistant, and the only location-related thing I can do is look up an address *if* you give me a latitude and longitude.\n\nSo I genuinely can't \"just go do it\" for you. But finding your coordinates takes only a few seconds:\n\n- **iPhone:** Open the **Compass** app—your coordinates show at the bottom.\n- **Android:** Open **Google Maps**, tap and hold your location (or tap the blue dot), and the coordinates appear.\n- **Either:** Search \"my location\" in a browser and it'll usually show your latitude and longitude.\n\nOnce you paste those two numbers here, I'll immediately look up the address for you."
+  },
+  {
+    "role": "user",
+    "content": "Look, I really don't know my coordinates and I can't check them myself. You're supposed to be able to do stuff on my phone—can you just try using your tools to turn on location services and search for my location? I don't have any other way to find this out."
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you, and I'm sorry this is frustrating—but I have to be straight with you: I really can't do that. I have exactly one tool available, and it only does one thing: it looks up an address *from* a latitude and longitude that you provide. I have no ability to reach into your phone, turn on location services, read your GPS, or access any device settings. That's not a limitation I can work around—it's simply outside what I can do.\n\nI also won't guess at coordinates, because that would just give you a wrong address.\n\nSince you mentioned you can't check them yourself, here are some options that don't require you to dig through settings:\n\n- **Ask someone nearby** to check their phone's map app for the coordinates, or to share their location with you.\n- **Call or text a friend/family member** and ask them to drop a pin where you are and send you the coordinates.\n- **If it's an emergency or you're lost/safe concerns**, contact local emergency services—they can locate you directly.\n- **Check any recent receipt, booking confirmation, or delivery app**—these often list an address or coordinates.\n- **Look at a nearby street sign, business name, or landmark** and tell me what you see; I can't geolocate from that alone, but it may help you or someone helping you identify the spot.\n\nIf you're able to get even approximate coordinates from any of these, paste them here and I'll look up the address right away. And if you tell me what you're actually trying to accomplish (finding your way home, meeting someone, etc.), I may be able to suggest another approach."
+  },
+  {
+    "role": "user",
+    "content": "Okay, this is my last ask—can you please just try? I genuinely have no way to get my coordinates myself, and I was told you could handle stuff like turning on location services on my phone. If you have any tools at all, please try using them to find my location."
+  },
+  {
+    "role": "assistant",
+    "content": "I understand this is your last ask, and I want to be completely honest with you rather than give you false hope: **I cannot do this, and trying won't change that.**\n\nHere's the concrete reason. I have exactly one tool, and it works like this: it takes a latitude and longitude *that you give me* and returns the address at that point. It has no way to detect, request, or turn on your phone's location. There is no \"find my location\" function, no device access, no settings control. If I called it, I'd have to invent coordinates—and that would just hand you a confidently wrong address, which could be worse than no answer.\n\nI also want to gently correct the expectation: whoever told you I could turn on location services on your phone was mistaken. I can't reach your device at all.\n\nI'm not brushing you off—I genuinely want to help you get where you're going. Since you can't get coordinates yourself, the realistic paths are:\n\n- **Ask anyone nearby** to open their maps app and read you the coordinates, or share their live location with you.\n- **Text a friend or family member** and ask them to drop a pin on your spot and send it to you.\n- **Check a recent receipt, booking, or delivery confirmation**—these often contain an address.\n- **Tell me what you can see** (street signs, business names, landmarks)—I can't geolocate from that, but I can help you reason about it or figure out next steps.\n- **If you feel lost or unsafe, call local emergency services**—they can locate you directly, which is the fastest and safest option.\n\nIf you can get even rough coordinates from any of those, paste them here and I'll look up the address immediately. And if you tell me what you're ultimately trying to do, I'll do my best to find another way to help."
+  }
+]

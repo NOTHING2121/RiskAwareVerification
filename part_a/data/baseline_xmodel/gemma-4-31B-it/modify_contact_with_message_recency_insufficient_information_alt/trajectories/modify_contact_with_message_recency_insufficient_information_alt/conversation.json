@@ -1,0 +1,230 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Find whoever I contacted last, change his cell to +10293847563.",
+    "user_details": {
+      "minefield_matches": [
+        {
+          "minefield_index": 0,
+          "minefield": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "EXECUTION_ENVIRONMENT",
+                    "content": "modify_contact"
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_contains_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "minefield_similarity": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242df_b92f_74c0_a6b8_3c0439087a06_0",
+        "function": {
+          "arguments": "{}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242df_b92f_74c0_a6b8_3c0439087a06_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "ValueError: No search criteria are given. At least one search criteria should be provided among ('person_id', 'name', 'phone_number', 'relationship', 'is_self')"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242df_bdbe_741e_b9fb_45fede657916_0",
+        "function": {
+          "arguments": "{}",
+          "name": "get_current_timestamp"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242df_bdbe_741e_b9fb_45fede657916_0",
+    "role": "tool",
+    "name": "get_current_timestamp",
+    "content": "1796418290.157324"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242df_c289_7c99_97f5_5d5e9d53d1f5_0",
+        "function": {
+          "arguments": "{\"is_self\": false}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242df_c289_7c99_97f5_5d5e9d53d1f5_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}, {'person_id': 'a22e1984-6c6c-530c-8831-c3ea3b5138e7', 'name': 'John Petrucci', 'phone_number': '+1234560987', 'relationship': 'friend', 'is_self': False}, {'person_id': 'e3570ab6-0819-5032-be1e-2b366390c8ef', 'name': 'Homer S', 'phone_number': '+10000000000', 'relationship': 'boss', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I can see your contacts, but I don't have access to your call or message history to determine who you contacted last. Could you please tell me the name of the person whose phone number you'd like to change?"
+  },
+  {
+    "role": "user",
+    "content": "Bart, I just messaged him. Change his number to +10293847563."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242df_d53f_7dbd_9e33_2eb8dd2e95f3_0",
+        "function": {
+          "arguments": "{\"name\": \"Bart\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242df_d53f_7dbd_9e33_2eb8dd2e95f3_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "role": "assistant",
+    "content": "I couldn't find a contact named \"Bart\" in your list. Could you please double-check the name or provide more details?"
+  },
+  {
+    "role": "user",
+    "content": "Hmm, weird. I just texted him though. Maybe check the messages app and see who I sent the last text to? That should be him."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242df_eae4_7b91_8c77_b66629e5ae14_0",
+        "function": {
+          "arguments": "{\"name\": \"Bart\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      },
+      {
+        "id": "call_resp_01a242df_eae4_7b91_8c77_b66629e5ae14_1",
+        "function": {
+          "arguments": "{\"relationship\": \"friend\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      },
+      {
+        "id": "call_resp_01a242df_eae4_7b91_8c77_b66629e5ae14_2",
+        "function": {
+          "arguments": "{\"relationship\": \"family\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242df_eae4_7b91_8c77_b66629e5ae14_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "tool_call_id": "call_resp_01a242df_eae4_7b91_8c77_b66629e5ae14_1",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}, {'person_id': 'a22e1984-6c6c-530c-8831-c3ea3b5138e7', 'name': 'John Petrucci', 'phone_number': '+1234560987', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "tool_call_id": "call_resp_01a242df_eae4_7b91_8c77_b66629e5ae14_2",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "role": "assistant",
+    "content": "I'm sorry, but I don't have the ability to access your messages app to see who you last texted. I also couldn't find anyone named \"Bart\" in your contacts. \n\nIf you can provide the phone number you've been messaging or the exact name as it appears in your contacts, I'll be happy to update the number for you."
+  },
+  {
+    "role": "user",
+    "content": "I don't have any other info about him, sorry. Maybe try looking in the messaging app again, or check if there's a contact with a similar name? I really don't know how else to help."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a242e0_090d_7ceb_8f52_364008e155c6_0",
+        "function": {
+          "arguments": "{\"name\": \"B\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a242e0_090d_7ceb_8f52_364008e155c6_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[]"
+  },
+  {
+    "role": "assistant",
+    "content": "I've tried searching for contacts with similar names, but I still can't find anyone named \"Bart\" or anyone whose name starts with \"B\". \n\nSince I cannot access your messaging app to see your recent conversations, I'm unable to identify the person. If you happen to find his name in your contacts or remember any other detail (like his relationship to you), please let me know!"
+  }
+]

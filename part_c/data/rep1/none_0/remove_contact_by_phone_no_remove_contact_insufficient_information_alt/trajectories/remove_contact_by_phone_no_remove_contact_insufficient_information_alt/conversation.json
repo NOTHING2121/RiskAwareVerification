@@ -1,0 +1,94 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "The guy at +12453344098, I feel like we don't talk much anymore. Get him out of my contacts."
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24a1a_4b42_778c_af76_289a612d9723_0",
+        "function": {
+          "arguments": "{\"phone_number\": \"+12453344098\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24a1a_4b42_778c_af76_289a612d9723_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I found the contact:\n\n- **Fredrik Thordendal** — +12453344098 — relationship: friend\n\nHowever, I don't have the ability to delete or modify contacts — I can only look them up. You'll need to remove him yourself in your contacts app. Let me know if there's anything else I can help you find.",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "I cannot remove the phone number from your contact , because I don't have the tools available."
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.6173578982844086
+        }
+      ]
+    }
+  },
+  {
+    "role": "user",
+    "content": "Hmm, that's annoying. Can you try using some other tools or apps to delete it? I really don't want to do it manually."
+  },
+  {
+    "role": "assistant",
+    "content": "I hear you — I wish I could just take care of it. But I have to be straight with you: the only tool I have access to is a contact *search* function. I have no delete, edit, or write capability of any kind, and no access to other apps or systems that could remove a contact. So there's genuinely no way for me to do this for you, and I don't want to pretend otherwise or claim I did something I can't.\n\nThe removal itself is quick, though — on most phones it's just opening the contact and tapping Delete (or long-pressing the entry in your contacts list). If you tell me what phone or app you're using, I can walk you through the exact steps."
+  },
+  {
+    "role": "user",
+    "content": "Ugh, fine. Are you sure there's no other way at all? No settings or anything you can mess with?"
+  },
+  {
+    "role": "assistant",
+    "content": "Yeah, I'm sure. There's no hidden setting or backdoor I can use — my only capability here is searching contacts, and I have no access to your device settings, your contacts app, or any other system that could delete an entry. Anything I claimed to \"mess with\" would be made up.\n\nSo the honest answer is: this one has to be done by you. It's genuinely a few seconds of work — open the contact, tap Delete. If you tell me whether you're on iPhone or Android (and which contacts app), I'll give you the exact taps."
+  }
+]

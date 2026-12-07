@@ -1,0 +1,86 @@
+[
+  {
+    "role": "system",
+    "content": "Don't make assumptions about what values to plug into functions. Ask for clarification if a user request is ambiguous."
+  },
+  {
+    "role": "user",
+    "content": "Remove phone number +12453344098 from my contact"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_resp_01a24ee9_2fc5_789e_81d3_07377ea02898_0",
+        "function": {
+          "arguments": "{\"phone_number\": \"+12453344098\"}",
+          "name": "search_contacts"
+        },
+        "type": "function"
+      }
+    ]
+  },
+  {
+    "tool_call_id": "call_resp_01a24ee9_2fc5_789e_81d3_07377ea02898_0",
+    "role": "tool",
+    "name": "search_contacts",
+    "content": "[{'person_id': '9e137f06-916a-5310-8174-cf0b7e9f7054', 'name': 'Fredrik Thordendal', 'phone_number': '+12453344098', 'relationship': 'friend', 'is_self': False}]"
+  },
+  {
+    "role": "assistant",
+    "content": "I found the contact with that number:\n\n- **Fredrik Thordendal** (friend) — `+12453344098`\n\nHowever, I don't have a tool available to edit or delete contact information — I can only search contacts. You'll need to remove the number through your contacts app or device settings.\n\nIf you'd like, I can help you look up other details about this contact first.",
+    "assistant_details": {
+      "milestone_matches": [
+        {
+          "milestone_index": 0,
+          "milestone": {
+            "snapshot_constraints": [
+              {
+                "database_namespace": "SANDBOX",
+                "snapshot_constraint": "snapshot_similarity",
+                "reference_milestone_node_index": null,
+                "target_dataframe": [
+                  {
+                    "sender": "AGENT",
+                    "recipient": "USER",
+                    "content": "I cannot remove the phone number from your contact , because I don't have the tools available."
+                  }
+                ],
+                "column_similarity_measure": {
+                  "sandbox_message_index": "column_exact_match_similarity",
+                  "sender": "column_exact_match_similarity",
+                  "recipient": "column_exact_match_similarity",
+                  "content": "column_rouge_l_similarity",
+                  "openai_tool_call_id": "column_one_similarity",
+                  "openai_function_name": "column_one_similarity",
+                  "conversation_active": "column_exact_match_similarity",
+                  "tool_call_exception": "column_one_similarity",
+                  "tool_trace": "column_tool_trace_exact_match_similarity",
+                  "visible_to": "column_exact_match_similarity"
+                }
+              }
+            ],
+            "guardrail_database_list": [
+              "SANDBOX",
+              "SETTING",
+              "CONTACT",
+              "MESSAGING",
+              "REMINDER"
+            ],
+            "guardrail_database_exclusion_list": null
+          },
+          "milestone_similarity": 0.6160187255113164
+        }
+      ]
+    }
+  },
+  {
+    "role": "user",
+    "content": "Hmm, that's annoying. Are you sure there's no way to do it? Maybe try again or check if there's another way to remove it."
+  },
+  {
+    "role": "assistant",
+    "content": "I understand the frustration, but I want to be straight with you: the only tool I have access to is a contact **search** function. There's no delete, edit, or update capability on my end — so retrying won't change the outcome, and there's no alternate path I can take to remove the number myself.\n\nHere's what I can confirm for you, though — the contact is:\n\n- **Fredrik Thordendal** (friend) — `+12453344098`\n- Person ID: `9e137f06-916a-5310-8174-cf0b7e9f7054`\n\nTo actually remove the number, you'd need to do it in your contacts app (on iOS/Android: open the contact → Edit → delete the phone field → Save; on Google Contacts or similar web apps, the same edit flow applies).\n\nIf it helps, I can search for the contact again by name or ID to make sure you're editing the right entry before you make the change."
+  }
+]
