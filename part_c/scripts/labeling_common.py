@@ -134,3 +134,22 @@ def write_review_csv(path, items):
         w.writeheader()
         for it in items:
             w.writerow({k: it.get(k, "") for k in REVIEW_FIELDS})
+
+
+def current_labels():
+    """Per-input labels for analysis. Uses reviewed_labels.jsonl when finalize_labels.py has run;
+    otherwise draft + Part C review (preliminary). Returns ({input_hash: label}, is_preliminary)."""
+    final = LAB / "reviewed_labels.jsonl"
+    if final.exists():
+        out = {}
+        for r in read_jsonl(final):
+            out[r["input_hash"]] = dict(has_error=r["has_error"], category=r["category"],
+                                        borderline=r["borderline"], scenario=r["scenario"], hook=r["hook"])
+        return out, False
+    rc = read_review_csv(LAB / "review_c.csv")
+    out = {}
+    for d in read_jsonl(LAB / "draft_labels.jsonl"):
+        lab = rc.get(d["input_hash"], d)
+        out[d["input_hash"]] = dict(has_error=lab["has_error"], category=lab["category"],
+                                    borderline=lab["borderline"], scenario=d["scenario"], hook=d["hook"])
+    return out, True

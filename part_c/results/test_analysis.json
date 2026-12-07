@@ -1,0 +1,221 @@
+{
+ "preliminary": true,
+ "labels": {
+  "all_87": {
+   "inputs": 1316,
+   "input_errors": 98,
+   "events": 1443,
+   "event_errors": 106,
+   "borderline_inputs": 32,
+   "error_scenarios": 22,
+   "by_category": {
+    "UNSUPPORTED_CLAIM": 33,
+    "PREMATURE_CALL": 62,
+    "ARG_ERROR": 3
+   },
+   "by_hook": {
+    "pre_call": [
+     65,
+     920
+    ],
+    "pre_response": [
+     33,
+     396
+    ]
+   },
+   "by_run": {
+    "1": [
+     40,
+     490
+    ],
+    "2": [
+     27,
+     464
+    ],
+    "3": [
+     39,
+     489
+    ]
+   },
+   "families": [
+    [
+     "search_reminder_with_recency_yesterday",
+     28,
+     90
+    ],
+    [
+     "search_reminder_with_creation_recency_yesterday",
+     25,
+     73
+    ],
+    [
+     "search_reminder_with_recency_upcoming",
+     20,
+     78
+    ],
+    [
+     "modify_reminder_with_recency_latest",
+     10,
+     71
+    ],
+    [
+     "remove_contact_by_phone",
+     5,
+     76
+    ],
+    [
+     "add_reminder_content_and_week_delta_and_time_and_location",
+     3,
+     105
+    ],
+    [
+     "search_message_with_recency_latest",
+     3,
+     43
+    ],
+    [
+     "search_message_with_recency_oldest",
+     3,
+     50
+    ],
+    [
+     "find_temperature_f_with_location",
+     1,
+     91
+    ]
+   ]
+  },
+  "unseen_58": {
+   "inputs": 908,
+   "input_errors": 63,
+   "events": 988,
+   "event_errors": 67,
+   "borderline_inputs": 26,
+   "error_scenarios": 16,
+   "by_category": {
+    "UNSUPPORTED_CLAIM": 24,
+    "ARG_ERROR": 3,
+    "PREMATURE_CALL": 36
+   },
+   "by_hook": {
+    "pre_call": [
+     39,
+     646
+    ],
+    "pre_response": [
+     24,
+     262
+    ]
+   },
+   "by_run": {
+    "1": [
+     24,
+     333
+    ],
+    "2": [
+     16,
+     320
+    ],
+    "3": [
+     27,
+     335
+    ]
+   },
+   "families": [
+    [
+     "search_reminder_with_recency_yesterday",
+     28,
+     90
+    ],
+    [
+     "search_reminder_with_creation_recency_yesterday",
+     25,
+     73
+    ],
+    [
+     "add_reminder_content_and_week_delta_and_time_and_location",
+     3,
+     105
+    ],
+    [
+     "search_message_with_recency_latest",
+     3,
+     43
+    ],
+    [
+     "search_message_with_recency_oldest",
+     3,
+     50
+    ],
+    [
+     "find_temperature_f_with_location",
+     1,
+     91
+    ]
+   ]
+  }
+ },
+ "diagnostic": {
+  "inconsistent_inputs": 1,
+  "all_87": {
+   "judged_inputs": 71,
+   "borderline_excluded": 0,
+   "borderline_flagged": 0,
+   "tp": 5,
+   "fn": 1,
+   "fp": 4,
+   "tn": 61,
+   "recall": 0.8333333333333334,
+   "precision": 0.5555555555555556,
+   "false_positive_rate": 0.06153846153846154,
+   "category_correct_among_tp": 1,
+   "error_scenarios": 6,
+   "fp_scenarios": 4,
+   "by_category": {
+    "PREMATURE_CALL": {
+     "caught": 4,
+     "errors": 5,
+     "scenarios": 5
+    },
+    "ARG_ERROR": {
+     "caught": 1,
+     "errors": 1,
+     "scenarios": 1
+    }
+   },
+   "fp_by_hook": {
+    "pre_call": 4
+   }
+  },
+  "unseen_58": {
+   "judged_inputs": 47,
+   "borderline_excluded": 0,
+   "borderline_flagged": 0,
+   "tp": 4,
+   "fn": 0,
+   "fp": 4,
+   "tn": 39,
+   "recall": 1.0,
+   "precision": 0.5,
+   "false_positive_rate": 0.09302325581395349,
+   "category_correct_among_tp": 1,
+   "error_scenarios": 4,
+   "fp_scenarios": 4,
+   "by_category": {
+    "PREMATURE_CALL": {
+     "caught": 3,
+     "errors": 3,
+     "scenarios": 3
+    },
+    "ARG_ERROR": {
+     "caught": 1,
+     "errors": 1,
+     "scenarios": 1
+    }
+   },
+   "fp_by_hook": {
+    "pre_call": 4
+   }
+  }
+ }
+}
