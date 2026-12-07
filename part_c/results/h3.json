@@ -1,0 +1,252 @@
+{
+  "label_coverage": 1.0,
+  "audited_initial_correct": 156,
+  "audit_relabels": 5,
+  "audit_relabel_rate": 0.03205128205128205,
+  "runs": [
+    "1",
+    "2",
+    "3"
+  ],
+  "results": {
+    "all_87": {
+      "0.1": {
+        "adaptive": {
+          "events": 1443,
+          "errors": 155,
+          "verified": 281.19743589743547,
+          "rate": 0.19487001794694073,
+          "error_scenarios": 27,
+          "contributing_scenarios": 17,
+          "caught": 117.27948717948719,
+          "scenario_caught": 15.462820512820514,
+          "scenario_per_check": 0.054989194561718746,
+          "errors_per_check": 0.4170716806331902
+        },
+        "random": {
+          "events": 1443,
+          "errors": 155,
+          "verified": 144.2999999999961,
+          "rate": 0.09999999999999729,
+          "error_scenarios": 27,
+          "contributing_scenarios": 27,
+          "caught": 15.499999999999961,
+          "scenario_caught": 10.063955784940825,
+          "scenario_per_check": 0.06974328333292514,
+          "errors_per_check": 0.10741510741511005
+        },
+        "random_at_actual_rate": {
+          "events": 1443,
+          "errors": 155,
+          "verified": 281.1974358974418,
+          "rate": 0.1948700179469451,
+          "error_scenarios": 27,
+          "contributing_scenarios": 27,
+          "caught": 30.20485278177578,
+          "scenario_caught": 14.381135031795313,
+          "scenario_per_check": 0.051142482810691045,
+          "errors_per_check": 0.10741510741510489
+        }
+      },
+      "0.25": {
+        "adaptive": {
+          "events": 1443,
+          "errors": 155,
+          "verified": 423.74464881359745,
+          "rate": 0.2936553352831583,
+          "error_scenarios": 27,
+          "contributing_scenarios": 21,
+          "caught": 131.65000007382946,
+          "scenario_caught": 21.0,
+          "scenario_per_check": 0.049558147952536775,
+          "errors_per_check": 0.3106823896004913
+        },
+        "random": {
+          "events": 1443,
+          "errors": 155,
+          "verified": 360.75,
+          "rate": 0.25,
+          "error_scenarios": 27,
+          "contributing_scenarios": 27,
+          "caught": 38.75,
+          "scenario_caught": 15.985835849773139,
+          "scenario_per_check": 0.04431278128835243,
+          "errors_per_check": 0.10741510741510742
+        },
+        "random_at_actual_rate": {
+          "events": 1443,
+          "errors": 155,
+          "verified": 423.744648813604,
+          "rate": 0.29365533528316284,
+          "error_scenarios": 27,
+          "contributing_scenarios": 27,
+          "caught": 45.516576968889424,
+          "scenario_caught": 17.024900861725534,
+          "scenario_per_check": 0.04017726456107866,
+          "errors_per_check": 0.10741510741510549
+        }
+      },
+      "0.5": {
+        "adaptive": {
+          "events": 1443,
+          "errors": 155,
+          "verified": 797.0000000000003,
+          "rate": 0.5523215523215526,
+          "error_scenarios": 27,
+          "contributing_scenarios": 22,
+          "caught": 134.66666666666666,
+          "scenario_caught": 22.0,
+          "scenario_per_check": 0.027603513174404005,
+          "errors_per_check": 0.16896695943120024
+        },
+        "random": {
+          "events": 1443,
+          "errors": 155,
+          "verified": 721.5,
+          "rate": 0.5,
+          "error_scenarios": 27,
+          "contributing_scenarios": 27,
+          "caught": 77.5,
+          "scenario_caught": 20.712860107421875,
+          "scenario_per_check": 0.028708052816939535,
+          "errors_per_check": 0.10741510741510742
+        },
+        "random_at_actual_rate": {
+          "events": 1443,
+          "errors": 155,
+          "verified": 797.0000000000094,
+          "rate": 0.5523215523215589,
+          "error_scenarios": 27,
+          "contributing_scenarios": 27,
+          "caught": 85.60984060984077,
+          "scenario_caught": 21.484507826444847,
+          "scenario_per_check": 0.02695672249240225,
+          "errors_per_check": 0.10741510741510635
+        }
+      }
+    },
+    "unseen_58": {
+      "0.1": {
+        "adaptive": {
+          "events": 988,
+          "errors": 112,
+          "verified": 189.14999999999984,
+          "rate": 0.19144736842105248,
+          "error_scenarios": 21,
+          "contributing_scenarios": 13,
+          "caught": 85.49487179487181,
+          "scenario_caught": 11.462820512820514,
+          "scenario_per_check": 0.06060174735828984,
+          "errors_per_check": 0.4519950927563938
+        },
+        "random": {
+          "events": 988,
+          "errors": 112,
+          "verified": 98.79999999999866,
+          "rate": 0.09999999999999865,
+          "error_scenarios": 21,
+          "contributing_scenarios": 21,
+          "caught": 11.199999999999976,
+          "scenario_caught": 7.352644550307012,
+          "scenario_per_check": 0.07441947925412057,
+          "errors_per_check": 0.11336032388664097
+        },
+        "random_at_actual_rate": {
+          "events": 988,
+          "errors": 112,
+          "verified": 189.14999999999944,
+          "rate": 0.19144736842105206,
+          "error_scenarios": 21,
+          "contributing_scenarios": 21,
+          "caught": 21.44210526315784,
+          "scenario_caught": 10.523234084048546,
+          "scenario_per_check": 0.05563433298466073,
+          "errors_per_check": 0.11336032388663972
+        }
+      },
+      "0.25": {
+        "adaptive": {
+          "events": 988,
+          "errors": 112,
+          "verified": 303.0696477430704,
+          "rate": 0.3067506556103951,
+          "error_scenarios": 21,
+          "contributing_scenarios": 17,
+          "caught": 97.65000007382946,
+          "scenario_caught": 17.0,
+          "scenario_per_check": 0.05609271705892462,
+          "errors_per_check": 0.322203166173252
+        },
+        "random": {
+          "events": 988,
+          "errors": 112,
+          "verified": 247.0,
+          "rate": 0.25,
+          "error_scenarios": 21,
+          "contributing_scenarios": 21,
+          "caught": 28.0,
+          "scenario_caught": 11.864952400093898,
+          "scenario_per_check": 0.04803624453479311,
+          "errors_per_check": 0.11336032388663968
+        },
+        "random_at_actual_rate": {
+          "events": 988,
+          "errors": 112,
+          "verified": 303.0696477430708,
+          "rate": 0.30675065561039555,
+          "error_scenarios": 21,
+          "contributing_scenarios": 21,
+          "caught": 34.356073428364176,
+          "scenario_caught": 12.924330622847261,
+          "scenario_per_check": 0.042644754164903854,
+          "errors_per_check": 0.11336032388663927
+        }
+      },
+      "0.5": {
+        "adaptive": {
+          "events": 988,
+          "errors": 112,
+          "verified": 596.1666666666666,
+          "rate": 0.6034075573549257,
+          "error_scenarios": 21,
+          "contributing_scenarios": 18,
+          "caught": 100.0,
+          "scenario_caught": 18.0,
+          "scenario_per_check": 0.030192899077439196,
+          "errors_per_check": 0.16773832820799553
+        },
+        "random": {
+          "events": 988,
+          "errors": 112,
+          "verified": 494.0,
+          "rate": 0.5,
+          "error_scenarios": 21,
+          "contributing_scenarios": 21,
+          "caught": 56.0,
+          "scenario_caught": 15.748275756835938,
+          "scenario_per_check": 0.03187910072233995,
+          "errors_per_check": 0.11336032388663968
+        },
+        "random_at_actual_rate": {
+          "events": 988,
+          "errors": 112,
+          "verified": 596.1666666666522,
+          "rate": 0.6034075573549111,
+          "error_scenarios": 21,
+          "contributing_scenarios": 21,
+          "caught": 67.5816464237518,
+          "scenario_caught": 17.00412210436445,
+          "scenario_per_check": 0.02852243014430785,
+          "errors_per_check": 0.11336032388664263
+        }
+      }
+    }
+  },
+  "provenance": {
+    "base_commit": "592db11e36530492ff9bb8a639f39cfb602885c7",
+    "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
+    "part_b_python_sha256": "92b413d9ef1092f7258022fa812e5d919922c1458b07bf4a6c5a9dbac0ea52ee",
+    "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
+  },
+  "labels_sha256": "5a37b36fdd1ba3a91ee30982cd23a8b4863e5a8d7200d855dbc426ba70fa6ee2"
+}
