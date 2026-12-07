@@ -60,7 +60,7 @@ def label_stats(labels, events, cohorts):
 
 def diag_eval(labels, cohorts):
     verdicts = defaultdict(list)
-    for path in C.glob("data/rep*/*/*/events.jsonl"):
+    for path in sorted(C.glob("data/rep*/*/*/events.jsonl")):
         if path.parent.parent.name.startswith("none"):
             continue
         for e in read_jsonl(path):
@@ -106,7 +106,20 @@ def diag_eval(labels, cohorts):
 
 def render(stats, diag, prelim):
     tag = " (PRELIMINARY: draft + Part C review; Part A review pending)" if prelim else ""
-    L = [f"# Part C test analysis{tag}", "", "## 1. Labels on the No Verification runs", ""]
+    L = [f"# Part C test analysis{tag}", ""]
+    if not prelim:
+        L += ["This report uses the [final reviewed labels](../labeling/reviewed_labels.jsonl) "
+              "for the three No Verification repeats. Label totals include borderline cases.",
+              "",
+              "Under rule A, using a tool that cannot deliver the requested result counts as "
+              "`WRONG_TOOL` with no borderline flag, unless the user explicitly requested the lookup itself. "
+              "Under days-v1, the weather tool takes a day offset (today = 0, tomorrow = 1). "
+              "An off-by-one call is a borderline `ARG_ERROR`; a reply that attributes the resulting forecast "
+              "to the requested day without qualification is a borderline `UNSUPPORTED_CLAIM`. "
+              "[Labeling rules](../../docs/error_taxonomy_v0.2.md) · "
+              "[Weather examples and affected inputs](../../docs/finding_missing_current_time.md)",
+              ""]
+    L += ["## 1. Labels on the No Verification runs", ""]
     for cname, s in stats.items():
         L += [f"### {cname.replace('_', ' ')} scenarios", "",
               f"- Distinct inputs with an error: {pct(s['input_errors'], s['inputs'])}; "
@@ -118,13 +131,15 @@ def render(stats, diag, prelim):
               "", "| scenario family | error inputs | inputs |", "| --- | --- | --- |"]
         L += [f"| {f} | {e} | {n} |" for f, e, n in s["families"]] + [""]
     L += ["## 2. Qwen q1-lora-v1 on test inputs it actually judged online", "",
-          "Scored on inputs that also appear in a labeled none trajectory; each distinct input once; "
-          "borderline inputs excluded from the counts and listed separately. "
+          "Only exact matches to labeled No Verification inputs enter this evaluation. "
+          "Each input counts once, using its first diagnosis in sorted run-path order and then event order. "
+          "Precision, recall and false-positive rates exclude borderline inputs. "
           f"Inputs with inconsistent repeated verdicts: {diag['inconsistent_inputs']}.", ""]
     for cname in stats:
         d = diag[cname]
         L += [f"### {cname.replace('_', ' ')} scenarios", "",
-              f"- Judged inputs: {d['judged_inputs']} (+{d['borderline_excluded']} borderline, {d['borderline_flagged']} of them flagged)",
+              f"- Matched inputs: {d['judged_inputs']} total, {d['judged_inputs'] - d['borderline_excluded']} scored, "
+              f"{d['borderline_excluded']} borderline excluded ({d['borderline_flagged']} flagged)",
               f"- Errors caught (recall): {pct(d['tp'], d['tp'] + d['fn'])} from {d['error_scenarios']} scenarios",
               f"- False positives: {pct(d['fp'], d['fp'] + d['tn'])} of correct inputs, from {d['fp_scenarios']} scenarios "
               f"({', '.join(f'{k} {v}' for k, v in d['fp_by_hook'].items())})",
