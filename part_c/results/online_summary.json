@@ -1,0 +1,820 @@
+{
+ "cohorts": {
+  "all_87": 87,
+  "unseen_58": 58
+ },
+ "pricing": {
+  "qwen_per_review_usd": 0.00028724438555296074,
+  "deepseek_usd_per_mtok": [
+   0.09,
+   0.006,
+   0.3
+  ],
+  "gpu_time": {
+   "seconds": 15291.955746889114,
+   "gpu_usd": 8.45645152802968
+  }
+ },
+ "results": {
+  "all_87": {
+   "none_repeats": {
+    "rep1": {
+     "scenarios": 87,
+     "mean_similarity": 0.814846761719146,
+     "perfect": 20,
+     "events": 490,
+     "verified": 0,
+     "actual_rate": 0.0,
+     "flagged": 0,
+     "corrected": 0,
+     "scenarios_flagged": 0,
+     "diag_calls": 0,
+     "diag_tokens_in": 0,
+     "diag_tokens_out": 0,
+     "diag_latency_s_mean": null,
+     "corr_calls": 0,
+     "corr_tokens_in": 0,
+     "corr_tokens_out": 0,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.0,
+      "regen_lower": 0.0,
+      "regen_upper": 0.0,
+      "total_lower": 0.0,
+      "total_upper": 0.0
+     },
+     "cost_cents_per_event": {
+      "lower": 0.0,
+      "upper": 0.0
+     }
+    },
+    "rep2": {
+     "scenarios": 87,
+     "mean_similarity": 0.8379222455907811,
+     "perfect": 22,
+     "events": 464,
+     "verified": 0,
+     "actual_rate": 0.0,
+     "flagged": 0,
+     "corrected": 0,
+     "scenarios_flagged": 0,
+     "diag_calls": 0,
+     "diag_tokens_in": 0,
+     "diag_tokens_out": 0,
+     "diag_latency_s_mean": null,
+     "corr_calls": 0,
+     "corr_tokens_in": 0,
+     "corr_tokens_out": 0,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.0,
+      "regen_lower": 0.0,
+      "regen_upper": 0.0,
+      "total_lower": 0.0,
+      "total_upper": 0.0
+     },
+     "cost_cents_per_event": {
+      "lower": 0.0,
+      "upper": 0.0
+     }
+    },
+    "rep3": {
+     "scenarios": 87,
+     "mean_similarity": 0.8144075823049886,
+     "perfect": 20,
+     "events": 489,
+     "verified": 0,
+     "actual_rate": 0.0,
+     "flagged": 0,
+     "corrected": 0,
+     "scenarios_flagged": 0,
+     "diag_calls": 0,
+     "diag_tokens_in": 0,
+     "diag_tokens_out": 0,
+     "diag_latency_s_mean": null,
+     "corr_calls": 0,
+     "corr_tokens_in": 0,
+     "corr_tokens_out": 0,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.0,
+      "regen_lower": 0.0,
+      "regen_upper": 0.0,
+      "total_lower": 0.0,
+      "total_upper": 0.0
+     },
+     "cost_cents_per_event": {
+      "lower": 0.0,
+      "upper": 0.0
+     }
+    }
+   },
+   "none_noise": {
+    "mean": 0.8223921965383052,
+    "min": 0.8144075823049886,
+    "max": 0.8379222455907811,
+    "range": 0.023514663285792547
+   },
+   "policies": {
+    "random_0.1": {
+     "scenarios": 87,
+     "mean_similarity": 0.8159447905848154,
+     "perfect": 21,
+     "events": 479,
+     "verified": 45,
+     "actual_rate": 0.09394572025052192,
+     "flagged": 5,
+     "corrected": 5,
+     "scenarios_flagged": 4,
+     "diag_calls": 45,
+     "diag_tokens_in": 59187,
+     "diag_tokens_out": 2502,
+     "diag_latency_s_mean": 35.53755555555556,
+     "corr_calls": 5,
+     "corr_tokens_in": 5941,
+     "corr_tokens_out": 1116,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.012925997349883233,
+      "regen_lower": 0.000370446,
+      "regen_upper": 0.00086949,
+      "total_lower": 0.013296443349883233,
+      "total_upper": 0.013795487349883234
+     },
+     "cost_cents_per_event": {
+      "lower": 0.002775875438388984,
+      "upper": 0.0028800599895372095
+     },
+     "vs_none_mean": {
+      "n": 87,
+      "mean_delta": -0.006447405953489878,
+      "ci95": [
+       -0.04846492378647938,
+       0.031379428424419785
+      ],
+      "better": 24,
+      "worse": 29
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.05467853527772431,
+      "upper": 0.05478271982887251
+     }
+    },
+    "adaptive_0.1": {
+     "scenarios": 87,
+     "mean_similarity": 0.8298248035715263,
+     "perfect": 23,
+     "events": 481,
+     "verified": 102,
+     "actual_rate": 0.21205821205821207,
+     "flagged": 32,
+     "corrected": 32,
+     "scenarios_flagged": 11,
+     "diag_calls": 102,
+     "diag_tokens_in": 170931,
+     "diag_tokens_out": 6468,
+     "diag_latency_s_mean": 14.674588235294117,
+     "corr_calls": 32,
+     "corr_tokens_in": 47365,
+     "corr_tokens_out": 26631,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.029298927326401995,
+      "regen_lower": 0.00827349,
+      "regen_upper": 0.012252149999999998,
+      "total_lower": 0.03757241732640199,
+      "total_upper": 0.041551077326401994
+     },
+     "cost_cents_per_event": {
+      "lower": 0.007811313373472348,
+      "upper": 0.008638477614636588
+     },
+     "vs_none_mean": {
+      "n": 87,
+      "mean_delta": 0.007432607033221077,
+      "ci95": [
+       -0.05082386582460838,
+       0.06587733168213583
+      ],
+      "better": 32,
+      "worse": 24
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.12496816966500593,
+      "upper": 0.12579533390617018
+     }
+    },
+    "random_0.25": {
+     "scenarios": 87,
+     "mean_similarity": 0.8139871164431877,
+     "perfect": 21,
+     "events": 477,
+     "verified": 103,
+     "actual_rate": 0.21593291404612158,
+     "flagged": 14,
+     "corrected": 14,
+     "scenarios_flagged": 13,
+     "diag_calls": 103,
+     "diag_tokens_in": 123803,
+     "diag_tokens_out": 4664,
+     "diag_latency_s_mean": 10.468417475728156,
+     "corr_calls": 14,
+     "corr_tokens_in": 15664,
+     "corr_tokens_out": 7508,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.029586171711954955,
+      "regen_lower": 0.002346384,
+      "regen_upper": 0.00366216,
+      "total_lower": 0.031932555711954955,
+      "total_upper": 0.03324833171195495
+     },
+     "cost_cents_per_event": {
+      "lower": 0.0066944561240995714,
+      "upper": 0.006970300149256803
+     },
+     "vs_none_mean": {
+      "n": 87,
+      "mean_delta": -0.008405080095117536,
+      "ci95": [
+       -0.04579264675786183,
+       0.028415174362108393
+      ],
+      "better": 26,
+      "worse": 28
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.12599198831572717,
+      "upper": 0.1262678323408844
+     }
+    },
+    "adaptive_0.25": {
+     "scenarios": 87,
+     "mean_similarity": 0.838216522956957,
+     "perfect": 23,
+     "events": 490,
+     "verified": 144,
+     "actual_rate": 0.2938775510204082,
+     "flagged": 43,
+     "corrected": 43,
+     "scenarios_flagged": 13,
+     "diag_calls": 144,
+     "diag_tokens_in": 240859,
+     "diag_tokens_out": 9681,
+     "diag_latency_s_mean": 2.2851666666666666,
+     "corr_calls": 43,
+     "corr_tokens_in": 67151,
+     "corr_tokens_out": 33176,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.04136319151962635,
+      "regen_lower": 0.010355706000000001,
+      "regen_upper": 0.01599639,
+      "total_lower": 0.05171889751962635,
+      "total_upper": 0.05735958151962635
+     },
+     "cost_cents_per_event": {
+      "lower": 0.010554877044821703,
+      "upper": 0.011706037044821703
+     },
+     "vs_none_mean": {
+      "n": 87,
+      "mean_delta": 0.0158243264186518,
+      "ci95": [
+       -0.03045748361251742,
+       0.06353062387232954
+      ],
+      "better": 29,
+      "worse": 25
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.1729148709259098,
+      "upper": 0.17406603092590978
+     }
+    },
+    "random_0.5": {
+     "scenarios": 87,
+     "mean_similarity": 0.8188667754088047,
+     "perfect": 22,
+     "events": 506,
+     "verified": 270,
+     "actual_rate": 0.5335968379446641,
+     "flagged": 32,
+     "corrected": 32,
+     "scenarios_flagged": 20,
+     "diag_calls": 270,
+     "diag_tokens_in": 339989,
+     "diag_tokens_out": 12656,
+     "diag_latency_s_mean": 0.8303629629629629,
+     "corr_calls": 32,
+     "corr_tokens_in": 41717,
+     "corr_tokens_out": 21649,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.0775559840992994,
+      "regen_lower": 0.006745001999999999,
+      "regen_upper": 0.01024923,
+      "total_lower": 0.0843009860992994,
+      "total_upper": 0.0878052140992994
+     },
+     "cost_cents_per_event": {
+      "lower": 0.016660273932667866,
+      "upper": 0.017352809110533475
+     },
+     "vs_none_mean": {
+      "n": 87,
+      "mean_delta": -0.003525421129500518,
+      "ci95": [
+       -0.05167235406385081,
+       0.043791985428492886
+      ],
+      "better": 28,
+      "worse": 26
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.3114591758659676,
+      "upper": 0.31215171104383327
+     }
+    },
+    "adaptive_0.5": {
+     "scenarios": 87,
+     "mean_similarity": 0.8225735770092986,
+     "perfect": 21,
+     "events": 519,
+     "verified": 309,
+     "actual_rate": 0.5953757225433526,
+     "flagged": 72,
+     "corrected": 72,
+     "scenarios_flagged": 25,
+     "diag_calls": 309,
+     "diag_tokens_in": 448800,
+     "diag_tokens_out": 16554,
+     "diag_latency_s_mean": 1.622388349514563,
+     "corr_calls": 72,
+     "corr_tokens_in": 116139,
+     "corr_tokens_out": 51215,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.08875851513586487,
+      "regen_lower": 0.016061334,
+      "regen_upper": 0.02581701,
+      "total_lower": 0.10481984913586487,
+      "total_upper": 0.11457552513586487
+     },
+     "cost_cents_per_event": {
+      "lower": 0.020196502723673387,
+      "upper": 0.022076209082054887
+     },
+     "vs_none_mean": {
+      "n": 87,
+      "mean_delta": 0.0001813804709933763,
+      "ci95": [
+       -0.041605972903550545,
+       0.04754989588532616
+      ],
+      "better": 27,
+      "worse": 27
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.3491266926393171,
+      "upper": 0.3510063989976986
+     }
+    },
+    "always_1": {
+     "scenarios": 87,
+     "mean_similarity": 0.8712452793344351,
+     "perfect": 24,
+     "events": 482,
+     "verified": 482,
+     "actual_rate": 1.0,
+     "flagged": 50,
+     "corrected": 50,
+     "scenarios_flagged": 25,
+     "diag_calls": 482,
+     "diag_tokens_in": 611454,
+     "diag_tokens_out": 21818,
+     "diag_latency_s_mean": 2.864572614107884,
+     "corr_calls": 50,
+     "corr_tokens_in": 66489,
+     "corr_tokens_out": 44356,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.1384517938365271,
+      "regen_lower": 0.013705733999999999,
+      "regen_upper": 0.01929081,
+      "total_lower": 0.15215752783652708,
+      "total_upper": 0.15774260383652708
+     },
+     "cost_cents_per_event": {
+      "lower": 0.031567951833304374,
+      "upper": 0.032726681293885285
+     },
+     "vs_none_mean": {
+      "n": 87,
+      "mean_delta": 0.048853082796129814,
+      "ci95": [
+       0.0007941320751771516,
+       0.1002420185919995
+      ],
+      "better": 35,
+      "worse": 21
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.5840429310120069,
+      "upper": 0.5852016604725879
+     }
+    }
+   }
+  },
+  "unseen_58": {
+   "none_repeats": {
+    "rep1": {
+     "scenarios": 58,
+     "mean_similarity": 0.8323727921681926,
+     "perfect": 12,
+     "events": 333,
+     "verified": 0,
+     "actual_rate": 0.0,
+     "flagged": 0,
+     "corrected": 0,
+     "scenarios_flagged": 0,
+     "diag_calls": 0,
+     "diag_tokens_in": 0,
+     "diag_tokens_out": 0,
+     "diag_latency_s_mean": null,
+     "corr_calls": 0,
+     "corr_tokens_in": 0,
+     "corr_tokens_out": 0,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.0,
+      "regen_lower": 0.0,
+      "regen_upper": 0.0,
+      "total_lower": 0.0,
+      "total_upper": 0.0
+     },
+     "cost_cents_per_event": {
+      "lower": 0.0,
+      "upper": 0.0
+     }
+    },
+    "rep2": {
+     "scenarios": 58,
+     "mean_similarity": 0.8326895581659567,
+     "perfect": 12,
+     "events": 320,
+     "verified": 0,
+     "actual_rate": 0.0,
+     "flagged": 0,
+     "corrected": 0,
+     "scenarios_flagged": 0,
+     "diag_calls": 0,
+     "diag_tokens_in": 0,
+     "diag_tokens_out": 0,
+     "diag_latency_s_mean": null,
+     "corr_calls": 0,
+     "corr_tokens_in": 0,
+     "corr_tokens_out": 0,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.0,
+      "regen_lower": 0.0,
+      "regen_upper": 0.0,
+      "total_lower": 0.0,
+      "total_upper": 0.0
+     },
+     "cost_cents_per_event": {
+      "lower": 0.0,
+      "upper": 0.0
+     }
+    },
+    "rep3": {
+     "scenarios": 58,
+     "mean_similarity": 0.829541421424432,
+     "perfect": 12,
+     "events": 335,
+     "verified": 0,
+     "actual_rate": 0.0,
+     "flagged": 0,
+     "corrected": 0,
+     "scenarios_flagged": 0,
+     "diag_calls": 0,
+     "diag_tokens_in": 0,
+     "diag_tokens_out": 0,
+     "diag_latency_s_mean": null,
+     "corr_calls": 0,
+     "corr_tokens_in": 0,
+     "corr_tokens_out": 0,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.0,
+      "regen_lower": 0.0,
+      "regen_upper": 0.0,
+      "total_lower": 0.0,
+      "total_upper": 0.0
+     },
+     "cost_cents_per_event": {
+      "lower": 0.0,
+      "upper": 0.0
+     }
+    }
+   },
+   "none_noise": {
+    "mean": 0.8315345905861937,
+    "min": 0.829541421424432,
+    "max": 0.8326895581659567,
+    "range": 0.0031481367415246986
+   },
+   "policies": {
+    "random_0.1": {
+     "scenarios": 58,
+     "mean_similarity": 0.8322814210488031,
+     "perfect": 13,
+     "events": 328,
+     "verified": 29,
+     "actual_rate": 0.08841463414634146,
+     "flagged": 3,
+     "corrected": 3,
+     "scenarios_flagged": 2,
+     "diag_calls": 29,
+     "diag_tokens_in": 40292,
+     "diag_tokens_out": 1818,
+     "diag_latency_s_mean": 31.63641379310345,
+     "corr_calls": 3,
+     "corr_tokens_in": 3407,
+     "corr_tokens_out": 604,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.008330087181035862,
+      "regen_lower": 0.000201642,
+      "regen_upper": 0.00048782999999999997,
+      "total_lower": 0.008531729181035862,
+      "total_upper": 0.008817917181035861
+     },
+     "cost_cents_per_event": {
+      "lower": 0.002601136945437763,
+      "upper": 0.002688389384462153
+     },
+     "vs_none_mean": {
+      "n": 58,
+      "mean_delta": 0.0007468304626093254,
+      "ci95": [
+       -0.04229626208886691,
+       0.04022627546202541
+      ],
+      "better": 16,
+      "worse": 20
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.05144801010453037,
+      "upper": 0.05153526254355475
+     }
+    },
+    "adaptive_0.1": {
+     "scenarios": 58,
+     "mean_similarity": 0.8351629979864781,
+     "perfect": 14,
+     "events": 332,
+     "verified": 67,
+     "actual_rate": 0.20180722891566266,
+     "flagged": 21,
+     "corrected": 21,
+     "scenarios_flagged": 8,
+     "diag_calls": 67,
+     "diag_tokens_in": 109698,
+     "diag_tokens_out": 4300,
+     "diag_latency_s_mean": 14.058328358208955,
+     "corr_calls": 21,
+     "corr_tokens_in": 30237,
+     "corr_tokens_out": 14899,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.01924537383204837,
+      "regen_lower": 0.004651122,
+      "regen_upper": 0.00719103,
+      "total_lower": 0.02389649583204837,
+      "total_upper": 0.026436403832048372
+     },
+     "cost_cents_per_event": {
+      "lower": 0.007197739708448305,
+      "upper": 0.007962772238568786
+     },
+     "vs_none_mean": {
+      "n": 58,
+      "mean_delta": 0.003628407400284371,
+      "ci95": [
+       -0.06863972610209172,
+       0.07878005992346282
+      ],
+      "better": 22,
+      "worse": 17
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.11869118430174068,
+      "upper": 0.11945621683186115
+     }
+    },
+    "random_0.25": {
+     "scenarios": 58,
+     "mean_similarity": 0.8102375884195491,
+     "perfect": 12,
+     "events": 330,
+     "verified": 72,
+     "actual_rate": 0.21818181818181817,
+     "flagged": 13,
+     "corrected": 13,
+     "scenarios_flagged": 12,
+     "diag_calls": 72,
+     "diag_tokens_in": 88013,
+     "diag_tokens_out": 3491,
+     "diag_latency_s_mean": 11.855305555555555,
+     "corr_calls": 13,
+     "corr_tokens_in": 14583,
+     "corr_tokens_out": 7024,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.020681595759813175,
+      "regen_lower": 0.0021946979999999997,
+      "regen_upper": 0.00341967,
+      "total_lower": 0.022876293759813173,
+      "total_upper": 0.024101265759813174
+     },
+     "cost_cents_per_event": {
+      "lower": 0.006932210230246415,
+      "upper": 0.007303413866610053
+     },
+     "vs_none_mean": {
+      "n": 58,
+      "mean_delta": -0.021297002166644683,
+      "ci95": [
+       -0.06775234877563116,
+       0.014101125503635185
+      ],
+      "better": 15,
+      "worse": 22
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.12747220568741788,
+      "upper": 0.1278434093237815
+     }
+    },
+    "adaptive_0.25": {
+     "scenarios": 58,
+     "mean_similarity": 0.8645236097284283,
+     "perfect": 15,
+     "events": 331,
+     "verified": 98,
+     "actual_rate": 0.29607250755287007,
+     "flagged": 29,
+     "corrected": 29,
+     "scenarios_flagged": 10,
+     "diag_calls": 98,
+     "diag_tokens_in": 159669,
+     "diag_tokens_out": 6220,
+     "diag_latency_s_mean": 2.7623571428571427,
+     "corr_calls": 29,
+     "corr_tokens_in": 39763,
+     "corr_tokens_out": 19995,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.02814994978419015,
+      "regen_lower": 0.006237078,
+      "regen_upper": 0.00957717,
+      "total_lower": 0.03438702778419015,
+      "total_upper": 0.03772711978419015
+     },
+     "cost_cents_per_event": {
+      "lower": 0.010388830146281013,
+      "upper": 0.011397921384951706
+     },
+     "vs_none_mean": {
+      "n": 58,
+      "mean_delta": 0.03298901914223457,
+      "ci95": [
+       -0.03168766009133696,
+       0.10137888069600491
+      ],
+      "better": 21,
+      "worse": 18
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.17396148259193916,
+      "upper": 0.17497057383060988
+     }
+    },
+    "random_0.5": {
+     "scenarios": 58,
+     "mean_similarity": 0.8383601298362986,
+     "perfect": 14,
+     "events": 346,
+     "verified": 178,
+     "actual_rate": 0.5144508670520231,
+     "flagged": 24,
+     "corrected": 24,
+     "scenarios_flagged": 16,
+     "diag_calls": 178,
+     "diag_tokens_in": 227682,
+     "diag_tokens_out": 8716,
+     "diag_latency_s_mean": 0.858314606741573,
+     "corr_calls": 24,
+     "corr_tokens_in": 30889,
+     "corr_tokens_out": 16894,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.05112950062842701,
+      "regen_lower": 0.005253534,
+      "regen_upper": 0.00784821,
+      "total_lower": 0.05638303462842701,
+      "total_upper": 0.058977710628427014
+     },
+     "cost_cents_per_event": {
+      "lower": 0.01629567474810029,
+      "upper": 0.017045581106481796
+     },
+     "vs_none_mean": {
+      "n": 58,
+      "mean_delta": 0.006825539250104895,
+      "ci95": [
+       -0.04783883610243178,
+       0.06674635031179019
+      ],
+      "better": 21,
+      "worse": 17
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.30051690681113225,
+      "upper": 0.3012668131695137
+     }
+    },
+    "adaptive_0.5": {
+     "scenarios": 58,
+     "mean_similarity": 0.8448479854616048,
+     "perfect": 13,
+     "events": 348,
+     "verified": 216,
+     "actual_rate": 0.6206896551724138,
+     "flagged": 50,
+     "corrected": 50,
+     "scenarios_flagged": 19,
+     "diag_calls": 216,
+     "diag_tokens_in": 307914,
+     "diag_tokens_out": 11683,
+     "diag_latency_s_mean": 1.9343055555555557,
+     "corr_calls": 50,
+     "corr_tokens_in": 79178,
+     "corr_tokens_out": 31545,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.06204478727943952,
+      "regen_lower": 0.009938568,
+      "regen_upper": 0.01658952,
+      "total_lower": 0.07198335527943951,
+      "total_upper": 0.07863430727943951
+     },
+     "cost_cents_per_event": {
+      "lower": 0.02068487220673549,
+      "upper": 0.02259606531018377
+     },
+     "vs_none_mean": {
+      "n": 58,
+      "mean_delta": 0.01331339487541102,
+      "ci95": [
+       -0.021403429301646633,
+       0.056460184505408934
+      ],
+      "better": 20,
+      "worse": 17
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.3636003765245508,
+      "upper": 0.3655115696279991
+     }
+    },
+    "always_1": {
+     "scenarios": 58,
+     "mean_similarity": 0.9163033735206387,
+     "perfect": 16,
+     "events": 328,
+     "verified": 328,
+     "actual_rate": 1.0,
+     "flagged": 41,
+     "corrected": 41,
+     "scenarios_flagged": 20,
+     "diag_calls": 328,
+     "diag_tokens_in": 424658,
+     "diag_tokens_out": 15571,
+     "diag_latency_s_mean": 3.2534176829268295,
+     "corr_calls": 41,
+     "corr_tokens_in": 55321,
+     "corr_tokens_out": 36987,
+     "cost_usd_per_call_caliber": {
+      "qwen": 0.09421615846137112,
+      "regen_lower": 0.011428025999999999,
+      "regen_upper": 0.01607499,
+      "total_lower": 0.10564418446137111,
+      "total_upper": 0.11029114846137111
+     },
+     "cost_cents_per_event": {
+      "lower": 0.032208592823588754,
+      "upper": 0.033625350140661925
+     },
+     "vs_none_mean": {
+      "n": 58,
+      "mean_delta": 0.08476878293444497,
+      "ci95": [
+       0.029759337594562035,
+       0.15013857636031794
+      ],
+      "better": 28,
+      "worse": 12
+     },
+     "cost_cents_per_event_gpu_time": {
+      "lower": 0.5846835720022913,
+      "upper": 0.5861003293193644
+     }
+    }
+   }
+  }
+ }
+}

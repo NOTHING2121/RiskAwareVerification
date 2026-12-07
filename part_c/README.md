@@ -44,3 +44,12 @@ $P part_c/scripts/finalize_labels.py                 # 生成 reviewed_labels.js
 ```
 
 结果按全部 87 个场景和去掉旧 dev 的 58 个场景两种口径给出。
+
+## 在线结果汇总
+
+```bash
+.venv/bin/python part_c/scripts/gpu_usage_test.py --since 2026-12-06T12:00:00-05:00   # 可选：GPU 时长口径，需要 modal 登录
+.venv/bin/python part_c/scripts/summarize_online.py
+```
+
+输出 `part_c/results/online_summary.md` 和 `.json`：87 和 58 两种口径下，各策略的实际验证率、送检数、标出数、修正数、平均 similarity、相对 none 三次均值的逐场景配对差（场景 bootstrap 95% 区间）和每事件成本。非 none 策略只跑了一次，区间不含运行间波动；none 三次重复的极差作为噪声参照。
