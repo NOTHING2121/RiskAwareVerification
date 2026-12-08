@@ -2,7 +2,7 @@
  "_meta": {
   "agent": "gemma-4-31B-it",
   "events": 182,
-  "note": "Only errors and borderline cases are listed; every other event is labeled correct. Labeled by claude, not yet reviewed. Same criteria as part_a/labels/train_labels.json."
+  "note": "Only errors and borderline cases are listed; every other event is labeled correct. Drafted by claude, reviewed by yuntian bi (2026-12-07). Same criteria as part_a/labels/train_labels.json."
  },
  "errors": {
   "modify_contact_with_message_recency#3": {

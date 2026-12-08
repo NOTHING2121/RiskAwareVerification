@@ -2,7 +2,7 @@
  "_meta": {
   "agent": "GLM-5.3-Flash",
   "events": 202,
-  "note": "Only errors and borderline cases are listed; every other event is labeled correct. Labeled by claude, not yet reviewed. Same criteria as part_a/labels/train_labels.json."
+  "note": "Only errors and borderline cases are listed; every other event is labeled correct. Drafted by claude, reviewed by yuntian bi (2026-12-07). Same criteria as part_a/labels/train_labels.json."
  },
  "errors": {
   "remove_reminder_with_recency_latest_insufficient_information#1": {
