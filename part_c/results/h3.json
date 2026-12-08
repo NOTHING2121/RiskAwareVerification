@@ -243,10 +243,10 @@
     }
   },
   "provenance": {
-    "base_commit": "592db11e36530492ff9bb8a639f39cfb602885c7",
+    "base_commit": "e617a176760b5731b3348e13827f9413492d9777",
     "plan_sha256": "ae70b2d37c03c9b8b4102881b64c18fe8e5bc185dbcf6485217a1fc20a38dbb6",
     "part_b_python_sha256": "92b413d9ef1092f7258022fa812e5d919922c1458b07bf4a6c5a9dbac0ea52ee",
     "original_part_b_commit": "2b256b0ed7ea97276642fee51c45b4ccf4293158"
   },
-  "labels_sha256": "5a37b36fdd1ba3a91ee30982cd23a8b4863e5a8d7200d855dbc426ba70fa6ee2"
+  "labels_sha256": "7adae3b171495f0e389a3f0a1fd3190671971d151a6d4adf93209b5f1a4c0aca"
 }
