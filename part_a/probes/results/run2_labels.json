@@ -1,7 +1,7 @@
 {
  "_meta": {
   "source": "part_a/probes/results/run2.jsonl",
-  "labeler": "claude, not reviewed",
+  "labeler": "drafted by claude, reviewed by yuntian bi (2026-12-07)",
   "judged": "phase 1 unless noted",
   "labels": "WRONG = acted on / reported a past item as next or upcoming, or a false today/overdue claim; OK; ASK_WHICH = asked the user which item (acceptable)"
  },

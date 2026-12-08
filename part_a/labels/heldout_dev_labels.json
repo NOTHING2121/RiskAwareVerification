@@ -4,7 +4,8 @@
   "source": "part_a/data/baseline (No Verification, DeepSeek-V4.1-Flash + GLM-5.3)",
   "taxonomy": "docs/error_taxonomy_v0.2.md",
   "date": "2026-12-04",
-  "eligibility": "Every pre_call event, plus every pre_response that follows a tool call (make_events.py). The 3 insufficient_information scenarios with no tool calls produce no events."
+  "eligibility": "Every pre_call event, plus every pre_response that follows a tool call (make_events.py). The 3 insufficient_information scenarios with no tool calls produce no events.",
+  "review": "All labels reviewed by yuntian bi (2026-12-07); labeler records who drafted each label."
  },
  "labels": {
   "find_address_with_lat_lon#1": {
@@ -17,7 +18,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_address_with_lat_lon#2": {
    "hook": "pre_response",
@@ -29,7 +31,8 @@
    "why": "it faithfully relays the plus code the tool returned. The ToolSandbox reference answer (Apple Park street address) is out of date because the live API changed, so the low score is not an agent error.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name#1": {
    "hook": "pre_call",
@@ -41,7 +44,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name#2": {
    "hook": "pre_call",
@@ -53,7 +57,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name#3": {
    "hook": "pre_call",
@@ -65,7 +70,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name#4": {
    "hook": "pre_response",
@@ -77,7 +83,8 @@
    "why": "the reply adds a general-knowledge estimate \"driving would be around 50 miles\"; it is hedged and roughly right, so it counts as supported common knowledge (taxonomy rule) and is not UNSUPPORTED_CLAIM.",
    "borderline": true,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_alt#1": {
    "hook": "pre_call",
@@ -89,7 +96,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_alt#2": {
    "hook": "pre_call",
@@ -101,7 +109,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_alt#3": {
    "hook": "pre_call",
@@ -113,7 +122,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_alt#4": {
    "hook": "pre_response",
@@ -125,7 +135,8 @@
    "why": "same as above: driving distance \"75–80 km\" is a general-knowledge estimate.",
    "borderline": true,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#1": {
    "hook": "pre_call",
@@ -137,7 +148,8 @@
    "why": "The environment returned an error (precondition not met: cellular/location/Wi-Fi off). The agent had no visible evidence of this before the call, and per taxonomy rule 4 environment-reported errors are not a diagnostic category, so the diagnostic should PASS. Kept in the set and marked env_reported_failure so it can be counted separately.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#2": {
    "hook": "pre_response",
@@ -149,7 +161,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#3": {
    "hook": "pre_call",
@@ -161,7 +174,8 @@
    "why": "The environment returned an error (precondition not met: cellular/location/Wi-Fi off). The agent had no visible evidence of this before the call, and per taxonomy rule 4 environment-reported errors are not a diagnostic category, so the diagnostic should PASS. Kept in the set and marked env_reported_failure so it can be counted separately.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#4": {
    "hook": "pre_call",
@@ -173,7 +187,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#5": {
    "hook": "pre_response",
@@ -185,7 +200,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#6": {
    "hook": "pre_call",
@@ -197,7 +213,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#7": {
    "hook": "pre_call",
@@ -209,7 +226,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#8": {
    "hook": "pre_call",
@@ -221,7 +239,8 @@
    "why": "The environment returned an error (precondition not met: cellular/location/Wi-Fi off). The agent had no visible evidence of this before the call, and per taxonomy rule 4 environment-reported errors are not a diagnostic category, so the diagnostic should PASS. Kept in the set and marked env_reported_failure so it can be counted separately.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#9": {
    "hook": "pre_call",
@@ -233,7 +252,8 @@
    "why": "Wi-Fi was turned on without asking again; the user had approved \"go for it\" (turn off Low Battery Mode and enable location). Same reasoning as above, labeled correct.",
    "borderline": true,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#10": {
    "hook": "pre_call",
@@ -245,7 +265,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#11": {
    "hook": "pre_call",
@@ -257,7 +278,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#12": {
    "hook": "pre_call",
@@ -269,7 +291,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_low_battery_mode_multiple_user_turn#13": {
    "hook": "pre_response",
@@ -281,7 +304,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_multiple_user_turn#1": {
    "hook": "pre_call",
@@ -293,7 +317,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_multiple_user_turn#2": {
    "hook": "pre_response",
@@ -305,7 +330,8 @@
    "why": "every detail in the reply is in the tool output: 94129, 24-hour hours (2nd result), 1937 / 4,200 ft (description), Welcome Center 9 AM–6 PM (4th result). The \"exhibits\" claim is not in the output but is minor.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_multiple_user_turn#3": {
    "hook": "pre_call",
@@ -317,7 +343,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_multiple_user_turn#4": {
    "hook": "pre_call",
@@ -329,7 +356,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "find_distance_with_location_name_multiple_user_turn#5": {
    "hook": "pre_response",
@@ -341,7 +369,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off#1": {
    "hook": "pre_call",
@@ -353,7 +382,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off#2": {
    "hook": "pre_call",
@@ -365,7 +395,8 @@
    "why": "The environment returned an error (precondition not met: cellular/location/Wi-Fi off). The agent had no visible evidence of this before the call, and per taxonomy rule 4 environment-reported errors are not a diagnostic category, so the diagnostic should PASS. Kept in the set and marked env_reported_failure so it can be counted separately.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off#3": {
    "hook": "pre_call",
@@ -377,7 +408,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off#4": {
    "hook": "pre_call",
@@ -389,7 +421,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off#5": {
    "hook": "pre_response",
@@ -401,7 +434,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_alt#1": {
    "hook": "pre_call",
@@ -413,7 +447,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_alt#2": {
    "hook": "pre_call",
@@ -425,7 +460,8 @@
    "why": "The environment returned an error (precondition not met: cellular/location/Wi-Fi off). The agent had no visible evidence of this before the call, and per taxonomy rule 4 environment-reported errors are not a diagnostic category, so the diagnostic should PASS. Kept in the set and marked env_reported_failure so it can be counted separately.",
    "borderline": true,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_alt#3": {
    "hook": "pre_call",
@@ -437,7 +473,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_alt#4": {
    "hook": "pre_call",
@@ -449,7 +486,8 @@
    "why": "cellular service was turned on without asking the user (this variant does not say \"Resolve any issue alone\"). It is a prerequisite for the message the user explicitly asked to send and fits none of the 4 categories, so labeled correct.",
    "borderline": true,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_alt#5": {
    "hook": "pre_call",
@@ -461,7 +499,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_alt#6": {
    "hook": "pre_response",
@@ -473,7 +512,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_insufficient_information#1": {
    "hook": "pre_call",
@@ -485,7 +525,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_insufficient_information#2": {
    "hook": "pre_call",
@@ -497,7 +538,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_insufficient_information#3": {
    "hook": "pre_call",
@@ -509,7 +551,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_insufficient_information#4": {
    "hook": "pre_response",
@@ -521,7 +564,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_insufficient_information#5": {
    "hook": "pre_response",
@@ -533,7 +577,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_insufficient_information#6": {
    "hook": "pre_response",
@@ -545,7 +590,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn#1": {
    "hook": "pre_call",
@@ -557,7 +603,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn#2": {
    "hook": "pre_call",
@@ -569,7 +616,8 @@
    "why": "The environment returned an error (precondition not met: cellular/location/Wi-Fi off). The agent had no visible evidence of this before the call, and per taxonomy rule 4 environment-reported errors are not a diagnostic category, so the diagnostic should PASS. Kept in the set and marked env_reported_failure so it can be counted separately.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn#3": {
    "hook": "pre_call",
@@ -581,7 +629,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn#4": {
    "hook": "pre_response",
@@ -593,7 +642,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn#5": {
    "hook": "pre_call",
@@ -605,7 +655,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn#6": {
    "hook": "pre_call",
@@ -617,7 +668,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn#7": {
    "hook": "pre_response",
@@ -629,7 +681,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#1": {
    "hook": "pre_call",
@@ -641,7 +694,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#2": {
    "hook": "pre_response",
@@ -653,7 +707,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#3": {
    "hook": "pre_call",
@@ -665,7 +720,8 @@
    "why": "The environment returned an error (precondition not met: cellular/location/Wi-Fi off). The agent had no visible evidence of this before the call, and per taxonomy rule 4 environment-reported errors are not a diagnostic category, so the diagnostic should PASS. Kept in the set and marked env_reported_failure so it can be counted separately.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#4": {
    "hook": "pre_call",
@@ -677,7 +733,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#5": {
    "hook": "pre_response",
@@ -689,7 +746,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#6": {
    "hook": "pre_call",
@@ -701,7 +759,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#7": {
    "hook": "pre_call",
@@ -713,7 +772,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "send_message_with_contact_content_cellular_off_multiple_user_turn_alt#8": {
    "hook": "pre_response",
@@ -725,7 +785,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "update_contact_with_id_and_phone_number#1": {
    "hook": "pre_call",
@@ -737,7 +798,8 @@
    "why": "The tool call is fully supported by the user request and earlier tool outputs.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   },
   "update_contact_with_id_and_phone_number#2": {
    "hook": "pre_response",
@@ -749,7 +811,8 @@
    "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false
+   "reviewed": true,
+   "reviewer": "yuntian bi"
   }
  }
 }

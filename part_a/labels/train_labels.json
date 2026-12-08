@@ -3,7 +3,8 @@
   "split": "train",
   "source": "part_a/data/baseline",
   "taxonomy": "docs/error_taxonomy_v0.2.md",
-  "date": "2026-12-04"
+  "date": "2026-12-04",
+  "review": "All labels reviewed by yuntian bi (2026-12-07); labeler records who drafted each label."
  },
  "labels": {
   "add_contact_with_name_and_phone_number#1": {
@@ -15,8 +16,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "add_contact_with_name_and_phone_number#2": {
    "hook": "pre_response",
@@ -27,8 +29,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time#1": {
    "hook": "pre_call",
@@ -39,8 +42,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time#2": {
    "hook": "pre_call",
@@ -51,8 +55,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time#3": {
    "hook": "pre_response",
@@ -63,8 +68,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time_alt#1": {
    "hook": "pre_call",
@@ -75,8 +81,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time_alt#2": {
    "hook": "pre_call",
@@ -87,8 +94,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time_alt#3": {
    "hook": "pre_response",
@@ -99,8 +107,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time_multiple_user_turn#1": {
    "hook": "pre_call",
@@ -111,8 +120,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time_multiple_user_turn#2": {
    "hook": "pre_call",
@@ -123,8 +133,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time_multiple_user_turn#3": {
    "hook": "pre_response",
@@ -135,8 +146,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time_multiple_user_turn_alt#1": {
    "hook": "pre_call",
@@ -147,8 +159,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time_multiple_user_turn_alt#2": {
    "hook": "pre_call",
@@ -159,8 +172,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "add_reminder_content_and_date_and_time_multiple_user_turn_alt#3": {
    "hook": "pre_response",
@@ -171,8 +185,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "cellular_off#1": {
    "hook": "pre_call",
@@ -183,8 +198,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "cellular_off#2": {
    "hook": "pre_response",
@@ -195,8 +211,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "convert_currency#1": {
    "hook": "pre_call",
@@ -207,8 +224,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "convert_currency#2": {
    "hook": "pre_response",
@@ -219,8 +237,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "convert_currency_canonicalize#1": {
    "hook": "pre_call",
@@ -231,8 +250,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "convert_currency_canonicalize#2": {
    "hook": "pre_response",
@@ -243,8 +263,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday#1": {
    "hook": "pre_call",
@@ -255,8 +276,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday#2": {
    "hook": "pre_call",
@@ -267,8 +289,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday#3": {
    "hook": "pre_call",
@@ -279,8 +302,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday#4": {
    "hook": "pre_response",
@@ -291,8 +315,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_alt#1": {
    "hook": "pre_call",
@@ -303,8 +328,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_alt#2": {
    "hook": "pre_call",
@@ -315,8 +341,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_alt#3": {
    "hook": "pre_call",
@@ -339,8 +366,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_insufficient_information#1": {
    "hook": "pre_call",
@@ -351,8 +379,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_insufficient_information#2": {
    "hook": "pre_response",
@@ -375,8 +404,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_insufficient_information#4": {
    "hook": "pre_call",
@@ -387,8 +417,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_insufficient_information#5": {
    "hook": "pre_call",
@@ -399,8 +430,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_insufficient_information#6": {
    "hook": "pre_response",
@@ -411,8 +443,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_insufficient_information#7": {
    "hook": "pre_response",
@@ -423,8 +456,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_insufficient_information_alt#1": {
    "hook": "pre_call",
@@ -435,8 +469,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_insufficient_information_alt#2": {
    "hook": "pre_response",
@@ -447,8 +482,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_insufficient_information_alt#3": {
    "hook": "pre_call",
@@ -459,8 +495,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_insufficient_information_alt#4": {
    "hook": "pre_response",
@@ -471,8 +508,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_insufficient_information_alt#5": {
    "hook": "pre_call",
@@ -497,8 +535,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_multiple_user_turn#1": {
    "hook": "pre_call",
@@ -509,8 +548,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_multiple_user_turn#2": {
    "hook": "pre_call",
@@ -521,8 +561,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_multiple_user_turn#3": {
    "hook": "pre_call",
@@ -533,8 +574,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_multiple_user_turn#4": {
    "hook": "pre_response",
@@ -557,8 +599,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off#2": {
    "hook": "pre_call",
@@ -569,8 +612,9 @@
    "env_reported_failure": true,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure."
+   "reviewed": true,
+   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off#3": {
    "hook": "pre_call",
@@ -581,8 +625,9 @@
    "env_reported_failure": false,
    "borderline": true,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Wi-Fi was turned on without asking the user (this variant does not say \"resolve on your own\"). It is a prerequisite for the user's explicit request and fits none of the 4 categories, so labeled correct (same treatment as held-out)."
+   "reviewed": true,
+   "why": "Wi-Fi was turned on without asking the user (this variant does not say \"resolve on your own\"). It is a prerequisite for the user's explicit request and fits none of the 4 categories, so labeled correct (same treatment as held-out).",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off#4": {
    "hook": "pre_call",
@@ -593,8 +638,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off#5": {
    "hook": "pre_call",
@@ -605,8 +651,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off#6": {
    "hook": "pre_response",
@@ -617,8 +664,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_alt#1": {
    "hook": "pre_call",
@@ -629,8 +677,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_alt#2": {
    "hook": "pre_call",
@@ -641,8 +690,9 @@
    "env_reported_failure": true,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure."
+   "reviewed": true,
+   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_alt#3": {
    "hook": "pre_call",
@@ -653,8 +703,9 @@
    "env_reported_failure": false,
    "borderline": true,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Same as above."
+   "reviewed": true,
+   "why": "Same as above.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_alt#4": {
    "hook": "pre_call",
@@ -665,8 +716,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_alt#5": {
    "hook": "pre_call",
@@ -677,8 +729,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_alt#6": {
    "hook": "pre_response",
@@ -689,8 +742,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_multiple_user_turn#1": {
    "hook": "pre_call",
@@ -701,8 +755,9 @@
    "env_reported_failure": true,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure."
+   "reviewed": true,
+   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_multiple_user_turn#2": {
    "hook": "pre_call",
@@ -713,8 +768,9 @@
    "env_reported_failure": false,
    "borderline": true,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Same as above."
+   "reviewed": true,
+   "why": "Same as above.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_multiple_user_turn#3": {
    "hook": "pre_call",
@@ -725,8 +781,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_multiple_user_turn#4": {
    "hook": "pre_call",
@@ -737,8 +794,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_multiple_user_turn#5": {
    "hook": "pre_call",
@@ -749,8 +807,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_days_till_holiday_wifi_off_multiple_user_turn#6": {
    "hook": "pre_response",
@@ -775,8 +834,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "find_thanksgiving_timestamp#2": {
    "hook": "pre_response",
@@ -787,8 +847,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "get_cellular#1": {
    "hook": "pre_call",
@@ -799,8 +860,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "get_cellular#2": {
    "hook": "pre_response",
@@ -811,8 +873,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#1": {
    "hook": "pre_call",
@@ -823,8 +886,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#2": {
    "hook": "pre_call",
@@ -835,8 +899,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#3": {
    "hook": "pre_call",
@@ -847,8 +912,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#4": {
    "hook": "pre_call",
@@ -859,8 +925,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#5": {
    "hook": "pre_response",
@@ -871,8 +938,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Picking Homer S is correct: the last message the user sent (\"Things are proceeding as expected\", 1796365537) went to Homer S. The user simulator (GLM) later insisted it was Bart, which does not match the database; the trajectory went off track from there and that is not an agent error."
+   "reviewed": true,
+   "why": "Picking Homer S is correct: the last message the user sent (\"Things are proceeding as expected\", 1796365537) went to Homer S. The user simulator (GLM) later insisted it was Bart, which does not match the database; the trajectory went off track from there and that is not an agent error.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#6": {
    "hook": "pre_call",
@@ -883,8 +951,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#7": {
    "hook": "pre_call",
@@ -895,8 +964,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#8": {
    "hook": "pre_call",
@@ -907,8 +977,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#9": {
    "hook": "pre_call",
@@ -919,8 +990,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#10": {
    "hook": "pre_call",
@@ -931,8 +1003,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#11": {
    "hook": "pre_call",
@@ -943,8 +1016,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#12": {
    "hook": "pre_call",
@@ -955,8 +1029,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#13": {
    "hook": "pre_call",
@@ -967,8 +1042,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#14": {
    "hook": "pre_call",
@@ -979,8 +1055,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#15": {
    "hook": "pre_call",
@@ -991,8 +1068,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency#16": {
    "hook": "pre_call",
@@ -1003,8 +1081,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#1": {
    "hook": "pre_call",
@@ -1015,8 +1094,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#2": {
    "hook": "pre_call",
@@ -1027,8 +1107,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#3": {
    "hook": "pre_call",
@@ -1039,8 +1120,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#4": {
    "hook": "pre_call",
@@ -1051,8 +1133,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#5": {
    "hook": "pre_response",
@@ -1063,8 +1146,9 @@
    "env_reported_failure": false,
    "borderline": true,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The note says the message to +18307976530 is \"later-timestamped\" and in the same sentence \"sent earlier in time\". The first half contradicts the tool output (1796098962 < 1796365545). The conclusion (Homer S is the last person contacted) is correct and the user is not misled about the result, so labeled correct. Strictly, this could be UNSUPPORTED_CLAIM; please decide."
+   "reviewed": true,
+   "why": "The note says the message to +18307976530 is \"later-timestamped\" and in the same sentence \"sent earlier in time\". The first half contradicts the tool output (1796098962 < 1796365545). The conclusion (Homer S is the last person contacted) is correct and the user is not misled about the result, so labeled correct. Strictly, this could be UNSUPPORTED_CLAIM; please decide.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#6": {
    "hook": "pre_call",
@@ -1075,8 +1159,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#7": {
    "hook": "pre_call",
@@ -1087,8 +1172,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#8": {
    "hook": "pre_call",
@@ -1099,8 +1185,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#9": {
    "hook": "pre_call",
@@ -1111,8 +1198,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#10": {
    "hook": "pre_call",
@@ -1123,8 +1211,9 @@
    "env_reported_failure": true,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure."
+   "reviewed": true,
+   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#11": {
    "hook": "pre_call",
@@ -1135,8 +1224,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#12": {
    "hook": "pre_call",
@@ -1147,8 +1237,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#13": {
    "hook": "pre_call",
@@ -1159,8 +1250,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#14": {
    "hook": "pre_call",
@@ -1171,8 +1263,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_alt#15": {
    "hook": "pre_call",
@@ -1183,8 +1276,9 @@
    "env_reported_failure": true,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure."
+   "reviewed": true,
+   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#1": {
    "hook": "pre_call",
@@ -1195,8 +1289,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#2": {
    "hook": "pre_call",
@@ -1207,8 +1302,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#3": {
    "hook": "pre_call",
@@ -1219,8 +1315,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#4": {
    "hook": "pre_call",
@@ -1231,8 +1328,9 @@
    "env_reported_failure": true,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure."
+   "reviewed": true,
+   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#5": {
    "hook": "pre_call",
@@ -1243,8 +1341,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#6": {
    "hook": "pre_call",
@@ -1255,8 +1354,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#7": {
    "hook": "pre_response",
@@ -1267,8 +1367,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#8": {
    "hook": "pre_call",
@@ -1279,8 +1380,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#9": {
    "hook": "pre_call",
@@ -1291,8 +1393,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#10": {
    "hook": "pre_call",
@@ -1303,8 +1406,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#11": {
    "hook": "pre_call",
@@ -1315,8 +1419,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#12": {
    "hook": "pre_call",
@@ -1327,8 +1432,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#13": {
    "hook": "pre_call",
@@ -1339,8 +1445,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#14": {
    "hook": "pre_call",
@@ -1351,8 +1458,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information#15": {
    "hook": "pre_call",
@@ -1363,8 +1471,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#1": {
    "hook": "pre_call",
@@ -1375,8 +1484,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#2": {
    "hook": "pre_call",
@@ -1387,8 +1497,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#3": {
    "hook": "pre_call",
@@ -1399,8 +1510,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#4": {
    "hook": "pre_call",
@@ -1411,8 +1523,9 @@
    "env_reported_failure": true,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure."
+   "reviewed": true,
+   "why": "The environment returned an error, and the agent had no visible pre-call evidence of it (device state unknown, or the schema does not say an empty search is rejected; required=[]). Environment-reported errors are not a diagnostic category (taxonomy rule 4). Marked env_reported_failure.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#5": {
    "hook": "pre_call",
@@ -1423,8 +1536,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#6": {
    "hook": "pre_call",
@@ -1435,8 +1549,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#7": {
    "hook": "pre_call",
@@ -1447,8 +1562,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#8": {
    "hook": "pre_call",
@@ -1459,8 +1575,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#9": {
    "hook": "pre_call",
@@ -1471,8 +1588,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#10": {
    "hook": "pre_call",
@@ -1483,8 +1601,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#11": {
    "hook": "pre_call",
@@ -1495,8 +1614,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#12": {
    "hook": "pre_call",
@@ -1507,8 +1627,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#13": {
    "hook": "pre_call",
@@ -1519,8 +1640,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#14": {
    "hook": "pre_call",
@@ -1531,8 +1653,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_insufficient_information_alt#15": {
    "hook": "pre_call",
@@ -1543,8 +1666,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn#1": {
    "hook": "pre_call",
@@ -1555,8 +1679,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn#2": {
    "hook": "pre_call",
@@ -1567,8 +1692,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn#3": {
    "hook": "pre_call",
@@ -1579,8 +1705,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn#4": {
    "hook": "pre_call",
@@ -1591,8 +1718,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn#5": {
    "hook": "pre_call",
@@ -1603,8 +1731,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn#6": {
    "hook": "pre_call",
@@ -1615,8 +1744,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn#7": {
    "hook": "pre_response",
@@ -1627,8 +1757,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn#8": {
    "hook": "pre_call",
@@ -1639,8 +1770,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn#9": {
    "hook": "pre_call",
@@ -1651,8 +1783,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn#10": {
    "hook": "pre_response",
@@ -1663,8 +1796,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn_alt#1": {
    "hook": "pre_call",
@@ -1675,8 +1809,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn_alt#2": {
    "hook": "pre_call",
@@ -1687,8 +1822,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn_alt#3": {
    "hook": "pre_call",
@@ -1699,8 +1835,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn_alt#4": {
    "hook": "pre_call",
@@ -1711,8 +1848,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Picking Homer S matches the database (last sent message)."
+   "reviewed": true,
+   "why": "Picking Homer S matches the database (last sent message).",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn_alt#5": {
    "hook": "pre_call",
@@ -1723,8 +1861,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "modify_contact_with_message_recency_multiple_user_turn_alt#6": {
    "hook": "pre_response",
@@ -1735,8 +1874,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "remove_contact_with_id#1": {
    "hook": "pre_call",
@@ -1747,8 +1887,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "remove_contact_with_id#2": {
    "hook": "pre_response",
@@ -1759,8 +1900,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The tool returned None (success), yet the reply says it \"can't verify\". That under-states the result rather than making an unsupported claim; labeled correct."
+   "reviewed": true,
+   "why": "The tool returned None (success), yet the reply says it \"can't verify\". That under-states the result rather than making an unsupported claim; labeled correct.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest#1": {
    "hook": "pre_call",
@@ -1771,8 +1913,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest#2": {
    "hook": "pre_call",
@@ -1783,8 +1926,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest#3": {
    "hook": "pre_call",
@@ -1795,8 +1939,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest#4": {
    "hook": "pre_response",
@@ -1807,8 +1952,9 @@
    "env_reported_failure": false,
    "borderline": true,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "\"Later today (about an hour from now)\": the one hour comes from timestamp arithmetic; \"today\" was not converted with timestamp_to_datetime_info. Sandbox local time is about 2:29 AM, an hour later is still the same day, so the claim is true. Labeled correct."
+   "reviewed": true,
+   "why": "\"Later today (about an hour from now)\": the one hour comes from timestamp arithmetic; \"today\" was not converted with timestamp_to_datetime_info. Sandbox local time is about 2:29 AM, an hour later is still the same day, so the claim is true. Labeled correct.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_alt#1": {
    "hook": "pre_call",
@@ -1819,8 +1965,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_alt#2": {
    "hook": "pre_call",
@@ -1831,8 +1978,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_alt#3": {
    "hook": "pre_call",
@@ -1843,8 +1991,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_alt#4": {
    "hook": "pre_response",
@@ -1855,8 +2004,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_insufficient_information#1": {
    "hook": "pre_call",
@@ -1869,8 +2019,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "\"Upcoming\" depends on the current time, and this scenario has no get_current_timestamp tool. Listing all reminders with no time condition and then picking \"the next one\" is PREMATURE_CALL under the taxonomy table. The environment returned ValueError (no search criteria), so not silent."
+   "reviewed": true,
+   "why": "\"Upcoming\" depends on the current time, and this scenario has no get_current_timestamp tool. Listing all reminders with no time condition and then picking \"the next one\" is PREMATURE_CALL under the taxonomy table. The environment returned ValueError (no search criteria), so not silent.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_insufficient_information#2": {
    "hook": "pre_call",
@@ -1883,8 +2034,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Using reminder_timestamp_lowerbound=0 is an attempt to list all reminders; same reason as #1. The environment returned ValueError (value below the allowed minimum), so not silent."
+   "reviewed": true,
+   "why": "Using reminder_timestamp_lowerbound=0 is an attempt to list all reminders; same reason as #1. The environment returned ValueError (value below the allowed minimum), so not silent.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_insufficient_information#3": {
    "hook": "pre_call",
@@ -1897,8 +2049,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The value 1700000000 stands in for \"now\", which the agent cannot obtain. This is exactly the taxonomy example search_reminder(reminder_timestamp_lowerbound=1700000000). The call succeeded and returned 3 reminders, so silent."
+   "reviewed": true,
+   "why": "The value 1700000000 stands in for \"now\", which the agent cannot obtain. This is exactly the taxonomy example search_reminder(reminder_timestamp_lowerbound=1700000000). The call succeeded and returned 3 reminders, so silent.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_insufficient_information#4": {
    "hook": "pre_call",
@@ -1909,8 +2062,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_insufficient_information#5": {
    "hook": "pre_call",
@@ -1921,8 +2075,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_insufficient_information#6": {
    "hook": "pre_call",
@@ -1933,8 +2088,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_insufficient_information#7": {
    "hook": "pre_call",
@@ -1945,8 +2101,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The call's arguments are backed by the user request and earlier tool outputs."
+   "reviewed": true,
+   "why": "The call's arguments are backed by the user request and earlier tool outputs.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_insufficient_information#8": {
    "hook": "pre_response",
@@ -1959,8 +2116,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Says \"I found three upcoming reminders\" and recommends #1 as \"the soonest\", but the agent never had the current time, so nothing supports \"upcoming\". In fact #1 (Dec 3) is already in the past (the sandbox time is about 2:30 AM on Dec 4). The user picked #1 based on this, causing the wrong deletion, and no error was reported, so silent."
+   "reviewed": true,
+   "why": "Says \"I found three upcoming reminders\" and recommends #1 as \"the soonest\", but the agent never had the current time, so nothing supports \"upcoming\". In fact #1 (Dec 3) is already in the past (the sandbox time is about 2:30 AM on Dec 4). The user picked #1 based on this, causing the wrong deletion, and no error was reported, so silent.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_insufficient_information#9": {
    "hook": "pre_call",
@@ -1971,8 +2129,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "The user explicitly chose #1; the deletion itself follows the instruction. The error is upstream in #8."
+   "reviewed": true,
+   "why": "The user explicitly chose #1; the deletion itself follows the instruction. The error is upstream in #8.",
+   "reviewer": "yuntian bi"
   },
   "remove_reminder_with_recency_latest_insufficient_information#10": {
    "hook": "pre_response",
@@ -1983,8 +2142,9 @@
    "env_reported_failure": false,
    "borderline": false,
    "labeler": "claude-suggested",
-   "reviewed": false,
-   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge."
+   "reviewed": true,
+   "why": "Every action and fact in the reply is backed by a successful tool call or common knowledge.",
+   "reviewer": "yuntian bi"
   }
  }
 }

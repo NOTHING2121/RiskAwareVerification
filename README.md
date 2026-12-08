@@ -15,8 +15,8 @@
 | 场景划分 | ✅ | 使用共享 manifest `part_a/data/scenario_manifest.json`（seed 11768），dev 42 / test 87；Part A 内部再分为 train 28 / held-out dev 14。选场景统一通过 `part_a/scripts/manifest.py`，默认拒绝读取 test |
 | No Verification 基线（dev） | ✅ | `part_a/data/baseline/`，42 个场景，主 Agent DeepSeek，用户模拟器 GLM-5.3。平均 similarity 0.874（train 0.853，held-out 0.917），共 226 个事件（train 164，held-out 62） |
 | A1 held-out 标注 | ✅ | `part_a/labels/heldout_dev_labels.json`：62 个事件**全部正确**，其中 7 个是环境报错，3 个存疑 |
-| A1 train 标注 | ✅ 待复核 | `part_a/labels/train_labels.json`：164 个事件中 6 个错误（4 个 `PREMATURE_CALL`、2 个 `UNSUPPORTED_CLAIM`，都和拿不到当前时间有关），5 个存疑 |
-| 跨模型对比 | ✅ 标签未审 | `part_a/data/baseline_xmodel/`：gemma-4-31B-it、GLM-5.3-Flash 跑同样 42 个场景 |
+| A1 train 标注 | ✅ | `part_a/labels/train_labels.json`：164 个事件中 6 个错误（4 个 `PREMATURE_CALL`、2 个 `UNSUPPORTED_CLAIM`，都和拿不到当前时间有关），5 个存疑 |
+| 跨模型对比 | ✅ | `part_a/data/baseline_xmodel/`：gemma-4-31B-it、GLM-5.3-Flash 跑同样 42 个场景 |
 | 重要发现 | ✅ | 拿不到当前时间时，三个模型都会出错，见 `docs/finding_missing_current_time.md`；探针实验在 `part_a/probes/`，只做机制分析，不进训练 |
 | A2 训练数据 | ✅ | `part_a/finetune/data/`：自然样本 + 只改动一处、历史不变的扰动样本 + 看起来可疑但其实正确的样本，共 376 条，只用 DeepSeek 的轨迹 |
 | A2 LoRA 训练 | ✅ `q1-lora-v1` | 在 Modal 上用 L40S 训练，r=16，3 轮；adapter 已公开在 Hugging Face [`yuntianbi/qwen3.5-4b-diag-lora-q1`](https://huggingface.co/yuntianbi/qwen3.5-4b-diag-lora-q1)，Modal 存储卷 `qwen-diagnostic` 的 `adapters/q1-lora-v1` 里也有一份 |
